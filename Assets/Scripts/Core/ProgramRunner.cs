@@ -23,6 +23,7 @@ namespace MotionCommotion.Core
         private double waitSteps;
         private long ticks;
         private double angle;
+        private bool stopped;
         public double Time => ticks * step;
         public bool Complete => index >= commands.Count && waitSteps == 0;
         public string CurrentId { get; private set; }
@@ -34,7 +35,7 @@ namespace MotionCommotion.Core
         }
         public void DrainInstantCommands()
         {
-            while (waitSteps == 0 && index < commands.Count)
+            while (!stopped && waitSteps == 0 && index < commands.Count)
             {
                 var command = commands[index++]; CurrentId = command.Id;
                 switch (command.Kind)
@@ -53,12 +54,19 @@ namespace MotionCommotion.Core
                     default: throw new ArgumentOutOfRangeException();
                 }
             }
+            if(Complete) CurrentId=null;
         }
         public bool NeedsPhysicsStep => waitSteps > 0;
+        public void Stop() { stopped=true; waitSteps=0; CurrentId=null; }
         public void FinishPhysicsStep(bool executeFollowingCommands = true)
         {
             if (!NeedsPhysicsStep) throw new InvalidOperationException("No wait is active.");
-            ticks++; waitSteps--;
+            AdvancePhysicsStep(executeFollowingCommands);
+        }
+        public void AdvancePhysicsStep(bool executeFollowingCommands=true)
+        {
+            if(stopped) return;
+            ticks++; if(waitSteps>0) waitSteps--;
             if (executeFollowingCommands) DrainInstantCommands();
         }
     }

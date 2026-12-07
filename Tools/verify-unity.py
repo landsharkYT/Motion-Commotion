@@ -71,5 +71,19 @@ if __name__ == "__main__":
         time.sleep(1)
     else:
         raise RuntimeError("Unity did not leave Play Mode before verification")
+    refreshed = command("script eval", "--code", 'UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceUpdate); return "refreshed";')
+    if not refreshed.get("success"):
+        raise RuntimeError(refreshed)
+    time.sleep(2)
+    for _ in range(60):
+        compilation = command("script recompile_status")
+        status = (compilation.get("data") or {}).get("result") or {}
+        if status.get("failed") or status.get("compilationFailed"):
+            raise RuntimeError(compilation)
+        if status.get("status") in ("completed", "up_to_date"):
+            break
+        time.sleep(1)
+    else:
+        raise RuntimeError("Unity compilation did not complete before verification")
     verify("editor", "editmode-results.json")
     verify("playmode", "playmode-results.json")

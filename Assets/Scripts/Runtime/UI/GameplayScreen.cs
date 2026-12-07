@@ -114,6 +114,7 @@ namespace MotionCommotion
             {
                 equationEditor.Hide(); controlsReference.gameObject.SetActive(false); CloseModal(); visibilityMenu.SetActive(false);
                 bool won=result==AttemptOutcome.Won;
+                if(won) cameraFollow.FrameGoal();
                 outcomeHeading.text=won?"Level complete":"Try again";
                 retry.GetComponentInChildren<Text>().text=won?"Replay":"Retry";
                 var primary=won?levelSelect:retry; var secondary=won?retry:levelSelect;

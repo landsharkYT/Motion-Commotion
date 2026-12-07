@@ -41,6 +41,12 @@ namespace MotionCommotion
             worldCamera.orthographicSize=Mathf.Clamp(attempt.UsesLevel?attempt.Definition.CameraSize:defaultSize,minimumSize,maximumSize);
             worldCamera.transform.position=FollowPosition();
         }
+        public void FrameGoal()
+        {
+            if(Mode==CameraMode.Free) return;
+            CancelGestures(); velocity=Vector3.zero; Mode=CameraMode.Follow;
+            worldCamera.transform.position=FollowPosition();
+        }
         public bool Recenter()
         {
             if(!NavigationAvailable()) return false;

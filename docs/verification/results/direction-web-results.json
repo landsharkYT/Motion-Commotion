@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Equation-first attachment preserves mathematical width, creates one shorter assembly and copies the angle",
+    "Replacement, unlinking, incomplete-state Run blocking and reverse assembly by touch preserve configured values",
+    "The cap moves, rejects distant drops, reorders and deletes both pieces atomically; pause and Reset retain the assembly and time allowance",
+    "Long equations and compact palette templates fit both desktop sizes without horizontal scrolling"
+  ],
+  "errors": []
+}

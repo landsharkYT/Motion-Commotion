@@ -22,6 +22,9 @@ namespace MotionCommotion
         public LevelAttempt Attempt => GetComponent<LevelAttempt>();
         public WorkspaceSettings Settings => settings;
         public double Time => Runner?.Time ?? 0;
+        public double TimeBudget { get; private set; }
+        public double RemainingTime=>Math.Max(0,TimeBudget-Time);
+        private SimulationBudgetSettings BudgetSettings=>Attempt && Attempt.UsesLevel && Attempt.Definition.OverrideSimulationBudget?Attempt.Definition.SimulationBudget:settings.SimulationBudget;
         public double StepSeconds => Math.Round(settings.SimulationStep, 6);
         public bool HasInvalidInputDraft { get; set; }
         public bool Editable => State == SessionState.Ready;
@@ -48,6 +51,7 @@ namespace MotionCommotion
         public void RefreshValidation()
         {
             Validation = ProgramValidator.Validate(Program);
+            if(Attempt && !Attempt.GoalValid) Validation.Issues.Add(new ValidationIssue("experiment","Invalid goal region settings."));
             var ball=simulation.Ball;
             if (!ball.IsFinite || Math.Abs(ball.Velocity.x)>PhysicsLimits.MaximumAssignedVelocity || Math.Abs(ball.Velocity.y)>PhysicsLimits.MaximumAssignedVelocity)
                 Validation.Issues.Add(new ValidationIssue("experiment","Starting physical state must be finite and within the supported velocity bounds."));
@@ -60,6 +64,12 @@ namespace MotionCommotion
             if (!FormulaEvaluator.Finite(StepSeconds) || StepSeconds<.001 || StepSeconds>1)
                 Validation.Issues.Add(new ValidationIssue("experiment","Simulation step must be between 0.001 and 1 second."));
         }
+        private double CalculateBudget()
+        {
+            var config=BudgetSettings;
+            if(config==null) throw new ArgumentException("Invalid simulation time settings.");
+            return SimulationTimeBudget.Calculate(Validation.Commands,StepSeconds,config.BaseSeconds,config.SecondsPerBlock,config.MaximumObservationSeconds);
+        }
         public void ProgramChanged() { if (!Editable) return; RefreshValidation(); Changed?.Invoke(); }
         public bool Run()
         {
@@ -67,12 +77,18 @@ namespace MotionCommotion
             var workspace=GetComponent<BlockWorkspace>(); if(workspace && !workspace.CommitEdits()) return false;
             RefreshValidation();
             if (!Validation.Valid) { Changed?.Invoke(); return false; }
+            try { TimeBudget=CalculateBudget(); }
+            catch(ArgumentException error) { Validation.Issues.Add(new ValidationIssue("experiment",error.Message)); Changed?.Invoke(); return false; }
             simulation.Ball.ClearSpeedWarning();
             snapshot = simulation.Ball.Capture(); Feedback.Clear(); RuntimeError = null; accumulator = 0;
             Runner = new ProgramRunner(Validation.Commands, StepSeconds);
             Runner.Action += Apply;
             State = SessionState.Running;
-            try { Runner.DrainInstantCommands(); CompleteIfNeeded(); }
+            try
+            {
+                if(Attempt) Attempt.EvaluatePosition();
+                if(!CompleteAttempt()) Runner.DrainInstantCommands();
+            }
             catch (Exception e) { Fail(e); }
             Changed?.Invoke(); return true;
         }
@@ -101,8 +117,9 @@ namespace MotionCommotion
                     if(Math.Abs(destination.x)>PhysicsLimits.MaximumStartingPosition || Math.Abs(destination.y)>PhysicsLimits.MaximumStartingPosition)
                         throw new InvalidOperationException("Position destination exceeds the supported world bounds.");
                     simulation.Ball.Place(destination);
-                    if(Attempt) Attempt.PositionChanged();
+                    if(Attempt) Attempt.EvaluatePosition();
                     Log($"t={action.Time:G5}s Position → ({destination.x:G5}, {destination.y:G5}) m");
+                    CompleteAttempt();
                     break;
                 default: throw new ArgumentOutOfRangeException();
             }
@@ -133,26 +150,32 @@ namespace MotionCommotion
         }
         public void AdvanceOneStep()
         {
-            if (State != SessionState.Running || !Runner.NeedsPhysicsStep) return;
-            var previous=simulation.Ball.Position;
+            if(State!=SessionState.Running || Runner==null) return;
+            var previous=Attempt && Attempt.UsesLevel?Attempt.BallCenter:simulation.Ball.Position;
             simulation.Step((float)StepSeconds);
-            if (Attempt) Attempt.EvaluateStep(previous);
-            if (Attempt && Attempt.Outcome != AttemptOutcome.None) { Runner.FinishPhysicsStep(false); State=SessionState.Completed; accumulator=0; Changed?.Invoke(); return; }
-            Runner.FinishPhysicsStep(); CompleteIfNeeded();
+            Runner.AdvancePhysicsStep(false);
+            if(Attempt) Attempt.EvaluateStep(previous);
+            if(CompleteAttempt()) return;
+            if(Time+StepSeconds*1e-8>=TimeBudget)
+            {
+                if(Attempt) Attempt.Exhausted();
+                FinishAttempt(); return;
+            }
+            Runner.DrainInstantCommands();
         }
-        private void CompleteIfNeeded()
+        private bool CompleteAttempt()
         {
-            if (!Runner.Complete) return;
-            State = SessionState.Completed;
-            if (Attempt) Attempt.Exhausted();
-            Log("Completed. Reset to edit. Add Wait to observe travel after a kick."); Changed?.Invoke();
+            if(!Attempt || Attempt.Outcome==AttemptOutcome.None) return false;
+            FinishAttempt(); return true;
         }
+        private void FinishAttempt()
+        { Runner.Stop(); State=SessionState.Completed; accumulator=0; Changed?.Invoke(); }
         private void Fail(Exception error)
         { State = SessionState.Paused; RuntimeError = error.Message; Log("Stopped: " + error.Message); Changed?.Invoke(); }
         public void ResetExperiment()
         {
             if (Runner != null) Runner.Action -= Apply;
-            Runner = null; accumulator = 0; Feedback.Clear(); RuntimeError = null;
+            Runner = null; TimeBudget=0; accumulator = 0; Feedback.Clear(); RuntimeError = null;
             simulation.Ball.Restore(snapshot); State = SessionState.Ready;
             if (Attempt) Attempt.ResetOutcome();
             var camera=GetComponent<OrbCamera>(); if(camera) camera.Snap();

@@ -7,11 +7,17 @@
   "modal": "",
   "blocksOpen": false,
   "activeOpen": true,
+  "equationVariant": "",
+  "equationPopup": false,
+  "availableVariants": 5,
   "zoom": 5,
   "cameraX": 0,
   "cameraY": 2.5,
   "cameraMode": "Follow",
   "time": 0,
+  "timeBudget": 0,
+  "remainingTime": 0,
+  "timerText": "0.0 s",
   "mass": 1,
   "gravity": 9.8100004196167,
   "x": 0,
@@ -44,6 +50,7 @@
       "y": 108,
       "width": 1112,
       "height": 52,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -53,6 +60,7 @@
       "y": 15,
       "width": 34,
       "height": 34,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -62,6 +70,7 @@
       "y": 15,
       "width": 34,
       "height": 34,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -71,6 +80,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -80,6 +90,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -89,6 +100,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -98,6 +110,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -107,6 +120,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -116,6 +130,7 @@
       "y": 11,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -125,6 +140,7 @@
       "y": 67,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -134,6 +150,7 @@
       "y": 79,
       "width": 120,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -143,6 +160,7 @@
       "y": 79,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -152,6 +170,7 @@
       "y": 123,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -161,6 +180,7 @@
       "y": 72,
       "width": 282.239990234375,
       "height": 783,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -170,6 +190,7 @@
       "y": 72,
       "width": 282.239990234375,
       "height": 151,
+      "angle": 0,
       "enabled": true
     }
   ]

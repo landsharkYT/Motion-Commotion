@@ -49,11 +49,15 @@ const screen = async (item, y = 0.5) => {
   item = { ...item, ...visible };
   const canvas = await page.locator('canvas').boundingBox();
   const size = await page.locator('canvas').evaluate(node => ({ width: node.width, height: node.height }));
-  return { x: canvas.x + (item.x + (item.name.endsWith("/DragHandle")?Math.min(6,item.width*.5):item.width*.5)) * canvas.width / size.width, y: canvas.y + (item.y + item.height * y) * canvas.height / size.height };
+  return { x: canvas.x + (item.x + ((item.name.endsWith("/DragHandle")||item.name.endsWith("/DirectionCap"))?Math.min(6,item.width*.5):item.width*.5)) * canvas.width / size.width, y: canvas.y + (item.y + item.height * y) * canvas.height / size.height };
 };
 const click = async match => {
-  const item = await control(match); assert(item.enabled, 'Control disabled: ' + item.name);
+  let item = await control(match);
+  const retry=item.name.endsWith('/Retry');
+  if(retry) { await waitFor(s=>s.modal==='Outcome'); await delay(250); item=await control(match); }
+  assert(item.enabled, 'Control disabled: ' + item.name);
   const point = await screen(item); await page.mouse.click(point.x, point.y); await delay(350);
+  if(retry) await waitFor(s=>s.state==='Ready'&&s.modal==='');
 };
 const ensureVisible = async (match, area) => {
   for(let i=0;i<32;i++) {
@@ -94,7 +98,10 @@ const add = async name => {
   const header=last?await control(c=>c.name===last.name.replace('/SnapBottom','/DragHandle')):null;
   const scale=(target.x-surface.x)/49;
   const source=await ensureVisible(c=>c.name.includes('/Palette_'+name+'/')&&c.name.endsWith('/DragHandle'),'Palette');
-  await snapDrag(source,target,true,last?-7*scale:0,name==='Force');
+  const directed=new Set(['Force','AverageVelocity','AverageAcceleration','MotionPosition','Displacement','VelocityChange','ForceAcceleration','MotionAcceleration']);
+  const dock=last && (await state()).controls.find(c=>c.name===last.name.replace('/SnapBottom','/EquationDock'));
+  if(dock && directed.has(name)) await drag(source,dock);
+  else await snapDrag(source,target,true,last?-7*scale:0,name==='Force');
 };
 const input = async (match, text, area='Program') => {
   const field = await ensureVisible(match, area); const point = await screen(field);
@@ -109,7 +116,7 @@ const assertCompact = async () => {
   for(const area of ['Palette','Program']) {
     const viewport=current.controls.find(c=>c.name.endsWith('/'+area+'/Viewport')); if(!viewport) continue;
     const content=current.controls.find(c=>c.name.endsWith('/'+area+'/Viewport/Content')); assert(content.width<=viewport.width+1);
-    for(const item of current.controls.filter(c=>c.name.includes('/'+area+'/Viewport/Content/')&&/\/(Surface|Input_[^/]+|EquationEdit|Remove)$/.test(c.name))) {
+    for(const item of current.controls.filter(c=>c.name.includes('/'+area+'/Viewport/Content/')&&/\/(Surface|Input_[^/]+|EquationEdit|Remove|RemoveDirection|DirectionCap|DirectionDock|EquationDock)$/.test(c.name))) {
       assert(item.x>=viewport.x-1 && item.x+item.width<=viewport.x+viewport.width+1,'Clipped compact control: '+item.name);
     }
   }
@@ -118,10 +125,106 @@ const save = async name => {
   await page.screenshot({ path: new URL(name + '.png', screenshots).pathname, fullPage: true });
   await writeFile(new URL(name + '.json', output), JSON.stringify(await state(), null, 2));
 };
+const verifyGoals=async()=> {
+  await add('Direction'); await add('MotionPosition');
+  await input(c=>c.name.endsWith('/Input_s0'),'8'); await input(c=>c.name.endsWith('/Input_v0'),'0');
+  await input(c=>c.name.endsWith('/Input_a'),'0'); await input(c=>c.name.endsWith('/Input_t'),'0');
+  await add('Weight'); await input(c=>c.name.endsWith('/Input_g'),'0');
+  const goalZoom=(await state()).zoom;
+  await click(c=>c.name.endsWith('/Run')); const teleported=await waitFor(s=>s.outcome==='Won'&&s.modal==='Outcome');
+  assert.equal(teleported.time,0); assert.equal(teleported.zoom,goalZoom); assert.equal(teleported.cameraMode,'Follow'); assert(Math.abs(teleported.cameraX-teleported.x)<.01); assert(Math.abs(teleported.x-8)<.001); assert(Math.abs(teleported.gravity-9.81)<.001);
+  await save('goal-teleport-win'); await delay(250); await click(c=>c.name.endsWith('/Retry')); await waitFor(s=>s.state==='Ready'&&s.modal==='');
+  await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+  record('Position reaches the goal and wins at t=0 without Wait, suppressing a following Weight command; Retry restores editing');
+  await add('Direction'); await add('MotionPosition');
+  await input(c=>c.name.endsWith('/Input_s0'),'16'); await input(c=>c.name.endsWith('/Input_v0'),'0');
+  await input(c=>c.name.endsWith('/Input_a'),'0'); await input(c=>c.name.endsWith('/Input_t'),'0');
+  await add('Weight'); await input(c=>c.name.endsWith('/Input_g'),'0');
+  await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'&&s.time>0); await click(c=>c.name.endsWith('/Pause'));
+  const overshot=await waitFor(s=>s.state==='Paused'); assert.equal(overshot.outcome,'None'); assert(Math.abs(overshot.x-16)<.001);
+  await save('goal-teleport-overshoot'); await click(c=>c.name.endsWith('/Reset')); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+  record('Teleporting across the goal to a clear destination beyond it does not win, including during later physics');
+  await add('Direction'); await add('MotionPosition');
+  await input(c=>c.name.endsWith('/Input_s0'),'8'); await input(c=>c.name.endsWith('/Input_v0'),'0');
+  await input(c=>c.name.endsWith('/Input_a'),'0'); await input(c=>c.name.endsWith('/Input_t'),'0');
+  const box=await page.locator('canvas').boundingBox(), point={x:box.x+box.width*.75,y:box.y+box.height*.55};
+  await page.mouse.move(point.x,point.y); await page.mouse.down({button:'middle'});
+  await page.mouse.move(point.x+12,point.y+12,{steps:5}); await page.mouse.move(point.x+100,point.y+20,{steps:12}); await page.mouse.up({button:'middle'}); await delay(250);
+  const free=await waitFor(s=>s.cameraMode==='Free');
+  await click(c=>c.name.endsWith('/Run')); const wonFree=await waitFor(s=>s.outcome==='Won'&&s.modal==='Outcome');
+  assert.equal(wonFree.cameraMode,'Free'); assert.equal(wonFree.cameraX,free.cameraX); assert.equal(wonFree.cameraY,free.cameraY); assert.equal(wonFree.zoom,free.zoom);
+  await save('goal-free-view'); await delay(250); await click(c=>c.name.endsWith('/Retry')); await waitFor(s=>s.state==='Ready'&&s.modal==='');
+  await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+  record('An immediate goal win preserves a manually panned Free camera and zoom');
+};
 try {
   await page.goto(url,{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>window.__motionCommotion?.view==='Title',null,{timeout:180000});
-  if(process.env.MOTION_REARRANGEMENT_ONLY==='1') {
+  if(process.env.MOTION_DIRECTION_ONLY==='1') {
+    await click(c=>c.name.endsWith('/Play')); await click(c=>c.name.endsWith('/Level1')); await waitFor(s=>s.scene==='InGame');
+    const roots=async()=> (await state()).controls.filter(c=>/\/Content\/Command_[^/]+\/Surface$/.test(c.name));
+    await add('Force'); await waitFor(s=>s.commands===1); assert(!(await control(c=>c.name.endsWith('/Run'))).enabled);
+    const unbound=(await roots())[0], beforeOutput=await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Output'));
+    await input(c=>c.name.endsWith('/Input_angle'),'45','Palette');
+    await drag(await ensureVisible(c=>c.name.includes('/Palette_Direction/')&&c.name.endsWith('/DragHandle'),'Palette'),await control(c=>c.name.endsWith('/DirectionDock')));
+    await waitFor(s=>s.commands===2&&s.controls.some(c=>c.name.endsWith('/DirectionCap')));
+    assert((await control(c=>c.name.endsWith('/Run'))).enabled); assert.equal((await roots()).length,1);
+    const paired=(await roots())[0], cap=await control(c=>c.name.endsWith('/DirectionCap'));
+    assert(Math.abs(paired.width-unbound.width)<.1); assert(Math.abs((await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Output'))).x-beforeOutput.x)<.1);
+    const scale=cap.height/32; assert(paired.height<unbound.height+(44-30-7)*scale);
+    assert.equal((await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle'))).text,'45');
+    assert.equal((await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/DirectionArrow'))).angle,45);
+    await assertCompact(); await save('direction-equation-first');
+    record('Equation-first attachment preserves mathematical width, creates one shorter assembly and copies the angle');
+    await input(c=>c.name.endsWith('/Input_angle'),'-90','Palette');
+    await drag(await ensureVisible(c=>c.name.includes('/Palette_Direction/')&&c.name.endsWith('/DragHandle'),'Palette'),await control(c=>c.name.endsWith('/DirectionCap')));
+    await waitFor(s=>s.commands===2&&s.controls.some(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle')&&c.text==='-90'));
+    assert.equal((await roots()).length,1); await click(c=>c.name.endsWith('/RemoveDirection')); await waitFor(s=>s.commands===1);
+    assert(!(await control(c=>c.name.endsWith('/Run'))).enabled); assert((await state()).controls.some(c=>c.name.endsWith('/DirectionDock')));
+    await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0); await add('Direction');
+    assert((await state()).controls.some(c=>c.name.endsWith('/EquationDock'))); assert(!(await control(c=>c.name.endsWith('/Run'))).enabled);
+    const touch=await page.context().newCDPSession(page); await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
+    const from=await screen(await ensureVisible(c=>c.name.includes('/Palette_Force/')&&c.name.endsWith('/DragHandle'),'Palette')), to=await screen(await control(c=>c.name.endsWith('/EquationDock')));
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:101,x:from.x,y:from.y}]}); await delay(150);
+    for(let i=1;i<=12;i++) { await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:101,x:from.x+(to.x-from.x)*i/12,y:from.y+(to.y-from.y)*i/12}]}); await delay(70); }
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await waitFor(s=>s.commands===2&&s.controls.some(c=>c.name.endsWith('/DirectionCap')));
+    await save('direction-touch-cap-first');
+    const unlink=await screen(await control(c=>c.name.endsWith('/RemoveDirection')));
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:102,x:unlink.x,y:unlink.y}]}); await delay(150);
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await waitFor(s=>s.commands===1);
+    const directionFrom=await screen(await ensureVisible(c=>c.name.includes('/Palette_Direction/')&&c.name.endsWith('/DragHandle'),'Palette')), directionTo=await screen(await control(c=>c.name.endsWith('/DirectionDock')));
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:103,x:directionFrom.x,y:directionFrom.y}]}); await delay(150);
+    for(let i=1;i<=12;i++) { await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:103,x:directionFrom.x+(directionTo.x-directionFrom.x)*i/12,y:directionFrom.y+(directionTo.y-directionFrom.y)*i/12}]}); await delay(70); }
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await waitFor(s=>s.commands===2&&s.controls.some(c=>c.name.endsWith('/DirectionCap')));
+    await touch.send('Emulation.setTouchEmulationEnabled',{enabled:false}); await touch.detach();
+    assert.equal((await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle'))).text,'-90'); await save('direction-touch-equation-first');
+    await input(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle'),'30');
+    assert.equal((await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle'))).text,'30'); assert.equal((await state()).dragging,false); assert.equal((await state()).commands,2);
+    record('Replacement, unlinking, incomplete-state Run blocking and reverse assembly by touch preserve configured values');
+    await click(c=>c.name.endsWith('/Run')); const running=await waitFor(s=>s.state==='Running'&&s.time>0); assert.equal(running.timeBudget,7);
+    await click(c=>c.name.endsWith('/Pause')); await waitFor(s=>s.state==='Paused'); assert(!(await control(c=>c.name.endsWith('/RemoveDirection'))).enabled);
+    await click(c=>c.name.endsWith('/Reset')); await waitFor(s=>s.state==='Ready'); assert((await state()).controls.some(c=>c.name.endsWith('/DirectionCap')));
+    await click(c=>c.name.endsWith('/CollapseBlocks')); await waitFor(s=>!s.blocksOpen&&s.activeOpen); await delay(300);
+    const unlinkPoint=await screen(await control(c=>c.name.endsWith('/RemoveDirection'))); await page.mouse.move(unlinkPoint.x,unlinkPoint.y); await delay(300);
+    const tooltip=await control(c=>c.name.endsWith('/TooltipText')); assert.equal(tooltip.text,'Remove Direction'); assert(tooltip.x>=0); await save('direction-collapsed-tooltip');
+    await page.mouse.move(1100,600); await click(c=>c.name.endsWith('/Menu')); await click(c=>c.name.endsWith('/ToggleBlocks')); await waitFor(s=>s.blocksOpen&&s.activeOpen);
+    await add('Wait'); await waitFor(s=>s.commands===3); const last=(await roots()).at(-1), bottom=await control(c=>c.name===last.name+'/SnapBottom');
+    const unit=(await state()).controls.find(c=>c.name.endsWith('/DirectionCap'));
+    await snapDrag(unit,bottom,true,-7*scale); await waitFor(asyncState=>asyncState.controls.filter(c=>/\/Content\/Command_[^/]+\/Surface$/.test(c.name))[0]?.name===last.name);
+    await save('direction-atomic-reorder'); assert.equal((await state()).commands,3);
+    await drag(await control(c=>c.name.endsWith('/DirectionCap')),await control(c=>c.name.endsWith('/SettingsOpen'))); assert.equal((await state()).commands,3);
+    await drag(await control(c=>c.name.endsWith('/DirectionCap')),await control(c=>c.name.endsWith('/Palette/Viewport'))); await waitFor(s=>s.commands===1);
+    assert(!(await state()).controls.some(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_angle')));
+    record('The cap moves, rejects distant drops, reorders and deletes both pieces atomically; pause and Reset retain the assembly and time allowance');
+    await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0); await add('Direction'); await add('MotionPosition');
+    for(const [width,height] of [[1280,720],[1920,1080]]) { await page.setViewportSize({width,height}); await delay(500); await assertCompact(); await save('direction-'+width); }
+    record('Long equations and compact palette templates fit both desktop sizes without horizontal scrolling');
+  } else if(process.env.MOTION_GOAL_ONLY==='1') {
+    await click(c=>c.name.endsWith('/Play')); await click(c=>c.name.endsWith('/Level1')); await waitFor(s=>s.scene==='InGame');
+    const before=(await state()).zoom, box=await page.locator('canvas').boundingBox();
+    await page.mouse.move(box.x+box.width*.75,box.y+box.height*.55); await page.mouse.wheel(0,-120); await delay(350); assert((await state()).zoom<before);
+    await verifyGoals();
+  } else if(process.env.MOTION_REARRANGEMENT_ONLY==='1') {
     await click(c=>c.name.endsWith('/Play')); await click(c=>c.name.endsWith('/Level1')); await waitFor(s=>s.scene==='InGame');
     const openEquation=async name=> { await ensureVisible(c=>c.name.includes('/Palette_'+name+'/')&&c.name.endsWith('/EquationEdit'),'Palette'); await click(c=>c.name.includes('/Palette_'+name+'/')&&c.name.endsWith('/EquationEdit')); await waitFor(s=>s.modal==='EquationEditor'); };
     const closeEquation=async()=> { await page.keyboard.press('Escape'); await waitFor(s=>s.modal===''); };
@@ -152,16 +255,17 @@ try {
     await drag(pure,await control(c=>c.name.endsWith('/Program/Viewport'))); assert.equal((await state()).commands,1);
     await drag(await ensureVisible(c=>c.name===pure.name,'Palette'),await control(c=>c.name.includes('/Program/')&&c.name.endsWith('/Slot_wait')));
     await waitFor(s=>s.controls.some(c=>c.name.includes('/Program/')&&c.name.endsWith('/TimeBranch')&&c.text==='Later time')); await assertCompact(); await save('rearrange-nested-time');
-    await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.outcome==='Lost'); assert(Math.abs((await state()).time-2)<.021);
-    await click(c=>c.name.endsWith('/Retry')); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0); assert.equal((await state()).availableVariants,8);
+    await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.outcome==='Lost'&&s.modal==='Outcome'); await delay(250); assert(Math.abs((await state()).time-(await state()).timeBudget)<.021);
+    await click(c=>c.name.endsWith('/Retry')); await waitFor(s=>s.state==='Ready'&&s.modal===''); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0); assert.equal((await state()).availableVariants,8);
     record('Time isolation requires a selected branch; invalid numerical examples still permit creation; pure time blocks nest in Wait and reject the main stack; templates survive Retry and Clear');
     await input(c=>c.name.includes('/Palette_ForceMass/')&&c.name.endsWith('/Input_F'),'20','Palette');
-    await add('ForceMass'); await add('Direction'); await add('Force'); await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.outcome==='Lost');
-    assert.equal((await state()).mass,2); assert.equal((await state()).vx,1); assert.equal((await state()).time,0); await save('rearrange-runtime-mass');
-    await click(c=>c.name.endsWith('/Retry')); assert.equal((await state()).mass,1); assert.equal((await state()).availableVariants,8);
+    await add('Weight'); await input(c=>c.name.endsWith('/Input_g'),'0');
+    await add('ForceMass'); await add('Direction'); await add('Force'); await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'); await click(c=>c.name.endsWith('/Pause')); await waitFor(s=>s.state==='Paused');
+    assert.equal((await state()).mass,2); assert(Math.abs((await state()).vx-1)<.2); assert((await state()).time>0); await save('rearrange-runtime-mass');
+    await click(c=>c.name.endsWith('/Reset')); assert.equal((await state()).mass,1); assert.equal((await state()).availableVariants,8);
     await click(c=>c.name.endsWith('/SettingsOpen')); await click(c=>c.name.endsWith('/ReturnTitle')); await waitFor(s=>s.view==='Title');
     await click(c=>c.name.endsWith('/Play')); await click(c=>c.name.endsWith('/Level1')); await waitFor(s=>s.scene==='InGame'); assert.equal((await state()).availableVariants,5);
-    record('Calculated mass affects later equations and physical impulses at zero elapsed time; Retry restores mass and level reentry discards created variants');
+    record('Calculated mass affects later equations and physical impulses before observation; Retry restores mass and level reentry discards created variants');
     await openEquation('Force');
     const touch=await page.context().newCDPSession(page); await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
     const from=await screen(await control(c=>c.name.endsWith('/Variable_m'))), to=await screen(await control(c=>c.name.endsWith('/LeftSide')));
@@ -310,28 +414,35 @@ try {
   await add('Direction'); await add('Force'); await add('Wait'); await waitFor(s=>s.commands===3);
   const primaryEquation=await control(c=>c.name.includes('/Command_')&&c.name.includes('/Formula_')&&c.name.endsWith('/DragHandle'));
   await drag(primaryEquation,await control(c=>c.name.endsWith('/Palette/Viewport')));
-  await waitFor(s=>s.commands===2); assert(!(await state()).controls.some(c=>c.name.includes('/Program/')&&c.name.endsWith('/Input_a')));
-  const remainingDirection=await control(c=>/\/Content\/Command_[^/]+\/Surface\/DragHandle$/.test(c.name)&&c.text.includes('Degrees'));
-  await drag(remainingDirection,await control(c=>c.name.endsWith('/Palette/Viewport'))); await waitFor(s=>s.commands===1);
+  await waitFor(s=>s.commands===1); assert(!(await state()).controls.some(c=>c.name.includes('/Program/')&&(c.name.endsWith('/Input_a')||c.name.endsWith('/Input_angle'))));
   await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
-  await save('block-return-delete'); record('Dragging the visible primary equation or a command back to Blocks deletes the entire command');
+  await save('block-return-delete'); record('Returning the primary equation assembly to Blocks deletes both Direction and equation without deleting the next action');
+  await add('Direction'); await add('Force');
+  await input(c=>c.name.endsWith('/Input_angle'),'45'); await input(c=>c.name.endsWith('/Input_a'),'90');
+  await click(c=>c.name.endsWith('/Run')); const forceOnly=await waitFor(s=>s.state==='Running'&&s.time>0);
+  assert.equal(forceOnly.commands,2); assert.equal(forceOnly.timeBudget,7); assert(forceOnly.x>0); assert(forceOnly.remainingTime<7);
+  assert(/^\d+\.\d s$/.test(forceOnly.timerText)); await save('continuous-force-only');
+  await waitFor(s=>s.outcome==='Won');
+  await click(c=>c.name.endsWith('/Retry')); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+  record('A force-only program moves without Wait, shows the configured countdown, and lands successfully');
+  await verifyGoals();
   for(const [tile,effect] of [['AverageVelocity','Velocity'],['AverageAcceleration','Acceleration'],['MotionPosition','Position']]) {
     await add('Direction'); await add(tile); await waitFor(s=>s.commands===2);
     await input(c=>c.name.endsWith('/Input_angle'),'90');
     if(effect==='Position') await input(c=>c.name.endsWith('/Input_t'),'2');
     await assertCompact(); await save('equation-stack-'+effect.toLowerCase());
-    await click(c=>c.name.endsWith('/Run')); const result=await waitFor(s=>s.outcome==='Lost'); assert.equal(result.time,0);
-    if(effect==='Velocity') assert(Math.abs(result.vy-3)<.001 && Math.abs(result.vx)<.001);
-    if(effect==='Acceleration') assert(Math.abs(result.accelerationY-3)<.001 && Math.abs(result.vy)<.001);
-    if(effect==='Position') assert(Math.abs(result.y-16)<.001 && Math.abs(result.x)<.001);
-    await click(c=>c.name.endsWith('/Retry')); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
-    record(effect+' equation snaps into the main stack and applies its approved effect at t=0');
+    await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'); await click(c=>c.name.endsWith('/Pause')); const result=await waitFor(s=>s.state==='Paused'); assert(result.time>0);
+    if(effect==='Velocity') assert(Math.abs(result.vy-(3-9.81*result.time))<.15 && Math.abs(result.vx)<.001);
+    if(effect==='Acceleration') assert(Math.abs(result.accelerationY-3)<.001 && result.time>0);
+    if(effect==='Position') assert(Math.abs(result.y-(16-4.905*result.time*result.time))<.2 && Math.abs(result.x)<.001);
+    await click(c=>c.name.endsWith('/Reset')); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+    record(effect+' equation snaps into the main stack and its effect continues into simulation');
   }
   await add('Weight'); await input(c=>c.name.endsWith('/Input_g'),'0');
   await add('Direction'); await input(c=>c.name.endsWith('/Input_angle'),'90'); await add('AverageAcceleration'); await add('Wait'); await input(c=>c.name.endsWith('/Input_wait'),'0.5');
-  await click(c=>c.name.endsWith('/Run')); const accelerated=await waitFor(s=>s.outcome==='Lost');
-  assert(Math.abs(accelerated.time-.5)<.001 && Math.abs(accelerated.vy-1.5)<.05); assert(Math.abs(accelerated.accelerationY-3)<.001);
-  await click(c=>c.name.endsWith('/Retry')); assert.equal((await state()).accelerationY,0); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
+  await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.time>=.5); await click(c=>c.name.endsWith('/Pause')); const accelerated=await waitFor(s=>s.state==='Paused');
+  assert(accelerated.time>=.5 && Math.abs(accelerated.vy-3*accelerated.time)<.05); assert(Math.abs(accelerated.accelerationY-3)<.001);
+  await click(c=>c.name.endsWith('/Reset')); assert.equal((await state()).accelerationY,0); await click(c=>c.name.endsWith('/Clear')); await waitFor(s=>s.commands===0);
   record('Commanded acceleration acts during Wait alongside configured gravity and Reset clears its state');
   await add('Direction'); await input(c=>c.name.endsWith('/Input_angle'),'270'); await add('MotionPosition');
   await input(c=>c.name.endsWith('/Input_s0'),'0.5'); await input(c=>c.name.endsWith('/Input_v0'),'0'); await input(c=>c.name.endsWith('/Input_a'),'0'); await input(c=>c.name.endsWith('/Input_t'),'0');
@@ -416,7 +527,7 @@ try {
   await page.keyboard.press('Escape'); await waitFor(s=>s.modal===''); assert.equal((await state()).state,'Ready');
   await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'&&s.time>0);
   await click(c=>c.name.endsWith('/SettingsOpen')); const paused=await waitFor(s=>s.modal==='Settings'&&s.state==='Paused');
-  assert(!(await control(c=>c.name.endsWith('/Volume'))).enabled); await save('pass2-settings');
+  assert(!(await control(c=>c.name.endsWith('/Volume'))).enabled); assert(paused.timeBudget>paused.time); assert(Math.abs(paused.remainingTime-(paused.timeBudget-paused.time))<.001); assert(/^\d+\.\d s$/.test(paused.timerText)); await save('pass2-settings');
   const controlsButton=await control(c=>c.name.endsWith('/ControlsOpen')), titleButton=await control(c=>c.name.endsWith('/ReturnTitle'));
   assert.equal(controlsButton.width,titleButton.width); assert(Math.abs(controlsButton.height-titleButton.height)<.01);
   await click(c=>c.name.endsWith('/ControlsOpen')); await waitFor(s=>s.modal==='Controls');
@@ -426,7 +537,7 @@ try {
   const reference=await control(c=>c.name.endsWith('/ReferenceScroll/Viewport')); const referencePoint=await screen(reference);
   const referenceContent=await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'));
   await page.mouse.move(referencePoint.x,referencePoint.y); await page.mouse.wheel(0,900); await delay(300); assert.notEqual((await control(c=>c.name===referenceContent.name)).y,referenceContent.y); await save('controls-touch-scrolled');
-  assert.equal((await state()).zoom,menuZoom); assert.equal((await state()).time,paused.time);
+  assert.equal((await state()).zoom,menuZoom); assert.equal((await state()).time,paused.time); assert.equal((await state()).remainingTime,paused.remainingTime);
   await page.keyboard.press('Escape'); await waitFor(s=>s.modal==='Settings');
   await click(c=>c.name.endsWith('/ControlsOpen')); await waitFor(s=>s.modal==='Controls');
   await click(c=>c.name.endsWith('/ControlsTab0')); await save('controls-mouse-keyboard');
@@ -453,10 +564,10 @@ try {
   record('Landing opens Level complete with Level Select and Replay; Escape does not dismiss the outcome');
   await click(c=>c.name.endsWith('/Retry')); await waitFor(s=>s.state==='Ready'&&s.outcome==='None'); assert.equal((await state()).mass,3); assert.equal((await state()).commands,3); assert(!(await state()).blocksOpen && !(await state()).activeOpen);
   await click(c=>c.name.endsWith('/Menu')); await click(c=>c.name.endsWith('/ToggleBlocks')); await click(c=>c.name.endsWith('/Menu')); await click(c=>c.name.endsWith('/ToggleActive'));
-  await input(c=>c.name.endsWith('/Input_wait'),'0'); await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.outcome==='Lost'); assert.equal((await state()).time,0); await save('pass2-lost');
+  await input(c=>c.name.endsWith('/Input_wait'),'0'); await input(c=>c.name.endsWith('/Input_a'),'0'); await click(c=>c.name.endsWith('/Run')); const expired=await waitFor(s=>s.outcome==='Lost'); assert(expired.time>0); assert(Math.abs(expired.time-expired.timeBudget)<.021); await save('pass2-lost');
   await click(c=>c.name.endsWith('/LevelSelect')); await waitFor(s=>s.view==='Level Select');
   await click(c=>c.name.endsWith('/Level1')); await waitFor(s=>s.scene==='InGame'); assert.equal((await state()).mass,1); assert.equal((await state()).commands,0);
-  record('Zero-time exhaustion fails; Retry retains the draft and selection reentry starts fresh');
+  record('A stationary attempt expires on its deadline; Retry retains the draft and selection reentry starts fresh');
   for(let i=0;i<14;i++) await add('Wait'); await waitFor(s=>s.commands===14);
   await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'); await click(c=>c.name.endsWith('/Pause'));
   const scrollPaused=await waitFor(s=>s.state==='Paused');
@@ -482,7 +593,7 @@ try {
   record('Desktop sizes retain controls and Settings returns directly to Title');
   }
   assert.equal(errors.length,0,errors.join('\n')); assert.equal(await page.evaluate(()=>window.__motionCommotionTelemetryError),undefined);
-  await writeFile(new URL(process.env.MOTION_REARRANGEMENT_ONLY==='1'?'rearrangement-web-results.json':process.env.MOTION_MENU_REFERENCE_ONLY==='1'?'menu-reference-results.json':'web-results.json',output),JSON.stringify({passed:true,checks,errors},null,2)); console.log(JSON.stringify({passed:true,checks},null,2));
+  await writeFile(new URL(process.env.MOTION_DIRECTION_ONLY==='1'?'direction-web-results.json':process.env.MOTION_GOAL_ONLY==='1'?'goal-web-results.json':process.env.MOTION_REARRANGEMENT_ONLY==='1'?'rearrangement-web-results.json':process.env.MOTION_MENU_REFERENCE_ONLY==='1'?'menu-reference-results.json':'web-results.json',output),JSON.stringify({passed:true,checks,errors},null,2)); console.log(JSON.stringify({passed:true,checks},null,2));
 } catch(error) {
-  await save('pass2-failure').catch(()=>{}); await writeFile(new URL(process.env.MOTION_REARRANGEMENT_ONLY==='1'?'rearrangement-web-results.json':process.env.MOTION_MENU_REFERENCE_ONLY==='1'?'menu-reference-results.json':'web-results.json',output),JSON.stringify({passed:false,checks,errors,failure:String(error),stack:error.stack},null,2)); throw error;
+  await save('pass2-failure').catch(()=>{}); await writeFile(new URL(process.env.MOTION_DIRECTION_ONLY==='1'?'direction-web-results.json':process.env.MOTION_GOAL_ONLY==='1'?'goal-web-results.json':process.env.MOTION_REARRANGEMENT_ONLY==='1'?'rearrangement-web-results.json':process.env.MOTION_MENU_REFERENCE_ONLY==='1'?'menu-reference-results.json':'web-results.json',output),JSON.stringify({passed:false,checks,errors,failure:String(error),stack:error.stack},null,2)); throw error;
 } finally { await browser.close(); server?.kill(); }

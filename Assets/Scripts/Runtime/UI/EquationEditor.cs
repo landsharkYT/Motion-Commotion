@@ -97,6 +97,7 @@ namespace MotionCommotion
         }
         public void BeginDrag(string token,RectTransform origin,PointerEventData data)
         {
+            content.GetComponentInParent<ScrollRect>().StopMovement();
             CancelPopup(); dragged=token; draggedVariable=token;
             foreach(var parent in origin.GetComponentsInParent<EquationSymbolDrag>().Skip(1))
                 if(parent.Token=="t2" || Enum.GetValues(typeof(EquationOperation)).Cast<EquationOperation>().Any(operation=>Draft.CanMove(parent.Token,operation)) && token!="t") { origin=(RectTransform)parent.transform; dragged=parent.Token; break; }

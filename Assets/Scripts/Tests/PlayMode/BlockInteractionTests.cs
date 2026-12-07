@@ -39,7 +39,7 @@ namespace MotionCommotion.Tests
             bool handled=ExecuteEvents.ExecuteHierarchy(palette.gameObject,pointer,ExecuteEvents.dropHandler);
             workspace.EndDrag(); yield return null; yield return null;
             Assert.That(handled,Is.True,"The Blocks panel must accept a return/delete drop.");
-            Assert.That(session.Program.Commands.Contains(command),Is.False); Assert.That(session.Program.Commands.Count,Is.EqualTo(2));
+            Assert.That(session.Program.Commands.Contains(command),Is.False); Assert.That(session.Program.Commands.Count,Is.EqualTo(1));
         }
         [UnityTest] public IEnumerator ReturningANestedFormulaDeletesOnlyThatFormula()
         {

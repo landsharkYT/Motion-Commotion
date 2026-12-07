@@ -67,10 +67,7 @@ namespace MotionCommotion
                 UiFactory.Height(pair.Key.gameObject,Mathf.Max(14,pair.Key.cachedTextGeneratorForLayout.GetPreferredHeight(pair.Key.text,settings)/pair.Key.pixelsPerUnit));
             }
         }
-        private static string VariableName(string name)
-        {
-            switch(name) { case "s0":return "s₀"; case "v0":return "v₀"; case "ds":return "Δs"; case "dv":return "Δv"; case "dt":return "Δt"; default:return name; }
-        }
+        private static string VariableName(string name)=>FormulaNotation.Symbol(name);
         private Text MathText(Transform parent,string name,string value,bool labeled=false)
         {
             Transform target=parent;

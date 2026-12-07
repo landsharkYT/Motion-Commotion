@@ -1,5 +1,11 @@
 # Pass 2 specification
 
+> Direction update: [Direction attachments](direction-attachments.md) presents each Direction/action pair as one compact cap-and-equation assembly. Pairs move and delete atomically; explicit attachment is required. Compilation and time allowance still count both pieces.
+
+> Goal update: [Win-zone forgiveness and teleportation](win-zone-forgiveness.md) supersedes strict top-contact, approach-history and teleport-exclusion rules below. Goal overlap or physical passage wins; valid teleport destinations are checked immediately.
+
+> Timing update: [Continuous physics and Wait](continuous-physics-and-wait.md) supersedes the Wait-only stepping and command-exhaustion termination rules below. Physics runs until a level outcome or the configured simulation deadline; Wait delays subsequent commands.
+
 The [equation rearrangement contract](equation-rearrangement.md#consolidated-approved-contract) supersedes earlier disabled-pencil and Active-pencil rules. Pencils are functional and appear only in Blocks.
 
 The later [outcome and Controls contract](outcome-and-controls-menus.md#exact-ui-copy-proposal) supersedes the outcome icon row and defines the Settings > Controls reference.

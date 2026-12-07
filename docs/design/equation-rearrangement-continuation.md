@@ -1,5 +1,7 @@
 # Equation rearrangement continuation
 
+> Follow-up status: input symbol formatting and touch-scroll inertia fixes are now in the working tree. Nested equations in Wait use the available card width. Current native verification passes 88 EditMode and 73 PlayMode tests. The active timing contract is [Continuous physics and Wait](continuous-physics-and-wait.md); the checkpoint notes below describe the earlier state. See [current verification](../verification/reports/continuous-physics.md) for final browser/review evidence.
+
 This is a requested checkpoint commit, not a declaration that the entire feature has passed final acceptance.
 
 ## Authority and approvals

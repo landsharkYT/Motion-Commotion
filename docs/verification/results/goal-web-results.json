@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "Position reaches the goal and wins at t=0 without Wait, suppressing a following Weight command; Retry restores editing",
+    "Teleporting across the goal to a clear destination beyond it does not win, including during later physics",
+    "An immediate goal win preserves a manually panned Free camera and zoom"
+  ],
+  "errors": []
+}

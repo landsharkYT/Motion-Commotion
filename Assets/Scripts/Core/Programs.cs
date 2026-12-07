@@ -9,6 +9,8 @@ namespace MotionCommotion.Core
         public string Id { get; } = Guid.NewGuid().ToString("N");
         public CommandKind Kind { get; }
         public NumericInput Value { get; }
+        public bool DirectionAttachmentInitialized;
+        public string DirectionTargetId;
         public ProgramCommand(CommandKind kind)
         {
             Kind = kind;
@@ -99,12 +101,12 @@ namespace MotionCommotion.Core
                 try
                 {
                     double value, gravity = 0;
-                    if(EquationCommands.RequiresDirection(command.Kind) && (i==0 || program.Commands[i-1].Kind!=CommandKind.Direction))
+                    if(EquationCommands.RequiresDirection(command.Kind) && (i==0 || !ProgramEditing.IsPair(program.Commands[i-1],command)))
                         throw new FormulaError(command.Id,"This equation needs its own immediately preceding Direction.");
                     switch (command.Kind)
                     {
                         case CommandKind.Direction:
-                            if (i + 1 == program.Commands.Count || !EquationCommands.RequiresDirection(program.Commands[i + 1].Kind))
+                            if (i + 1 == program.Commands.Count || !ProgramEditing.IsPair(command,program.Commands[i + 1]))
                                 throw new FormulaError(command.Id, "Direction must be immediately followed by a directed equation.");
                             value = FormulaEvaluator.Read(command.Value, new InputDefinition("angle", Dimension.Angle, "0"), mass, command.Id);
                             value = ((value % 360) + 360) % 360;

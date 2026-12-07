@@ -80,13 +80,14 @@ namespace MotionCommotion.Tests
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Mass)); var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Expression=new FormulaExpression(FormulaId.EarlierTime); session.Program.Commands.Add(wait);
             session.ProgramChanged(); Assert.That(session.Run(),Is.False); Assert.That(session.Simulation.Ball.Mass,Is.EqualTo(1)); Assert.That(session.Time,Is.Zero);
             wait.Value.Expression=new FormulaExpression(FormulaId.LaterTime); session.ProgramChanged(); Assert.That(session.Run(),Is.True);
-            while(session.State==SessionState.Running) session.AdvanceOneStep(); Assert.That(session.Time,Is.EqualTo(2).Within(.021)); yield return null;
+            while(session.State==SessionState.Running) session.AdvanceOneStep(); Assert.That(session.Time,Is.EqualTo(session.TimeBudget).Within(.021)); yield return null;
         }
         [UnityTest] public IEnumerator AllVariantsFitPaletteAndPureVariantsRejectMainStack()
         {
             foreach(var definition in FormulaVariants.Additional) workspace.AddVariant(new FormulaExpression(FormulaVariants.Family(definition.Id)),definition.Id);
             yield return null; yield return null; Canvas.ForceUpdateCanvases();
             Assert.That(workspace.AvailableVariants.Count(),Is.EqualTo(18));
+            Assert.That(session.GetComponentsInChildren<Text>().Any(x=>x.text.StartsWith("vbar") || x.text.StartsWith("abar")),Is.False,"Mean-variable labels must use proper mathematical bars");
             var cards=session.GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Palette_")).ToArray();
             foreach(var card in cards)
             {

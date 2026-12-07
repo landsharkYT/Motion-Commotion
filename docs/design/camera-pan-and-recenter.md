@@ -1,5 +1,7 @@
 # Camera pan and recenter interview
 
+> Outcome presentation: [Goal-region behavior](win-zone-forgiveness.md#outcome-camera-presentation) frames a winning ball before opening the result menu when already following. Zoom and Free view are preserved.
+
 Status: all design decisions approved, implemented and verified. Acceptance: 111 native tests, 32 browser groups, independent review 9.2/10.
 
 ## Requested behavior

@@ -23,7 +23,8 @@ namespace MotionCommotion
             public int availableVariants;
             public float zoom,cameraX,cameraY;
             public string cameraMode;
-            public double time;
+            public double time,timeBudget,remainingTime;
+            public string timerText;
             public float mass, gravity, x, y, vx, vy, accelerationX, accelerationY;
             public string runtimeError, speedWarning;
             public float visualX,visualY;
@@ -38,7 +39,7 @@ namespace MotionCommotion
             public List<Control> controls=new List<Control>();
         }
         [Serializable] private sealed class Control
-        { public string name, text; public float x,y,width,height; public bool enabled; }
+        { public string name, text; public float x,y,width,height,angle; public bool enabled; }
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")] private static extern void MC_Report(string json);
 #endif
@@ -69,20 +70,22 @@ namespace MotionCommotion
             var equationEditor=GetComponentInChildren<EquationEditor>();
             if(equationEditor && equationEditor.Draft!=null) { snapshot.equationVariant=equationEditor.Draft.Variant?.ToString()??""; snapshot.equationPopup=equationEditor.PopupOpen; }
             foreach(var symbol in GetComponentsInChildren<EquationSymbolDrag>()) Add(snapshot,symbol.transform as RectTransform,true);
+            foreach(var dock in GetComponentsInChildren<DirectionAttachment>()) Add(snapshot,dock.transform as RectTransform,session && session.Editable);
+            foreach(var arrow in GetComponentsInChildren<DirectionArrow>()) Add(snapshot,arrow.transform as RectTransform,true);
             foreach(var drop in GetComponentsInChildren<EquationEditorDrop>()) Add(snapshot,drop.transform as RectTransform,true);
             var hud=GetComponent<SimulationHUD>();
-            if(hud) snapshot.measurements=hud.MeasurementText;
+            if(hud) { snapshot.measurements=hud.MeasurementText; snapshot.timerText=hud.TimerText; }
             if(session)
             {
                 var ball=session.Simulation.Ball;
                 snapshot.runtimeError=session.RuntimeError; snapshot.accelerationX=Safe(ball.CommandedAcceleration.x); snapshot.accelerationY=Safe(ball.CommandedAcceleration.y);
-                snapshot.state=session.State.ToString(); snapshot.time=session.Time; snapshot.mass=Safe(ball.Mass); snapshot.gravity=Safe(ball.Gravity);
+                snapshot.state=session.State.ToString(); snapshot.time=session.Time; snapshot.timeBudget=session.TimeBudget; snapshot.remainingTime=session.RemainingTime; snapshot.mass=Safe(ball.Mass); snapshot.gravity=Safe(ball.Gravity);
                 snapshot.physicalStateFinite=ball.IsFinite;
                 snapshot.x=Safe(ball.Position.x); snapshot.y=Safe(ball.Position.y); snapshot.vx=Safe(ball.Velocity.x); snapshot.vy=Safe(ball.Velocity.y); snapshot.commands=session.Program.Commands.Count;
                 snapshot.visualX=Safe(ball.transform.position.x); snapshot.visualY=Safe(ball.transform.position.y);
                 snapshot.validation=session.Validation==null?"":string.Join("; ",session.Validation.Issues.ConvertAll(x=>x.Message));
             }
-            foreach(var label in GetComponentsInChildren<Text>()) if(label.name=="Error" || label.name=="DropError" || label.name=="SpeedWarning" || label.name=="EditorFeedback" || label.name=="TimeBranch") Add(snapshot,label.rectTransform,true);
+            foreach(var label in GetComponentsInChildren<Text>()) if(label.name=="Error" || label.name=="DropError" || label.name=="SpeedWarning" || label.name=="EditorFeedback" || label.name=="TimeBranch" || label.name=="TooltipText") Add(snapshot,label.rectTransform,true);
             foreach(var selectable in GetComponentsInChildren<Selectable>()) Add(snapshot,selectable.transform as RectTransform,selectable.IsInteractable());
             foreach(var header in GetComponentsInChildren<BlockDrag>()) Add(snapshot,header.transform as RectTransform,true);
             foreach(var slot in GetComponentsInChildren<FormulaDrop>()) Add(snapshot,slot.transform as RectTransform,true);
@@ -107,7 +110,8 @@ namespace MotionCommotion
             string path=rect.name; var parent=rect.parent;
             while(parent) { path=parent.name+"/"+path; parent=parent.parent; }
             var text=rect.GetComponentInChildren<Text>(); var input=rect.GetComponent<InputField>();
-            snapshot.controls.Add(new Control {name=path,text=input?input.text:text?text.text:"",x=corners[0].x,y=Screen.height-corners[2].y,width=corners[2].x-corners[0].x,height=corners[2].y-corners[0].y,enabled=enabled});
+            var arrow=rect.GetComponent<DirectionArrow>();
+            snapshot.controls.Add(new Control {name=path,text=input?input.text:text?text.text:"",x=corners[0].x,y=Screen.height-corners[2].y,width=corners[2].x-corners[0].x,height=corners[2].y-corners[0].y,enabled=enabled,angle=arrow?arrow.Icon.Angle:0});
         }
     }
 }

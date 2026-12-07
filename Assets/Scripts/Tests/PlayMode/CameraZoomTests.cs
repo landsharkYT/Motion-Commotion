@@ -86,7 +86,9 @@ namespace MotionCommotion.Tests
             var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="2"; session.Program.Commands.Add(wait); Assert.That(session.Run(),Is.True); session.TogglePause();
             var position=session.Simulation.Ball.Position; double time=session.Time; float zoom=follow.Zoom;
             yield return Wheel(MapPoint,1); Assert.That(follow.Zoom,Is.LessThan(zoom)); Assert.That(session.Time,Is.EqualTo(time)); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(position));
-            session.ResetExperiment(); wait.Value.Text="0"; Assert.That(session.Run(),Is.True); yield return null;
+            session.ResetExperiment(); wait.Value.Text="0"; Assert.That(session.Run(),Is.True);
+            for(int i=0;i<1000 && session.State==SessionState.Running;i++) session.AdvanceOneStep();
+            yield return null;
             Assert.That(follow.TryZoom(MapPoint,.5f),Is.False);
         }
         [UnityTest] public IEnumerator InspectorLimitsBelowLevelDefaultStillFrameBallOnReset()

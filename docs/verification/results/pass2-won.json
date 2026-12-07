@@ -7,23 +7,29 @@
   "modal": "Outcome",
   "blocksOpen": false,
   "activeOpen": false,
+  "equationVariant": "",
+  "equationPopup": false,
+  "availableVariants": 5,
   "zoom": 5,
-  "cameraX": 7.081320285797119,
-  "cameraY": 3.342456817626953,
+  "cameraX": 7.000360012054443,
+  "cameraY": 3.457399845123291,
   "cameraMode": "Follow",
-  "time": 1.28,
+  "time": 1.1,
+  "timeBudget": 10,
+  "remainingTime": 8.9,
+  "timerText": "8.9 s",
   "mass": 3,
   "gravity": 9.8100004196167,
-  "x": 8.145873069763184,
-  "y": 0.004374988377094269,
+  "x": 7.000360012054443,
+  "y": 0.9573997259140015,
   "vx": 6.363961219787598,
-  "vy": 0,
+  "vy": -4.427035331726074,
   "accelerationX": 0,
   "accelerationY": 0,
   "runtimeError": "",
   "speedWarning": "",
-  "visualX": 8.145873069763184,
-  "visualY": 0.004374988377094269,
+  "visualX": 7.000360012054443,
+  "visualY": 0.9573997259140015,
   "commands": 3,
   "snapIndex": -1,
   "horizontalScrollers": 0,
@@ -35,7 +41,7 @@
   "mouseY": 854,
   "hit": "OutcomeModal",
   "notice": "",
-  "measurements": "Completed   t = 1.28 s\nPosition (8.1459, 0.004375) m\nVelocity (6.364, 0) m/s\nMass  3 kg    Gravity  9.81",
+  "measurements": "Completed   t = 1.1 s\nPosition (7.0004, 0.9574) m\nVelocity (6.364, -4.427) m/s\nMass  3 kg    Gravity  9.81",
   "controls": [
     {
       "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SpeedWarning",
@@ -44,6 +50,7 @@
       "y": 108,
       "width": 1400,
       "height": 52,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -53,6 +60,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -62,6 +70,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -71,6 +80,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -80,6 +90,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -89,6 +100,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -98,6 +110,7 @@
       "y": 11,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -107,6 +120,7 @@
       "y": 67,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -116,6 +130,7 @@
       "y": 419.1999816894531,
       "width": 304,
       "height": 58,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -125,6 +140,7 @@
       "y": 489.1999816894531,
       "width": 304,
       "height": 58,
+      "angle": 0,
       "enabled": true
     }
   ]

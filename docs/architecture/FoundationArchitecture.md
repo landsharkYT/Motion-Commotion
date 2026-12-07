@@ -1,5 +1,11 @@
 # Motion Commotion foundation architecture
 
+> Direction update: [Direction attachments](../design/direction-attachments.md) presents each Direction/action pair as one compact cap-and-equation assembly. Pairs move and delete atomically; explicit attachment is required. Compilation and time allowance still count both pieces.
+
+> Goal update: [Win-zone forgiveness and teleportation](../design/win-zone-forgiveness.md) supersedes strict top-contact, approach-history and teleport-exclusion rules below. Goal overlap or physical passage wins; valid teleport destinations are checked immediately.
+
+> Timing update: [Continuous physics and Wait](../design/continuous-physics-and-wait.md) supersedes the Wait-only stepping and command-exhaustion termination rules below. Physics runs until a level outcome or the configured simulation deadline; Wait delays subsequent commands.
+
 ## Status
 
 The architecture and scene behavior below are accepted for the runtime foundation. The four scenes are Title, InGame, LevelEditor, and Sandbox. The script names below describe responsibilities and can change during implementation.
@@ -93,11 +99,11 @@ The scene architecture must retain the current scope: a mechanics test space, no
 
 The [pass 2 specification](../design/pass2spec.md) supersedes the former demonstration-only presentation. Title now contains distinct title and selection views. Tile 1 opens a replaceable gap fixture; the other tiles are locked. LevelEditor remains a placeholder.
 
-GameplayScreen owns sidebar visibility, modal input/focus, and outcome presentation. BlockWorkspace presents the existing typed program as compact connected blocks. LevelAttempt owns top-surface landing and fall detection. LevelEnvironment supplies a serialized landing-surface reference, and LevelDefinition supplies environment, spawn, camera, fall, and hint configuration. OrbCamera follows the rendered orb at fixed zoom and responds to sidebar viewport changes.
+GameplayScreen owns sidebar visibility, modal input/focus, and outcome presentation. BlockWorkspace presents the existing typed program as compact connected blocks. LevelAttempt owns goal-region overlap, swept-circle crossing and fall detection. LevelEnvironment supplies a serialized landing-surface reference, adjustable goal padding/height and a Scene-view outline, and LevelDefinition supplies environment, spawn, camera, fall, and hint configuration. OrbCamera follows the rendered orb at fixed zoom and responds to sidebar viewport changes.
 
-MotionCommotionSession remains the single execution/physics coordinator. It evaluates level contacts after each physical step and before dispatching any following instant commands. A terminal physical step is recorded in ProgramRunner without draining subsequent commands. This preserves correct elapsed time and ensures a final-step landing takes precedence over exhaustion. Sandbox disables level-outcome policy and retains ordinary command completion for mechanics tests.
+MotionCommotionSession remains the single execution/physics coordinator. It evaluates goal passage after each physical step and before dispatching any following instant commands. It also checks starting overlap after full preflight and accepted teleport destinations at their current timestamp. A terminal physical step is recorded in ProgramRunner without draining subsequent commands. This preserves correct elapsed time and ensures a final-step landing takes precedence over exhaustion. Sandbox disables level-outcome policy and uses the same simulation deadline for mechanics tests.
 
-The session's Completed execution state is distinct from LevelAttempt's Won/Lost outcome. Only Wait advances time. Opening Settings or Hint pauses execution; closing an overlay never resumes it. Scene replacement destroys the session and its subscriptions. Title-screen view selection is transient navigation intent, not saved progression.
+The session's Completed execution state is distinct from LevelAttempt's Won/Lost outcome. Physics, instruction delays and deadline consumption share one continuously stepped simulation clock; Wait delays following commands. Opening Settings or Hint pauses execution; closing an overlay never resumes it. Scene replacement destroys the session and its subscriptions. Title-screen view selection is transient navigation intent, not saved progression.
 
 The default-asset generator includes pass 2 and remains an explicit overwrite operation. Existing asset GUIDs and the five assembly boundaries remain in place. See [README](../../README.md) for current entry points and verification commands.
 
@@ -105,9 +111,9 @@ The default-asset generator includes pass 2 and remains an explicit overwrite op
 
 The [standalone equation contract](../design/standalone-equation-actions.md) defines the current behavior and supersedes older nested-only restrictions.
 
-`EquationCommands` maps the five formula identities to Velocity, Acceleration, Position, Force, and Weight command kinds. `ProgramValidator` checks dimensions, output ranges, and fresh Direction pairing before execution. `ProgramRunner` emits instantaneous actions at the current timestamp. Only Wait requests physics steps.
+`EquationCommands` maps the five formula identities to Velocity, Acceleration, Position, Force, and Weight command kinds. `ProgramValidator` checks dimensions, output ranges, and fresh Direction pairing before execution. `ProgramRunner` emits instantaneous actions at the current timestamp. Wait schedules delays; physics continues after the command queue ends until a level outcome or the simulation deadline.
 
-`MotionCommotionSession` applies those actions through `BallBody`. Velocity replaces the velocity vector. Commanded acceleration is stored separately from gravity and applied as mass times acceleration before each physics step. Position uses the captured starting origin, checks destination overlap, and clears prior landing-approach history. Physical snapshots include commanded acceleration for Reset.
+`MotionCommotionSession` applies those actions through `BallBody`. Velocity replaces the velocity vector. Commanded acceleration is stored separately from gravity and applied as mass times acceleration before each physics step. Position uses the captured starting origin, rejects solid-overlap destinations, and checks the accepted destination for immediate success. Displacement uses the current origin. Both preserve velocity and commanded acceleration. Teleport paths never enter physical swept-goal checks. ProgramRunner.Stop suppresses any remaining same-instant actions when a goal is reached. Physical snapshots include commanded acceleration for Reset.
 
 A nested formula remains a pure scalar value. It does not emit its standalone action. Formula inputs remain entered values rather than automatic references to current body state.
 

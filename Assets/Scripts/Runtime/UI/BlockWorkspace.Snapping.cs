@@ -30,6 +30,8 @@ namespace MotionCommotion
             if(!source || !CommitEdits(source.transform)) return;
             var error=TemplateError(payload); if(error!=null) { notice.text=error; return; }
             drag=payload;
+            dragCandidate=payload.Command??(payload.Palette?CommandFrom(payload):null);
+            if(payload.Command==null && dragCandidate!=null && dragCandidate.Kind==CommandKind.Direction) dragCandidate.DirectionAttachmentInitialized=true;
             var copy=Instantiate(source,dragLayer); copy.name="DragGhost"; copy.ShowEquationEdit(false); ghost=(RectTransform)copy.transform;
             ghost.localScale=new Vector3(source.transform.lossyScale.x/dragLayer.lossyScale.x,source.transform.lossyScale.y/dragLayer.lossyScale.y,1);
             ghost.position=source.transform.position;
@@ -48,6 +50,15 @@ namespace MotionCommotion
             if(!session.Editable) { EndDrag(); return; }
             RectTransformUtility.ScreenPointToLocalPointInRectangle(dragLayer,data.position,data.pressEventCamera,out var pointer);
             ghost.localPosition=pointer+grabOffset; snapIndex=-1; snapPreview.gameObject.SetActive(false);
+            ClearAttachmentHighlight();
+            var hits=new System.Collections.Generic.List<RaycastResult>(); EventSystem.current.RaycastAll(data,hits);
+            foreach(var hit in hits)
+            {
+                var dock=hit.gameObject.GetComponentInParent<DirectionAttachment>();
+                if(!dock) continue;
+                if(Compatible(dock,AttachmentCandidate())) { highlightedAttachment=dock; dock.Highlight.color=new Color(.55f,.9f,.7f); return; }
+                break;
+            }
             if(drag.Expression!=null || drag.TemplateExpression!=null && FormulaVariants.IsPure(drag.TemplateExpression.Formula)) return;
             var viewport=program.parent as RectTransform;
             if(!RectTransformUtility.RectangleContainsScreenPoint(viewport,data.position,data.pressEventCamera)) return;
@@ -63,13 +74,14 @@ namespace MotionCommotion
             }
             if(session.Program.Commands.Count==0 && startTarget)
                 Consider(0,Connector(startTarget,true),true);
-            for(int i=0;i<cards.Count;i++)
+            foreach(var group in ProgramEditing.Groups(session.Program))
             {
-                if(drag.Command!=null && cards[i].Key==drag.Command.Id) continue;
-                var surface=cards[i].Value.Background.rectTransform;
+                if(drag.Command!=null && (group.Command==drag.Command || group.Direction==drag.Command)) continue;
+                var card=cards.Find(x=>x.Key==group.Command.Id).Value;
+                var surface=card.Background.rectTransform;
                 var top=Connector(surface,true);
                 var bottom=Connector(surface,false); bottom.y+=BlockShape.ConnectorDepth*surface.lossyScale.y;
-                Consider(i,top,true); Consider(i+1,bottom,true);
+                Consider(group.Index,top,true); Consider(group.Index+group.Count,bottom,true);
             }
             if(snapIndex<0) return;
             ghost.position+=adjustment;
@@ -83,6 +95,7 @@ namespace MotionCommotion
         public void EndDrag()
         {
             if(highlightedInput) HighlightInput(highlightedInput,false);
+            ClearAttachmentHighlight(); dragCandidate=null;
             drag=null; snapIndex=-1; if(ghost) Destroy(ghost.gameObject); if(snapPreview) Destroy(snapPreview.gameObject);
             ghost=null; ghostSurface=null; snapPreview=null;
         }
@@ -90,13 +103,13 @@ namespace MotionCommotion
         {
             if(!session.Editable || drag==null) return;
             MoveDrag(data);
+            if(highlightedAttachment) { DropAttachment(highlightedAttachment); return; }
             if(snapIndex<0) { notice.text="Invalid placement"; return; }
-            var command=drag.Command;
-            if(command==null && drag.Palette) command=CommandFrom(drag);
+            var command=dragCandidate;
             if(command==null) { notice.text="Invalid placement"; return; }
-            int insertion=snapIndex, old=session.Program.Commands.IndexOf(command);
-            if(old>=0) { session.Program.Commands.RemoveAt(old); if(old<insertion) insertion--; }
-            session.Program.Commands.Insert(Mathf.Clamp(insertion,0,session.Program.Commands.Count),command); rebuild=true; notice.text="";
+            if(drag.Command!=null) { if(!ProgramEditing.Move(session.Program,command,snapIndex)) { notice.text="Invalid placement"; return; } }
+            else session.Program.Commands.Insert(Mathf.Clamp(snapIndex,0,session.Program.Commands.Count),command);
+            rebuild=true; notice.text="";
         }
         public void DropOnPalette()
         {
@@ -104,7 +117,7 @@ namespace MotionCommotion
             if(drag.Palette) { notice.text=""; return; }
             if(drag.Command!=null)
             {
-                if(!session.Program.Commands.Remove(drag.Command)) return;
+                if(!ProgramEditing.Remove(session.Program,drag.Command)) return;
             }
             else if(drag.Source!=null) drag.Source.Expression=null;
             else return;

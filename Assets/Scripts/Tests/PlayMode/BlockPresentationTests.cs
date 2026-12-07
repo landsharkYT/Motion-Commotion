@@ -38,8 +38,12 @@ namespace MotionCommotion.Tests
             var data=Begin(Palette(name));
             var last=workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Command_")).LastOrDefault();
             Vector2 target=last?Edge(last.Background.rectTransform,false)+Vector2.up*7*last.Background.transform.lossyScale.y:Edge((RectTransform)workspace.ProgramContainer.Find("StartConnector"),true);
-            Place(data,target,true); Assert.That(workspace.SnapIndex,Is.GreaterThanOrEqualTo(0));
-            workspace.DropCommand(data); workspace.EndDrag(); yield return null; yield return null; Canvas.ForceUpdateCanvases();
+            var dock=last?last.GetComponentsInChildren<DirectionAttachment>().FirstOrDefault(x=>!x.AcceptDirection):null;
+            var entry=Palette(name).Header.GetComponent<BlockDrag>().Payload.Palette;
+            if(dock && entry.IsFormula && !FormulaVariants.IsPure(entry.Formula) && EquationCommands.RequiresDirection(EquationCommands.ForFormula(entry.Formula)))
+            { data.position=((RectTransform)dock.transform).TransformPoint(((RectTransform)dock.transform).rect.center); workspace.DropAttachment(dock); }
+            else { Place(data,target,true); Assert.That(workspace.SnapIndex,Is.GreaterThanOrEqualTo(0)); workspace.DropCommand(data); }
+            workspace.EndDrag(); yield return null; yield return null; Canvas.ForceUpdateCanvases();
         }
         [UnityTest] public IEnumerator EquationsHaveOnlyWhiteCenteredRightHandInputsAndProperNotation()
         {
@@ -100,7 +104,7 @@ namespace MotionCommotion.Tests
                 var previous=Edge(roots[i-1].Background.rectTransform,false); var current=Edge(roots[i].Background.rectTransform,true);
                 Assert.That(current.x,Is.EqualTo(previous.x).Within(.1)); Assert.That(current.y-previous.y,Is.EqualTo(7*roots[i].transform.lossyScale.y).Within(.1));
             }
-            string moved=session.Program.Commands[2].Id; var data=Begin(roots[2]);
+            string moved=session.Program.Commands[2].Id; var data=Begin(roots.Last());
             Place(data,Edge(roots[0].Background.rectTransform,true),true); Assert.That(workspace.SnapIndex,Is.Zero);
             workspace.DropCommand(data); workspace.EndDrag(); yield return null; yield return null;
             Assert.That(session.Program.Commands[0].Id,Is.EqualTo(moved)); Assert.That(session.Program.Commands.Count,Is.EqualTo(3));
@@ -154,7 +158,7 @@ namespace MotionCommotion.Tests
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction)); session.Program.Commands.Add(new ProgramCommand(CommandKind.Force)); session.Program.Commands.Add(new ProgramCommand(CommandKind.Wait));
             screen.SetPanels(false,false); workspace.Rebuild(); session.EditMass("7");
             screen.SetPanels(true,true); yield return null; Canvas.ForceUpdateCanvases(); yield return null;
-            Assert.That(workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Count(x=>x.name.StartsWith("Command_")),Is.EqualTo(3));
+            Assert.That(workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Count(x=>x.name.StartsWith("Command_")),Is.EqualTo(2));
             Assert.That(workspace.ProgramContainer.GetComponentsInChildren<InputField>().Any(x=>x.name=="Input_wait"),Is.True);
             Assert.That(Palette("Force").GetComponentsInChildren<InputField>().Single(x=>x.name=="Input_m").text,Is.EqualTo("7"));
             var times=Palette("MotionPosition").GetComponentsInChildren<InputField>().Where(x=>x.name=="Input_t").ToArray(); times[0].text="9"; times[0].onEndEdit.Invoke(times[0].text); Assert.That(times[1].text,Is.EqualTo("9"));

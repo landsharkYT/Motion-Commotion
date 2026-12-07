@@ -42,6 +42,7 @@ def verify():
         'Assets/Scenes/Application/InGame.unity',
         'Assets/Scenes/Application/LevelEditor.unity',
         'Assets/Scenes/Testing/Sandbox.unity',
+        'Assets/Scenes/Application/LevelEditorMenu.unity',
     ]
     settings = (ROOT / 'ProjectSettings/EditorBuildSettings.asset').read_text()
     assert re.findall(r'    path: (.*)', settings) == scenes, 'Unexpected build scene inventory/order'

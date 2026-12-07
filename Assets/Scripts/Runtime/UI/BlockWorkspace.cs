@@ -67,7 +67,7 @@ namespace MotionCommotion
         {
             var card=Instantiate(cardPrefab,palette); card.name="Palette_"+entry.name;
             card.Remove.gameObject.SetActive(false); card.Error.gameObject.SetActive(false); card.ShowEquationEdit(entry.IsFormula);
-            card.BaseColor=entry.Color; card.Background.color=entry.Color; PrepareCard(card,()=>PanelWidth(palette),entry.IsFormula?FormulaWidth(entry.Formula):entry.Command==CommandKind.Direction?144:100);
+            card.BaseColor=entry.Color; card.Background.color=entry.Color; PrepareCard(card,()=>PanelWidth(palette),entry.IsFormula?FormulaWidth(entry.Formula):entry.Command==CommandKind.Direction?196:100);
             var payload=new DragPayload{Palette=entry};
             string label=entry.IsFormula?FormulaCatalog.Get(entry.Formula).Label:entry.Command.ToString();
             if(entry.IsFormula)
@@ -78,8 +78,9 @@ namespace MotionCommotion
             else
             {
                 payload.TemplateCommand=entry.CreateCommand();
-                Title(card,entry.Command==CommandKind.Direction?"Degrees":"");
-                DrawInput(card.Body,payload.TemplateCommand.Value,new InputDefinition(entry.Command==CommandKind.Direction?"angle":"wait",entry.Command==CommandKind.Direction?Dimension.Angle:Dimension.Time,"0"),null,null,false);
+                Title(card,"");
+                if(entry.Command==CommandKind.Direction) DrawAngle(card.Body,payload.TemplateCommand,null);
+                else DrawInput(card.Body,payload.TemplateCommand.Value,new InputDefinition("wait",Dimension.Time,"0"),null,null,false);
                 if(entry.Command==CommandKind.Wait) MathText(card.Body,"Seconds","s");
             }
             if(entry.IsFormula)
@@ -133,17 +134,21 @@ namespace MotionCommotion
         {
             notice.text=""; UiFactory.Clear(program); cards.Clear(); massFields.RemoveAll(x=>!x || !x.transform.IsChildOf(transform)); PruneFields();
             foreach(var input in errors.Where(x=>!x.Value || !x.Value.transform.IsChildOf(transform)).Select(x=>x.Key).ToArray()) errors.Remove(input);
-            foreach(var command in session.Program.Commands)
+            ProgramEditing.InitializeAttachments(session.Program);
+            foreach(var assembly in ProgramEditing.Groups(session.Program))
             {
+                var command=assembly.Command;
                 var card=Instantiate(cardPrefab,program); card.name="Command_"+command.Id;
-                card.ShowEquationEdit(false); PrepareCard(card,()=>PanelWidth(program),command.Kind==CommandKind.Direction?172:command.Kind==CommandKind.Wait?128:1000);
+                card.ShowEquationEdit(false); PrepareCard(card,()=>PanelWidth(program),command.Kind==CommandKind.Direction?196:command.Kind==CommandKind.Wait && command.Value.Expression==null?128:1000);
                 card.BaseColor=PaletteColor(command.Value.Expression!=null?command.Value.Expression.Formula:FormulaId.Force,command.Kind);
-                Title(card,command.Kind==CommandKind.Direction?"Degrees":command.Kind==CommandKind.Wait?"":command.Kind==CommandKind.Force && command.Value.Expression==null?"F =":"");
+                Title(card,command.Kind==CommandKind.Direction?"":command.Kind==CommandKind.Wait?"":command.Kind==CommandKind.Force && command.Value.Expression==null?"F =":"");
                 cards.Add(new KeyValuePair<string,BlockCard>(command.Id,card));
-                card.Remove.onClick.AddListener(()=> { if(session.Editable) { session.Program.Commands.Remove(command); rebuild=true; } });
+                if(assembly.Count==2) cards.Add(new KeyValuePair<string,BlockCard>(assembly.Direction.Id,card));
+                card.Remove.onClick.AddListener(()=> { if(session.Editable) { ProgramEditing.Remove(session.Program,command); rebuild=true; } });
                 AddDrag(card.Header,new DragPayload{Command=command},command.Kind==CommandKind.Force?"F = m * a":command.Kind==CommandKind.Weight?"W = m * g":command.Kind==CommandKind.Wait?"s":card.Title.text);
-                if(command.Kind==CommandKind.Direction || command.Kind==CommandKind.Wait)
-                    { DrawInput(card.Body,command.Value,new InputDefinition(command.Kind==CommandKind.Direction?"angle":"wait",command.Kind==CommandKind.Direction?Dimension.Angle:Dimension.Time,"0"),null,command.Id,false); if(command.Kind==CommandKind.Wait) { var unit=UiFactory.Text("Seconds",card.Body,Font,"s",17); Width(unit.gameObject,14); } }
+                if(command.Kind==CommandKind.Direction) DrawAngle(card.Body,command,command.Id);
+                else if(command.Kind==CommandKind.Wait)
+                    { DrawInput(card.Body,command.Value,new InputDefinition("wait",Dimension.Time,"0"),null,command.Id,false); var unit=UiFactory.Text("Seconds",card.Body,Font,"s",17); Width(unit.gameObject,14); }
                 else if(command.Kind==CommandKind.Force)
                     DrawInput(card.Body,command.Value,new InputDefinition("force",Dimension.Force,"10",nonnegative:true),null,command.Id,false);
                 else DrawExpression(card.Body,command.Value.Expression,null,command.Id,true);
@@ -153,6 +158,9 @@ namespace MotionCommotion
                     if(primary) { primary.Payload=new DragPayload{Command=command}; primary.Label=command.Kind.ToString(); }
                     DrawLinkedExpressions(card,command.Value.Expression,command.Id);
                 }
+                if(assembly.Count==2) AttachCap(card,assembly.Direction,command);
+                else if(command.Kind==CommandKind.Direction) MissingDock(card,command,false);
+                else if(EquationCommands.RequiresDirection(command.Kind)) MissingDock(card,command,true);
             }
             RefreshStartTarget(); RefreshWidths(); session.ProgramChanged(); UpdateFeedback(); Canvas.ForceUpdateCanvases();
         }
@@ -241,14 +249,16 @@ namespace MotionCommotion
             foreach(var field in palette.GetComponentsInChildren<InputField>()) field.interactable=session.Editable;
             var massIssue=session.Validation?.Issues.FirstOrDefault(x=>x.Id=="mass");
             if(massIssue!=null) foreach(var field in massFields) field.GetComponent<NumericEditor>().ShowFeedback(massIssue.Message);
-            foreach(var pair in cards)
+            foreach(var card in cards.Select(x=>x.Value).Distinct())
             {
-                var issue=session.Validation?.Issues.FirstOrDefault(x=>x.Id==pair.Key);
-                bool active=session.Runner!=null && session.Runner.CurrentId==pair.Key && session.State==SessionState.Running;
-                pair.Value.Background.color=issue!=null?new Color(1,.65f,.64f):active?new Color(.65f,.94f,.6f):pair.Value.BaseColor;
-                pair.Value.Error.text=issue==null?"":ShortError(issue.Message);
-                Width(pair.Value.Error.gameObject,Mathf.Max(36,SurfaceWidth(pair.Value)-12));
-                UiFactory.Height(pair.Value.Error.gameObject,issue==null?0:Mathf.Max(18,pair.Value.Error.preferredHeight));
+                var ids=cards.Where(x=>x.Value==card).Select(x=>x.Key).ToArray();
+                var issue=session.Validation?.Issues.FirstOrDefault(x=>ids.Contains(x.Id));
+                if(issue!=null && issue.Message.ToLowerInvariant().Contains("direction") && card.GetComponentInChildren<DirectionAttachment>()) issue=null;
+                bool active=session.Runner!=null && ids.Contains(session.Runner.CurrentId) && session.State==SessionState.Running;
+                card.Background.color=issue!=null?new Color(1,.65f,.64f):active?new Color(.65f,.94f,.6f):card.BaseColor;
+                card.Error.text=issue==null?"":ShortError(issue.Message);
+                Width(card.Error.gameObject,Mathf.Max(36,SurfaceWidth(card)-12));
+                UiFactory.Height(card.Error.gameObject,issue==null?0:Mathf.Max(18,card.Error.preferredHeight));
             }
         }
         private string TemplateError(DragPayload payload)

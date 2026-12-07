@@ -7,11 +7,17 @@
   "modal": "",
   "blocksOpen": true,
   "activeOpen": true,
+  "equationVariant": "",
+  "equationPopup": false,
+  "availableVariants": 5,
   "zoom": 5,
   "cameraX": 0,
   "cameraY": 2.5,
   "cameraMode": "Follow",
   "time": 0,
+  "timeBudget": 0,
+  "remainingTime": 0,
+  "timerText": "0.0 s",
   "mass": 3,
   "gravity": 9.8100004196167,
   "x": 0,
@@ -32,45 +38,69 @@
   "dragging": false,
   "physicalStateFinite": true,
   "mouseX": 410,
-  "mouseY": 658,
+  "mouseY": 672,
   "hit": "Input_dt",
   "notice": "",
   "measurements": "Ready   t = 0 s\nPosition (0, 0) m\nVelocity (0, 0) m/s\nMass  3 kg    Gravity  9.81",
   "controls": [
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/Error",
-      "text": "",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap",
+      "text": "45",
       "x": 303.8800048828125,
-      "y": 113,
-      "width": 133,
-      "height": 0,
+      "y": 87,
+      "width": 229.239990234375,
+      "height": 32,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/Error",
+      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/DirectionArrow",
+      "text": "",
+      "x": 25.8800048828125,
+      "y": 119,
+      "width": 24,
+      "height": 26,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap/DirectionArrow",
       "text": "",
       "x": 303.8800048828125,
-      "y": 174,
+      "y": 90,
+      "width": 24,
+      "height": 26,
+      "angle": 45,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/Error",
+      "text": "",
+      "x": 303.8800048828125,
+      "y": 160,
       "width": 229.239990234375,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DropError",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DropError",
       "text": "Δt: 0.001 to 3600 s.",
       "x": 317.8800048828125,
-      "y": 254,
+      "y": 240,
       "width": 182.239990234375,
       "height": 14,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/Error",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/Error",
       "text": "",
       "x": 303.8800048828125,
-      "y": 311,
+      "y": 297,
       "width": 89,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -80,6 +110,7 @@
       "y": 108,
       "width": 824,
       "height": 52,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -89,15 +120,17 @@
       "y": 15,
       "width": 34,
       "height": 34,
+      "angle": 0,
       "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/Slot_angle/Row/Input_angle",
       "text": "0",
-      "x": 98.8800048828125,
+      "x": 52.8800048828125,
       "y": 119,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -107,6 +140,7 @@
       "y": 199,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -116,6 +150,7 @@
       "y": 230,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -125,7 +160,8 @@
       "y": 191,
       "width": 24,
       "height": 24,
-      "enabled": false
+      "angle": 0,
+      "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/Slot_dv/Row/Input_dv",
@@ -134,6 +170,7 @@
       "y": 276,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -143,6 +180,7 @@
       "y": 307,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -152,7 +190,8 @@
       "y": 268,
       "width": 24,
       "height": 24,
-      "enabled": false
+      "angle": 0,
+      "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/InitialPosition/Slot_s0/Row/Input_s0",
@@ -161,6 +200,7 @@
       "y": 368,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -170,6 +210,7 @@
       "y": 368,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -179,6 +220,7 @@
       "y": 368,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -188,6 +230,7 @@
       "y": 412,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -197,6 +240,7 @@
       "y": 412,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -206,7 +250,8 @@
       "y": 345,
       "width": 24,
       "height": 24,
-      "enabled": false
+      "angle": 0,
+      "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/Slot_m/Row/Input_m",
@@ -215,6 +260,7 @@
       "y": 473,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -224,6 +270,7 @@
       "y": 473,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -233,7 +280,8 @@
       "y": 450,
       "width": 24,
       "height": 24,
-      "enabled": false
+      "angle": 0,
+      "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/Slot_m/Row/Input_m",
@@ -242,6 +290,7 @@
       "y": 534,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -251,6 +300,7 @@
       "y": 534,
       "width": 43,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -260,7 +310,8 @@
       "y": 511,
       "width": 24,
       "height": 24,
-      "enabled": false
+      "angle": 0,
+      "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/DragHandle/Body/Slot_wait/Row/Input_wait",
@@ -269,6 +320,7 @@
       "y": 612,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -278,6 +330,7 @@
       "y": 15,
       "width": 34,
       "height": 34,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -287,114 +340,107 @@
       "y": 15,
       "width": 34,
       "height": 34,
+      "angle": 0,
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/DragHandle/Body/Slot_angle/Row/Input_angle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap/Slot_angle/Row/Input_angle",
       "text": "45",
-      "x": 386.8800048828125,
-      "y": 87,
+      "x": 329.8800048828125,
+      "y": 90,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Actions/Remove",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap/RemoveDirection",
       "text": "",
-      "x": 445.8800048828125,
+      "x": 381.8800048828125,
+      "y": 89,
+      "width": 26,
+      "height": 28,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/Slot_m/Row/Input_m",
+      "text": "3",
+      "x": 343.8800048828125,
+      "y": 134,
+      "width": 36,
+      "height": 26,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Actions/Remove",
+      "text": "",
+      "x": 509.1199951171875,
+      "y": 119,
+      "width": 24,
+      "height": 24,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/Fraction/Slot_dv/Row/Input_dv",
+      "text": "6",
+      "x": 401.8800048828125,
+      "y": 183,
+      "width": 36,
+      "height": 26,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
+      "text": "0",
+      "x": 392.8800048828125,
+      "y": 214,
+      "width": 36,
+      "height": 26,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Actions/Remove",
+      "text": "",
+      "x": 509.1199951171875,
+      "y": 175,
+      "width": 24,
+      "height": 24,
+      "angle": 0,
+      "enabled": true
+    },
+    {
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Actions/Remove",
+      "text": "",
+      "x": 542.1199951171875,
       "y": 79,
       "width": 24,
       "height": 24,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/Slot_m/Row/Input_m",
-      "text": "3",
-      "x": 343.8800048828125,
-      "y": 139,
-      "width": 36,
-      "height": 26,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Actions/EquationEdit",
-      "text": "",
-      "x": 509.1199951171875,
-      "y": 124,
-      "width": 24,
-      "height": 24,
-      "enabled": false
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Actions/Remove",
-      "text": "",
-      "x": 509.1199951171875,
-      "y": 150,
-      "width": 24,
-      "height": 24,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/Fraction/Slot_dv/Row/Input_dv",
-      "text": "6",
-      "x": 401.8800048828125,
-      "y": 197,
-      "width": 36,
-      "height": 26,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
-      "text": "0",
-      "x": 392.8800048828125,
-      "y": 228,
-      "width": 36,
-      "height": 26,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Actions/EquationEdit",
-      "text": "",
-      "x": 509.1199951171875,
-      "y": 189,
-      "width": 24,
-      "height": 24,
-      "enabled": false
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Actions/Remove",
-      "text": "",
-      "x": 509.1199951171875,
-      "y": 215,
-      "width": 24,
-      "height": 24,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Actions/Remove",
-      "text": "",
-      "x": 542.1199951171875,
-      "y": 116,
-      "width": 24,
-      "height": 24,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/DragHandle/Body/Slot_wait/Row/Input_wait",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/DragHandle/Body/Slot_wait/Row/Input_wait",
       "text": "2",
       "x": 313.8800048828125,
-      "y": 285,
+      "y": 271,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Actions/Remove",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Actions/Remove",
       "text": "",
       "x": 401.8800048828125,
-      "y": 277,
+      "y": 263,
       "width": 24,
       "height": 24,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -404,6 +450,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -413,6 +460,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": false
     },
     {
@@ -422,6 +470,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -431,6 +480,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -440,6 +490,7 @@
       "y": 23,
       "width": 44,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -449,6 +500,7 @@
       "y": 11,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -458,15 +510,17 @@
       "y": 67,
       "width": 46,
       "height": 46,
+      "angle": 0,
       "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle",
-      "text": "Degrees",
+      "text": "0",
       "x": 15.8800048828125,
       "y": 119,
       "width": 132,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -476,6 +530,7 @@
       "y": 199,
       "width": 157,
       "height": 57,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -485,6 +540,7 @@
       "y": 276,
       "width": 157,
       "height": 57,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -494,6 +550,7 @@
       "y": 353,
       "width": 229.239990234375,
       "height": 85,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -503,6 +560,7 @@
       "y": 458,
       "width": 193,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -512,6 +570,7 @@
       "y": 519,
       "width": 193,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -521,123 +580,137 @@
       "y": 612,
       "width": 88,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/DragHandle",
-      "text": "Degrees",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap",
+      "text": "45",
       "x": 303.8800048828125,
       "y": 87,
-      "width": 133,
-      "height": 26,
+      "width": 229.239990234375,
+      "height": 32,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle",
       "text": "F",
       "x": 303.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 229.239990234375,
-      "height": 50,
+      "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle",
       "text": "F",
       "x": 313.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 192.239990234375,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle",
       "text": "a",
       "x": 317.8800048828125,
-      "y": 197,
+      "y": 183,
       "width": 182.239990234375,
       "height": 57,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/DragHandle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/DragHandle",
       "text": "2",
       "x": 303.8800048828125,
-      "y": 285,
+      "y": 271,
       "width": 89,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/DragHandle/Body/Slot_angle",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DirectionCap/Slot_angle",
       "text": "45",
-      "x": 386.8800048828125,
-      "y": 87,
+      "x": 329.8800048828125,
+      "y": 90,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force",
       "text": "F",
       "x": 313.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 219.239990234375,
-      "height": 50,
+      "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/Slot_m",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/Slot_m",
       "text": "m [kg]",
       "x": 343.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 38,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/Slot_a",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/Slot_a",
       "text": "a [m/s²]",
       "x": 401.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 46,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/Fraction/Slot_dv",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/Fraction/Slot_dv",
       "text": "Δv [m/s]",
       "x": 348.8800048828125,
-      "y": 197,
+      "y": 183,
       "width": 89,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/Fraction/Slot_dt",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/Fraction/Slot_dt",
       "text": "Δt [s]",
       "x": 357.8800048828125,
-      "y": 228,
+      "y": 214,
       "width": 71,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/DragHandle/Body/Slot_wait",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/DragHandle/Body/Slot_wait",
       "text": "2",
       "x": 313.8800048828125,
-      "y": 285,
+      "y": 271,
       "width": 36,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface",
-      "text": "Degrees",
+      "text": "0",
       "x": 9.8800048828125,
       "y": 111,
       "width": 144,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -647,6 +720,7 @@
       "y": 111,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -656,6 +730,7 @@
       "y": 155,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -665,6 +740,7 @@
       "y": 191,
       "width": 169,
       "height": 73,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -674,6 +750,7 @@
       "y": 191,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -683,6 +760,7 @@
       "y": 264,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -692,6 +770,7 @@
       "y": 214.5,
       "width": 10,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -701,6 +780,7 @@
       "y": 218.9599609375,
       "width": 7.599998474121094,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -710,6 +790,7 @@
       "y": 214.5,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -719,6 +800,7 @@
       "y": 227,
       "width": 78,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -728,6 +810,7 @@
       "y": 268,
       "width": 169,
       "height": 73,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -737,6 +820,7 @@
       "y": 268,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -746,6 +830,7 @@
       "y": 341,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -755,6 +840,7 @@
       "y": 291.5,
       "width": 11,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -764,6 +850,7 @@
       "y": 295.9599609375,
       "width": 8.360000610351562,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -773,6 +860,7 @@
       "y": 291.5,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -782,6 +870,7 @@
       "y": 304,
       "width": 89,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -791,6 +880,7 @@
       "y": 345,
       "width": 241.239990234375,
       "height": 101,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -800,6 +890,7 @@
       "y": 345,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -809,6 +900,7 @@
       "y": 446,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -818,6 +910,7 @@
       "y": 368,
       "width": 10,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -827,6 +920,7 @@
       "y": 368,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -836,6 +930,7 @@
       "y": 368,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -845,6 +940,7 @@
       "y": 368,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -854,6 +950,7 @@
       "y": 412,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -863,6 +960,7 @@
       "y": 412,
       "width": 17,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -872,6 +970,7 @@
       "y": 412,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -881,6 +980,7 @@
       "y": 412,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -890,6 +990,7 @@
       "y": 405.5,
       "width": 8,
       "height": 24,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -899,6 +1000,7 @@
       "y": 450,
       "width": 205,
       "height": 57,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -908,6 +1010,7 @@
       "y": 450,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -917,6 +1020,7 @@
       "y": 507,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -926,6 +1030,7 @@
       "y": 473,
       "width": 10,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -935,6 +1040,7 @@
       "y": 473,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -944,6 +1050,7 @@
       "y": 473,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -953,6 +1060,7 @@
       "y": 511,
       "width": 205,
       "height": 57,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -962,6 +1070,7 @@
       "y": 511,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -971,6 +1080,7 @@
       "y": 568,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -980,6 +1090,7 @@
       "y": 534,
       "width": 17,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -989,6 +1100,7 @@
       "y": 534,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -998,6 +1110,7 @@
       "y": 534,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -1007,6 +1120,7 @@
       "y": 604,
       "width": 100,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -1016,6 +1130,7 @@
       "y": 604,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -1025,222 +1140,217 @@
       "y": 648,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface",
-      "text": "Degrees",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface",
+      "text": "45",
       "x": 297.8800048828125,
       "y": 79,
-      "width": 145,
-      "height": 44,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/SnapTop",
-      "text": "",
-      "x": 346.8800048828125,
-      "y": 79,
-      "width": 0,
-      "height": 0,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_65f59bea85b74ed5b8070feb09b01087/Surface/SnapBottom",
-      "text": "",
-      "x": 346.8800048828125,
-      "y": 123,
-      "width": 0,
-      "height": 0,
-      "enabled": true
-    },
-    {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface",
-      "text": "F",
-      "x": 297.8800048828125,
-      "y": 116,
       "width": 241.239990234375,
-      "height": 168,
+      "height": 191,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/SnapTop",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/SnapTop",
       "text": "",
       "x": 346.8800048828125,
-      "y": 116,
+      "y": 79,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/SnapBottom",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/SnapBottom",
       "text": "",
       "x": 346.8800048828125,
-      "y": 284,
+      "y": 270,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface",
       "text": "F",
       "x": 313.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 192.239990234375,
       "height": 41,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/SnapTop",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/SnapTop",
       "text": "",
       "x": 362.8800048828125,
-      "y": 124,
+      "y": 119,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/SnapBottom",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/SnapBottom",
       "text": "",
       "x": 362.8800048828125,
-      "y": 165,
+      "y": 160,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "F",
       "x": 313.8800048828125,
-      "y": 139,
+      "y": 134,
       "width": 10,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 326.8800048828125,
-      "y": 139,
+      "y": 134,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/OperatorColumn/Operator",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/OperatorColumn/Operator",
       "text": "×",
       "x": 384.8800048828125,
-      "y": 139,
+      "y": 134,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/DragHandle/Body/Slot_force/Row/Formula_042acb42b56e439d986658e155754110/Surface/DragHandle/Body/Slot_a/Row/AttachedFormula/AttachedOutput/MeanBar",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/DragHandle/Body/Slot_force/Row/Formula_7a8f37945c854905a91788bc5ea15a4e/Surface/DragHandle/Body/Slot_a/Row/AttachedFormula/AttachedOutput/MeanBar",
       "text": "",
       "x": 406.67999267578125,
-      "y": 143.4599609375,
+      "y": 138.4599609375,
       "width": 30.4000244140625,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/OwnerTrace",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/OwnerTrace",
       "text": "a [m/s²]",
       "x": 311.8800048828125,
-      "y": 174,
+      "y": 160,
       "width": 221.239990234375,
       "height": 14,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface",
       "text": "a",
       "x": 311.8800048828125,
-      "y": 189,
+      "y": 175,
       "width": 194.239990234375,
       "height": 87,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/SnapTop",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/SnapTop",
       "text": "",
       "x": 360.8800048828125,
-      "y": 189,
+      "y": 175,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/SnapBottom",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/SnapBottom",
       "text": "",
       "x": 360.8800048828125,
-      "y": 276,
+      "y": 262,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/OutputGroup/Output",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/OutputGroup/Output",
       "text": "a",
       "x": 317.8800048828125,
-      "y": 212.5,
+      "y": 198.5,
       "width": 11,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
       "text": "",
       "x": 319.20001220703125,
-      "y": 216.9599609375,
+      "y": 202.9599609375,
       "width": 8.3599853515625,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/OutputGroup/Equals",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/OutputGroup/Equals",
       "text": "=",
       "x": 331.8800048828125,
-      "y": 212.5,
+      "y": 198.5,
       "width": 14,
       "height": 26,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_ce176c0825734531bb9ca490ac4fbd77/Surface/LinkedValues/Linked_a/Formula_ea6a07ff019d4355a7cd93ec55ed38c4/Surface/DragHandle/Body/Fraction/FractionBar",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_7d67e8207e52485a9a3cadb0d0231a3e/Surface/LinkedValues/Linked_a/Formula_70918cead9af4166b7a3274cefc7db20/Surface/DragHandle/Body/Fraction/FractionBar",
       "text": "",
       "x": 348.8800048828125,
-      "y": 225,
+      "y": 211,
       "width": 89,
       "height": 1,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface",
       "text": "2",
       "x": 297.8800048828125,
-      "y": 277,
+      "y": 263,
       "width": 101,
       "height": 44,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/SnapTop",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/SnapTop",
       "text": "",
       "x": 346.8800048828125,
-      "y": 277,
+      "y": 263,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_eac4885784c04a2fbff377685daaa5d0/Surface/SnapBottom",
+      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_2f8e71ad5104475b87381cd5048ebac5/Surface/SnapBottom",
       "text": "",
       "x": 346.8800048828125,
-      "y": 321,
+      "y": 307,
       "width": 0,
       "height": 0,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -1250,6 +1360,7 @@
       "y": 72,
       "width": 282.239990234375,
       "height": 783,
+      "angle": 0,
       "enabled": true
     },
     {
@@ -1259,24 +1370,27 @@
       "y": 72,
       "width": 282.239990234375,
       "height": 583,
+      "angle": 0,
       "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport",
-      "text": "Degrees",
+      "text": "45",
       "x": 290.8800048828125,
       "y": 72,
       "width": 282.239990234375,
       "height": 783,
+      "angle": 0,
       "enabled": true
     },
     {
       "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
-      "text": "Degrees",
+      "text": "45",
       "x": 290.8800048828125,
       "y": 72,
       "width": 282.239990234375,
-      "height": 349,
+      "height": 335,
+      "angle": 0,
       "enabled": true
     }
   ]

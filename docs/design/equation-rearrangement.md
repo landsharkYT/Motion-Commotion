@@ -1,5 +1,9 @@
 # Equation rearrangement
 
+> Goal update: [Win-zone forgiveness and teleportation](win-zone-forgiveness.md) supersedes strict top-contact, approach-history and teleport-exclusion rules below. Goal overlap or physical passage wins; valid teleport destinations are checked immediately.
+
+> Timing update: [Continuous physics and Wait](continuous-physics-and-wait.md) supersedes the Wait-only stepping and command-exhaustion termination rules below. Physics runs until a level outcome or the configured simulation deadline; Wait delays subsequent commands.
+
 Status: all design and exact-copy decisions approved. Implementation and verification in progress.
 
 ## Requested behavior

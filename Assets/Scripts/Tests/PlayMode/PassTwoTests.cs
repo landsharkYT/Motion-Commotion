@@ -33,9 +33,9 @@ namespace MotionCommotion.Tests
             Assert.That(session.Simulation.Ball.Gravity,Is.EqualTo(9.81f).Within(.001)); var position=session.Simulation.Ball.Position;
             session.AdvanceOneStep(); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(position)); yield return null;
         }
-        [UnityTest] public IEnumerator KickWithoutWaitFailsAtZeroTimeAndRetryRetainsDraft()
+        [UnityTest] public IEnumerator KickWithoutWaitMovesAndLandsAndRetryRetainsDraft()
         {
-            session.EditMass("3"); Program(wait:null); Finish(); Assert.That(session.Time,Is.Zero); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost));
+            session.EditMass("3"); Program(wait:null); Finish(); Assert.That(session.Time,Is.GreaterThan(0)); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
             session.ResetExperiment(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None)); Assert.That(session.Program.Commands.Count,Is.EqualTo(2)); Assert.That(session.Simulation.Ball.Mass,Is.EqualTo(3)); yield return null;
         }
         [UnityTest] public IEnumerator BothOuterTargetColorsCountAsSuccess()
@@ -49,9 +49,9 @@ namespace MotionCommotion.Tests
             }
             yield return null;
         }
-        [UnityTest] public IEnumerator SideAndAirContactsDoNotWin()
+        [UnityTest] public IEnumerator MovementBelowOrAboveGoalRegionDoesNotWin()
         {
-            foreach(var position in new[]{new Vector2(4.4f,-.9f),new Vector2(7,3)})
+            foreach(var position in new[]{new Vector2(4.4f,-2),new Vector2(7,3)})
             {
                 session.ResetExperiment(); session.Program.Commands.Clear(); var ball=session.Simulation.Ball; ball.Body.linearVelocity=Vector2.right*2; ball.Body.position=position; ball.transform.position=position; ball.SetGravity(0); Physics2D.SyncTransforms();
                 var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="0.2"; session.Program.Commands.Add(wait); Finish(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost));
@@ -64,12 +64,12 @@ namespace MotionCommotion.Tests
             var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="10"; session.Program.Commands.Add(wait); Finish(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost)); Assert.That(session.Time,Is.LessThan(10));
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>();
             Program(); Finish(); double landed=session.Time;
-            session.ResetExperiment(); session.Program.Commands.Last().Value.Text=landed.ToString("G17",System.Globalization.CultureInfo.InvariantCulture); Finish();
+            session.ResetExperiment(); session.Program.Commands.Last().Value.Text=landed.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture); Finish();
             Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
         }
-        [UnityTest] public IEnumerator UndersideAndExistingReadyContactDoNotWin()
+        [UnityTest] public IEnumerator UndersideOutsideGoalRegionDoesNotWin()
         {
-            foreach(var position in new[]{new Vector2(7,-2.1f),new Vector2(7,0)})
+            foreach(var position in new[]{new Vector2(7,-2.1f)})
             {
                 session.ResetExperiment(); session.Program.Commands.Clear(); var ball=session.Simulation.Ball;
                 ball.Body.position=position; ball.transform.position=position; ball.Body.linearVelocity=position.y<0?Vector2.up*4:Vector2.zero;

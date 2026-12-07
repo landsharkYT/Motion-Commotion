@@ -3,17 +3,22 @@ using UnityEngine.UI;
 
 namespace MotionCommotion
 {
-    public enum IconKind { Play, Pause, Reset, Clear, Menu, Chevron, Settings, Hint, Close, Check, Grid, Next, Lock, Speaker, Center, Swap }
+    public enum IconKind { Play, Pause, Reset, Clear, Menu, Chevron, Settings, Hint, Close, Check, Grid, Next, Lock, Speaker, Center, Swap, Clock, Direction, Unlink }
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ControlIcon : MaskableGraphic
     {
         public IconKind Kind;
         public bool Active;
+        public float Angle;
         private VertexHelper mesh;
         private void LateUpdate() { var button=GetComponentInParent<Button>(); if(button) color=button.IsInteractable()?new Color(.12f,.13f,.14f):Kind==IconKind.Lock?new Color(.35f,.35f,.35f):new Color(.7f,.7f,.7f); }
         private Vector2 Origin => rectTransform.rect.center;
         private float Scale => Mathf.Min(rectTransform.rect.width, rectTransform.rect.height) * .033f;
-        private Vector2 P(float x, float y) => Origin + new Vector2(x,y)*Scale;
+        private Vector2 P(float x, float y)
+        {
+            if(Kind==IconKind.Direction) { float angle=Angle*Mathf.Deg2Rad,c=Mathf.Cos(angle),s=Mathf.Sin(angle); return Origin+new Vector2(c*x-s*y,s*x+c*y)*Scale; }
+            return Origin+new Vector2(x,y)*Scale;
+        }
         private void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
         { int n=mesh.currentVertCount; mesh.AddVert(a,color,Vector2.zero); mesh.AddVert(b,color,Vector2.zero); mesh.AddVert(c,color,Vector2.zero); mesh.AddVert(d,color,Vector2.zero); mesh.AddTriangle(n,n+1,n+2); mesh.AddTriangle(n,n+2,n+3); }
         private void Line(float x,float y,float xx,float yy,float width=1.6f)
@@ -25,10 +30,13 @@ namespace MotionCommotion
             vh.Clear(); mesh=vh;
             switch(Kind)
             {
+                case IconKind.Direction: Line(-10,0,10,0); Line(3,-7,10,0); Line(10,0,3,7); break;
+                case IconKind.Clock: Circle(11); Line(0,0,0,7); Line(0,0,5,-3); break;
                 case IconKind.Swap: Line(-10,5,10,5); Line(4,11,10,5); Line(10,5,4,-1); Line(10,-5,-10,-5); Line(-4,1,-10,-5); Line(-10,-5,-4,-11); break;
                 case IconKind.Play: { int n=vh.currentVertCount; vh.AddVert(P(-6,-9),color,Vector2.zero); vh.AddVert(P(-6,9),color,Vector2.zero); vh.AddVert(P(10,0),color,Vector2.zero); vh.AddTriangle(n,n+1,n+2); break; }
                 case IconKind.Pause: Line(-5,-9,-5,9,4); Line(5,-9,5,9,4); break;
                 case IconKind.Menu: for(int y=-7;y<=7;y+=7) Line(-10,y,10,y); break;
+                case IconKind.Unlink:
                 case IconKind.Close: Line(-7,-7,7,7); Line(-7,7,7,-7); break;
                 case IconKind.Check: Line(-10,0,-3,-7,2.4f); Line(-3,-7,11,9,2.4f); break;
                 case IconKind.Chevron: Line(4,-9,-5,0); Line(-5,0,4,9); break;
