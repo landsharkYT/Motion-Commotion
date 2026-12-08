@@ -8,6 +8,8 @@ namespace MotionCommotion
 {
     public sealed partial class OrbCamera
     {
+        [SerializeField] private UIManager ui;
+        [SerializeField] private BlockWorkspace workspace;
         [Header("Player zoom")]
         [SerializeField] private bool allowZoom = true;
         [Tooltip("Smallest orthographic half-height. Smaller values zoom in.")]
@@ -35,8 +37,7 @@ namespace MotionCommotion
         }
         private bool NavigationAvailable()
         {
-            var screen=GetComponent<GameplayScreen>(); if(screen && screen.OpenModal!="") return false;
-            var workspace=GetComponent<BlockWorkspace>(); return !workspace || !workspace.IsDragging;
+            return ui.OpenModal=="" && !workspace.IsDragging;
         }
         private bool CanNavigateAt(Vector2 position)
         {

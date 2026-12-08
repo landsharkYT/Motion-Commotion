@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "baseline": "5346169",
+  "scene": "Assets/Scenes/Testing/Sandbox.unity",
+  "totalOverrides": 54,
+  "remappedProperties": 43,
+  "unusedOverridesAfterReload": 0,
+  "valuesAndObjectReferencesPreserved": true,
+  "sandboxConfigurationPreserved": true,
+  "duplicateUseLevelRemoved": true,
+  "cameraSerializedDataPreserved": true,
+  "authoredCameraComponents": 2
+}

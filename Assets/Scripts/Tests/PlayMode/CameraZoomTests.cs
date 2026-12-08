@@ -25,8 +25,8 @@ namespace MotionCommotion.Tests
         [UnitySetUp] public IEnumerator SetUp()
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null; yield return null;
-            session=Object.FindAnyObjectByType<MotionCommotionSession>(); follow=session.GetComponent<OrbCamera>();
-            camera=session.GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); follow=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<OrbCamera>(true);
+            camera=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
             mouse=InputSystem.AddDevice<Mouse>();
         }
         [UnityTearDown] public IEnumerator TearDown()
@@ -38,7 +38,7 @@ namespace MotionCommotion.Tests
         }
         private IEnumerator Wheel(Vector2 point,float delta)
         { InputSystem.QueueStateEvent(mouse,new MouseState { position=point,scroll=new Vector2(0,delta) }); InputSystem.Update(); mouse.MakeCurrent(); follow.SendMessage("Update"); yield return null; yield return null; }
-        private Button Button(string name)=>session.GetComponentsInChildren<Button>(true).Single(x=>x.name==name);
+        private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).Single(x=>x.name==name);
         [UnityTest] public IEnumerator WheelIsRestrictedToMapAndKeepsPhysicsUnchanged()
         {
             float start=follow.Zoom; var state=session.Simulation.Ball.Capture();
@@ -46,7 +46,7 @@ namespace MotionCommotion.Tests
             yield return Wheel(MapPoint,-1); Assert.That(follow.Zoom,Is.EqualTo(start).Within(.001));
             yield return Wheel(new Vector2(Screen.width*.1f,Screen.height*.5f),1); Assert.That(follow.Zoom,Is.EqualTo(start).Within(.001));
             yield return Wheel(Button("SettingsOpen").transform.position,1); Assert.That(follow.Zoom,Is.EqualTo(start).Within(.001));
-            var workspace=session.GetComponent<BlockWorkspace>(); var card=session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait");
+            var workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); var card=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait");
             var handler=card.Header.GetComponent<BlockDrag>(); workspace.BeginDrag(handler.Payload,handler.Label,new PointerEventData(EventSystem.current) { pointerDrag=handler.gameObject,position=card.Header.position });
             Assert.That(workspace.IsDragging,Is.True); Assert.That(follow.TryZoom(MapPoint,.5f),Is.False); workspace.EndDrag();
             Assert.That(session.Time,Is.Zero); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(state.Position)); Assert.That(session.Simulation.Ball.Velocity,Is.EqualTo(state.Velocity));
@@ -56,11 +56,11 @@ namespace MotionCommotion.Tests
             Assert.That(follow.TryZoom(MapPoint,.00001f),Is.True); Assert.That(follow.Zoom,Is.EqualTo(follow.MinimumZoom));
             var ballInView=camera.WorldToViewportPoint(session.Simulation.Ball.transform.position); Assert.That(ballInView.y,Is.InRange(0f,1f));
             follow.TryZoom(MapPoint,100000); Assert.That(follow.Zoom,Is.EqualTo(follow.MaximumZoom));
-            session.GetComponent<GameplayScreen>().SetPanels(false,false); follow.TryZoom(new Vector2(Screen.width*.1f,Screen.height*.5f),.5f);
-            float changed=follow.Zoom; session.GetComponent<GameplayScreen>().SetPanels(true,true); Assert.That(follow.Zoom,Is.EqualTo(changed));
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>(true).SetPanels(false,false); follow.TryZoom(new Vector2(Screen.width*.1f,Screen.height*.5f),.5f);
+            float changed=follow.Zoom; session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>(true).SetPanels(true,true); Assert.That(follow.Zoom,Is.EqualTo(changed));
             Button("SettingsOpen").onClick.Invoke(); yield return null;
             Assert.That(follow.TryZoom(MapPoint,.5f),Is.False); Assert.That(follow.Zoom,Is.EqualTo(changed));
-            session.GetComponent<GameplayScreen>().CloseModal(); session.ResetExperiment(); Assert.That(follow.Zoom,Is.EqualTo(session.Attempt.Definition.CameraSize));
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).CloseModal(); session.ResetExperiment(); Assert.That(follow.Zoom,Is.EqualTo(session.Attempt.Definition.CameraSize));
         }
         private void Finger(int id,Vector2 point,UnityEngine.InputSystem.TouchPhase phase)
         { InputSystem.QueueStateEvent(touch,new TouchState { touchId=id,position=point,phase=phase }); }
@@ -102,7 +102,7 @@ namespace MotionCommotion.Tests
         [UnityTest] public IEnumerator SandboxZoomUsesSameInputAndResetRestoresItsDefault()
         {
             yield return SceneManager.LoadSceneAsync("Sandbox"); yield return null; yield return null;
-            session=Object.FindAnyObjectByType<MotionCommotionSession>(); follow=session.GetComponent<OrbCamera>(); camera=session.GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); follow=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<OrbCamera>(true); camera=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
             float start=follow.Zoom; var originalPosition=camera.transform.position;
             session.Simulation.Ball.Body.position=new Vector2(4,2); session.Simulation.Ball.transform.position=new Vector2(4,2); Physics2D.SyncTransforms();
             yield return Wheel(MapPoint,1); Assert.That(follow.Zoom,Is.LessThan(start)); Assert.That(camera.transform.position,Is.Not.EqualTo(originalPosition));

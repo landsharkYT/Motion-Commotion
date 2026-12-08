@@ -12,11 +12,12 @@ namespace MotionCommotion
         [SerializeField] private RectTransform body;
         [SerializeField] private Font font;
         [SerializeField] private Button close;
-        private GameplayScreen screen;
+        private UIManager screen;
         private BlockWorkspace workspace;
-        private RectTransform content,viewport,popup,shield;
-        private Button swap,undo,reset,earlier,later,confirm;
-        private Text feedback;
+        [SerializeField] private RectTransform content,viewport,popup,shield;
+        [SerializeField] private Button swap,undo,reset,earlier,later,confirm;
+        [SerializeField] private Button[] operations;
+        [SerializeField] private Text feedback;
         private FormulaExpression source;
         private RectTransform ghost;
         private string dragged,pending,draggedVariable;
@@ -24,29 +25,22 @@ namespace MotionCommotion
         private Color dragColor;
         private float renderedWidth;
         public EquationDraft Draft { get; private set; }
-        public bool PopupOpen=>shield && shield.gameObject.activeSelf;
+        public bool PopupOpen=>shield.gameObject.activeSelf;
         public GameObject FocusRoot=>PopupOpen?shield.gameObject:gameObject;
         public Button FocusTarget=>PopupOpen?popup.GetComponentsInChildren<Button>().FirstOrDefault(x=>x.interactable)??shield.GetComponent<Button>():close;
-        public void Initialize(GameplayScreen owner,BlockWorkspace blocks) { screen=owner; workspace=blocks; }
+        public void Initialize(UIManager owner,BlockWorkspace blocks) { screen=owner; workspace=blocks; }
         private void Awake()
         {
             close.onClick.AddListener(()=>screen.CloseEquationEditor());
-            var toolbar=UiFactory.Rect("EditorToolbar",body); Anchor(toolbar,new Vector2(.05f,.78f),new Vector2(.95f,.85f)); UiFactory.Horizontal(toolbar,10).childForceExpandHeight=false;
-            swap=UiFactory.Button("SwapSides",toolbar,font,"",()=> { Draft.Swap(); Render(); }); Size(swap.gameObject,48,44);
-            var icon=UiFactory.Rect("Icon",swap.transform); UiFactory.Stretch(icon); icon.offsetMin=new Vector2(9,9); icon.offsetMax=new Vector2(-9,-9); icon.gameObject.AddComponent<ControlIcon>().Kind=IconKind.Swap;
-            undo=UiFactory.Button("Undo",toolbar,font,"Undo",()=> { Draft.Undo(); Render(); }); Size(undo.gameObject,90,44);
-            reset=UiFactory.Button("ResetEquation",toolbar,font,"Reset",()=> { Draft.Reset(); Render(); }); Size(reset.gameObject,90,44);
-            var scrollRect=UiFactory.Rect("EquationScroll",body); Anchor(scrollRect,new Vector2(.04f,.26f),new Vector2(.96f,.76f));
-            scrollRect.gameObject.AddComponent<Image>().color=Color.white;
-            var scroll=scrollRect.gameObject.AddComponent<ScrollRect>(); scroll.horizontal=false; scroll.movementType=ScrollRect.MovementType.Clamped; scroll.scrollSensitivity=30;
-            viewport=UiFactory.Rect("Viewport",scrollRect); UiFactory.Stretch(viewport); viewport.gameObject.AddComponent<RectMask2D>();
-            content=UiFactory.Rect("Content",viewport); content.anchorMin=new Vector2(0,1); content.anchorMax=Vector2.one; content.pivot=new Vector2(.5f,1); content.sizeDelta=Vector2.zero;
-            var contentLayout=UiFactory.Vertical(content,12,8); contentLayout.childForceExpandWidth=false; contentLayout.childAlignment=TextAnchor.UpperCenter; content.gameObject.AddComponent<ContentSizeFitter>().verticalFit=ContentSizeFitter.FitMode.PreferredSize; scroll.content=content; scroll.viewport=viewport;
-            var choices=UiFactory.Rect("TimeChoices",body); Anchor(choices,new Vector2(.16f,.16f),new Vector2(.84f,.24f)); UiFactory.Horizontal(choices,12).childForceExpandWidth=true;
-            earlier=UiFactory.Button("EarlierTime",choices,font,"Earlier time",()=> { Draft.SelectTime(false); Render(); });
-            later=UiFactory.Button("LaterTime",choices,font,"Later time",()=> { Draft.SelectTime(true); Render(); });
-            feedback=UiFactory.Text("EditorFeedback",body,font,"",16); feedback.alignment=TextAnchor.MiddleCenter; feedback.color=new Color(.8f,.06f,.06f); Anchor(feedback.rectTransform,new Vector2(.04f,.09f),new Vector2(.96f,.15f));
-            confirm=UiFactory.Button("ConfirmEquation",body,font,"Confirm new equation",Confirm); Anchor((RectTransform)confirm.transform,new Vector2(.28f,.015f),new Vector2(.72f,.085f));
+            swap.onClick.AddListener(()=> { Draft.Swap(); Render(); });
+            undo.onClick.AddListener(()=> { Draft.Undo(); Render(); });
+            reset.onClick.AddListener(()=> { Draft.Reset(); Render(); });
+            earlier.onClick.AddListener(()=> { Draft.SelectTime(false); Render(); });
+            later.onClick.AddListener(()=> { Draft.SelectTime(true); Render(); });
+            confirm.onClick.AddListener(Confirm);
+            shield.GetComponent<Button>().onClick.AddListener(CancelPopup);
+            for(int i=0;i<operations.Length;i++)
+            { var operation=(EquationOperation)i; operations[i].onClick.AddListener(()=> { if(Draft.Apply(pending,operation)) { CancelPopup(); Render(); } }); }
         }
         public void Open(FormulaExpression expression)
         { gameObject.SetActive(true); source=FormulaVariants.Copy(expression); Draft=new EquationDraft(expression.Formula); Render(); if(EventSystem.current) EventSystem.current.SetSelectedGameObject(close.gameObject); }
@@ -117,21 +111,14 @@ namespace MotionCommotion
         }
         private void OpenPopup(Vector2 pointer)
         {
-            shield=UiFactory.Rect("OperationShield",transform); UiFactory.Stretch(shield); shield.gameObject.AddComponent<Image>().color=Color.clear;
-            shield.gameObject.AddComponent<Button>().onClick.AddListener(CancelPopup);
-            popup=UiFactory.Rect("OperationMenu",shield); popup.anchorMin=popup.anchorMax=new Vector2(.5f,.5f); popup.pivot=new Vector2(0,1); popup.sizeDelta=new Vector2(170,192);
+            shield.gameObject.SetActive(true);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(shield,pointer,null,out var point);
             var min=shield.InverseTransformPoint(body.TransformPoint(body.rect.min)); var max=shield.InverseTransformPoint(body.TransformPoint(body.rect.max));
             popup.anchoredPosition=new Vector2(Mathf.Clamp(point.x,min.x+12,max.x-182),Mathf.Clamp(point.y,min.y+204,max.y-12));
-            popup.gameObject.AddComponent<Image>().color=Color.white; UiFactory.Vertical(popup,6,4);
-            foreach(EquationOperation operation in Enum.GetValues(typeof(EquationOperation)))
-            {
-                var button=UiFactory.Button("Operation_"+operation,popup,font,operation.ToString(),()=> { if(Draft.Apply(pending,operation)) { CancelPopup(); Render(); } });
-                UiFactory.Height(button.gameObject,42); button.interactable=Draft.CanMove(pending,operation);
-            }
+            for(int i=0;i<operations.Length;i++) operations[i].interactable=Draft.CanMove(pending,(EquationOperation)i);
             if(EventSystem.current) EventSystem.current.SetSelectedGameObject(FocusTarget.gameObject);
         }
-        private void CancelPopup() { pending=null; if(shield) { shield.gameObject.SetActive(false); Destroy(shield.gameObject); } shield=popup=null; }
+        private void CancelPopup() { pending=null; shield.gameObject.SetActive(false); }
         private static void Size(GameObject go,float width,float height) { var size=go.GetComponent<LayoutElement>()??go.AddComponent<LayoutElement>(); size.minWidth=size.preferredWidth=width; size.minHeight=size.preferredHeight=height; }
         private static void Anchor(RectTransform rect,Vector2 min,Vector2 max) { rect.anchorMin=min; rect.anchorMax=max; rect.offsetMin=rect.offsetMax=Vector2.zero; }
     }

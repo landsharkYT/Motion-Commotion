@@ -57,8 +57,13 @@ def verify():
         assert len(owners) == 1, f'Unexpected assembly ownership: {path}'
     generator = (scripts / 'Editor/FoundationAssets.cs').read_text()
     assert 'Assets/MotionCommotion' not in generator
-    for branch in ['Settings/Gameplay/', 'Input/UIReferences/', 'Prefabs/Gameplay/', 'Prefabs/UI/', 'Prefabs/Shapes/', 'Data/Blocks/Commands/', 'Data/Blocks/Formulas/', 'Meshes/']:
-        assert branch in generator, f'Generator missing destination: {branch}'
+    assert 'Generate foundation assets' not in generator
+    for path in (scripts / 'Editor').glob('*.cs'):
+        assert not re.search(r'\[MenuItem\("Motion Commotion/(?:Generate|Upgrade)', path.read_text()), f'Destructive asset reconstruction menu: {path}'
+    fixed_views = ['UIManager', 'GameplayLayout', 'SimulationHUD', 'GameplayWarnings', 'SettingsPanel', 'HintPanel', 'OutcomePanel', 'CameraToolbar', 'ControlsReference', 'TitleScreen']
+    for name in fixed_views:
+        path = scripts / 'Runtime/UI' / f'{name}.cs'
+        assert not re.search(r'\bUiFactory\.|\bnew\s+GameObject\b', path.read_text()), f'Fixed UI must be authored before Play Mode: {path}'
     links = 0
     for path in [ROOT / 'README.md', *(ROOT / 'docs').rglob('*.md')]:
         for url in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text()):

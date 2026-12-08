@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "baseline": "5346169",
+  "scene": "Assets/Scenes/Application/InGame.unity",
+  "totalOverrides": 61,
+  "remappedProperties": 50,
+  "valuesAndObjectReferencesPreserved": true,
+  "addedCameraComponentsPreserved": true,
+  "targets": [
+    {
+      "oldId": "705792479486024223",
+      "path": "UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content",
+      "newId": "5283768582627142192",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "2516865164644566519",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/Run",
+      "newId": "1717162011435502281",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "3011573428823604751",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/Menu",
+      "newId": "4490650304592719182",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "4144101298584073728",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/Reset",
+      "newId": "2418759584872676038",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "6055078418913227903",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
+      "newId": "5551031563845537953",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "6134425966187488534",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/Pause",
+      "newId": "6646920608001066398",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "8596753104300266795",
+      "path": "UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
+      "newId": "4910134498095120889",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    },
+    {
+      "oldId": "9053353837160626673",
+      "path": "UI/Canvas/GameplayContent/WorldHUD/Controls/Clear",
+      "newId": "8491426185985081962",
+      "newGuid": "daaa14552f285840b8e0b92f5dbedc80"
+    }
+  ],
+  "bindingMethod": "Unity PropertyModification object references; exact 64-bit IDs recorded as strings",
+  "unusedOverridesAfterReload": 0,
+  "cameraSerializedDataPreserved": true
+}

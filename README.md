@@ -43,13 +43,11 @@ The supplied title reference is copied into `Assets/Textures/TitleReference.png`
 
 The [numeric validation contract](docs/design/input-validation.md#approved-implementation-contract) defines decimal editing, per-quantity constraints, and motion clamping. Large valid inputs remain unchanged; reaching the actual-speed cap shows a red warning and play continues. Historical pass 1 kick budgets no longer apply.
 
-## Generate defaults
+## Edit the scenes and UI
 
-The shipped scenes and prefabs are editable Unity assets. **Motion Commotion -> Generate foundation assets** explicitly rebuilds the default assets, including pass 2. It can overwrite customizations. Normal project opening does not run generation.
+The interface is authored in nested prefabs under `Assets/Prefabs/UI`. Controllers live beside their owned views and systems. The [scene ownership guide](docs/architecture/scene-ownership.md) shows both hierarchies, prefab boundaries, and how to assign sound clips and Inspector events.
 
-```sh
-unity command 'editor invoke_menu' --path 'Motion Commotion/Generate foundation assets'
-```
+Fixed UI exists before Play Mode. Changing block stacks and mathematical content instantiate authored templates. Edit source assets rather than temporary runtime instances. Destructive foundation/UI reconstruction commands have been retired so they cannot erase manual authoring.
 
 ## Verify
 
@@ -68,7 +66,7 @@ unity command --detach 'editor invoke_menu' --path 'Motion Commotion/Build Web p
 unity job wait JOB_ID
 npm --prefix Tools ci
 npx --prefix Tools playwright install chromium
-npm --prefix Tools run verify:web
+python3 Tools/verify-all-web.py
 ```
 
 The browser checker starts its own localhost server if none is running. To serve manually, run `python3 Tools/serve-web.py`. Output is `Builds/Web`; checks and screenshots are written under `docs/verification`. The checker uses real mouse/keyboard input and read-only telemetry.

@@ -79,7 +79,7 @@ namespace MotionCommotion.Tests
             Assert.That(hud.MeasurementText,Does.Contain("Mass  0.001 kg"));
             Assert.That(hud.MeasurementText,Does.Contain("Gravity  0.0001"));
             Assert.That(FormulaEvaluator.Evaluate(force.Value.Expression,session.Program.Mass),Is.EqualTo(1e-6).Within(1e-14));
-            var field=session.GetComponent<BlockWorkspace>().ProgramContainer.GetComponentsInChildren<UnityEngine.UI.InputField>().Single(x=>x.name=="Input_a");
+            var field=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true).ProgramContainer.GetComponentsInChildren<UnityEngine.UI.InputField>().Single(x=>x.name=="Input_a");
             Assert.That(field.text,Is.EqualTo("0.001"),"Small draft inputs must remain visible without rounding to zero.");
         }
         [UnityTest]
@@ -126,7 +126,7 @@ namespace MotionCommotion.Tests
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Force));
             var workspace=Object.FindFirstObjectByType<BlockWorkspace>(); workspace.Rebuild(); workspace.Rebuild();
             foreach(var card in Object.FindObjectsByType<BlockCard>(FindObjectsSortMode.None))
-                Assert.That(card.transform.IsChildOf(session.transform),Is.True,"Replaced cards must stop rendering immediately.");
+                Assert.That(card.transform.IsChildOf(session.GetComponentInParent<GameplayScene>().transform),Is.True,"Replaced cards must stop rendering immediately.");
             yield return null;
         }
         [UnityTest]

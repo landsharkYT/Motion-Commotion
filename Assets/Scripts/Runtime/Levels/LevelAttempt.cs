@@ -10,6 +10,7 @@ namespace MotionCommotion
         [SerializeField] private MotionCommotionSession session;
         [SerializeField] private bool useLevel = true;
         [SerializeField] private GameObject harness;
+        [SerializeField] private Transform environmentRoot;
         private LevelEnvironment environment;
         private CircleCollider2D ballCollider;
         public LevelDefinition Definition => definition;
@@ -22,7 +23,7 @@ namespace MotionCommotion
         {
             if(!useLevel) return;
             if(harness) harness.SetActive(false);
-            var world=Instantiate(definition.Environment,transform); world.name="LevelEnvironment";
+            var world=Instantiate(definition.Environment,environmentRoot); world.name="LevelEnvironment";
             environment=world.GetComponent<LevelEnvironment>();
             var ball=session.Simulation.Ball;
             ballCollider=ball.GetComponent<CircleCollider2D>();

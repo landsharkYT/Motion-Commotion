@@ -286,22 +286,22 @@ try {
       await click(c=>c.name.endsWith('/ControlsTab'+index)); await page.mouse.move(point.x,point.y);
       for(let i=0;i<14;i++) { await page.mouse.wheel(0,900); await delay(70); }
       await delay(250);
-      const content=await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'));
+      const content=await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name));
       assert(Math.abs(content.y+content.height-viewport.y-viewport.height)<2,'Help bottom must be reachable');
       await save('controls-bottom-'+index);
     }
-    await click(c=>c.name.endsWith('/ReferenceScroll/VerticalScrollbar')); const before=(await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'))).y;
-    await page.keyboard.press('ArrowDown',{delay:160}); await delay(250); assert.notEqual((await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'))).y,before);
+    await click(c=>c.name.endsWith('/ReferenceScroll/VerticalScrollbar')); const before=(await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name))).y;
+    await page.keyboard.press('ArrowDown',{delay:160}); await delay(250); assert.notEqual((await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name))).y,before);
     await click(c=>c.name.endsWith('/ControlsTab2'));
     const touch=await page.context().newCDPSession(page); await touch.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:2});
-    const touchBefore=(await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'))).y;
+    const touchBefore=(await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name))).y;
     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:31,x:point.x,y:point.y+80}]}); await delay(150);
     for(let i=1;i<=6;i++) {
       await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:31,x:point.x,y:point.y+80-i*25}]}); await delay(70);
     }
     await delay(250);
     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await delay(250);
-    assert.notEqual((await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'))).y,touchBefore); assert.equal((await state()).time,0);
+    assert.notEqual((await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name))).y,touchBefore); assert.equal((await state()).time,0);
     const back=await screen(await control(c=>c.name.endsWith('/ControlsBack')));
     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:32,x:back.x,y:back.y}]}); await delay(150);
     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]}); await waitFor(s=>s.modal==='Settings');
@@ -535,7 +535,7 @@ try {
   await click(c=>c.name.endsWith('/ControlsTab1')); await save('controls-trackpad');
   await click(c=>c.name.endsWith('/ControlsTab2')); await save('controls-touch');
   const reference=await control(c=>c.name.endsWith('/ReferenceScroll/Viewport')); const referencePoint=await screen(reference);
-  const referenceContent=await control(c=>c.name.endsWith('/ReferenceScroll/Viewport/Content'));
+  const referenceContent=await control(c=>/\/ReferenceScroll\/Viewport\/(MouseKeyboardPage|TrackpadPage|TouchPage)$/.test(c.name));
   await page.mouse.move(referencePoint.x,referencePoint.y); await page.mouse.wheel(0,900); await delay(300); assert.notEqual((await control(c=>c.name===referenceContent.name)).y,referenceContent.y); await save('controls-touch-scrolled');
   assert.equal((await state()).zoom,menuZoom); assert.equal((await state()).time,paused.time); assert.equal((await state()).remainingTime,paused.remainingTime);
   await page.keyboard.press('Escape'); await waitFor(s=>s.modal==='Settings');

@@ -40,7 +40,8 @@ namespace MotionCommotion
             var cap=UiFactory.Rect("DirectionCap",card.Background.transform); cap.SetAsFirstSibling();
             UiFactory.Height(cap.gameObject,32); var row=UiFactory.Horizontal(cap,2); row.childForceExpandHeight=false; row.childAlignment=TextAnchor.MiddleLeft;
             Dock(cap,equation,true,color); DrawAngle(cap,direction,direction.Id);
-            var unlink=UiFactory.Button("RemoveDirection",cap,Font,"",()=> { if(session.Editable && ProgramEditing.Unlink(session.Program,equation)) rebuild=true; });
+            var unlink=UiFactory.Button("RemoveDirection",cap,Font,"",()=> { if(session.Editable && ProgramEditing.Unlink(session.Program,equation)) { rebuild=true; Emit(FeedbackCue.BlockRemoved); } });
+            unlink.GetComponent<ButtonFeedback>().SuppressDefault();
             Width(unlink.gameObject,26); UiFactory.Height(unlink.gameObject,28);
             var icon=UiFactory.Rect("UnlinkIcon",unlink.transform); UiFactory.Stretch(icon); icon.gameObject.AddComponent<ControlIcon>().Kind=IconKind.Unlink;
             var tooltip=unlink.gameObject.AddComponent<DirectionTooltip>(); tooltip.Layer=dragLayer; tooltip.Font=Font;
@@ -65,7 +66,7 @@ namespace MotionCommotion
             var command=AttachmentCandidate();
             if(!Compatible(dock,command)) { notice.text="Invalid placement"; return; }
             bool applied=dock.AcceptDirection?ProgramEditing.AttachDirection(session.Program,command,dock.Target):ProgramEditing.AttachEquation(session.Program,command,dock.Target);
-            if(applied) { rebuild=true; notice.text=""; } else notice.text="Invalid placement";
+            if(applied) { rebuild=true; notice.text=""; Emit(FeedbackCue.BlockPlaced); } else notice.text="Invalid placement";
         }
         private void ClearAttachmentHighlight()
         { if(highlightedAttachment) highlightedAttachment.Highlight.color=highlightedAttachment.RestingColor; highlightedAttachment=null; }

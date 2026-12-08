@@ -15,9 +15,9 @@ namespace MotionCommotion.Tests
         private MotionCommotionSession session;
         private BlockWorkspace workspace;
         [UnitySetUp] public IEnumerator SetUp()
-        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false; workspace=session.GetComponent<BlockWorkspace>(); yield return null; }
+        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false; workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); yield return null; }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
-        private BlockCard Palette(string name)=>session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+name);
+        private BlockCard Palette(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+name);
         private BlockCard Root()=>workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Single(x=>x.name.StartsWith("Command_"));
         private PointerEventData Begin(BlockDrag source)
         {
@@ -28,7 +28,7 @@ namespace MotionCommotion.Tests
         private IEnumerator Append(string name)
         {
             var data=Begin(Palette(name).Header.GetComponent<BlockDrag>());
-            var ghost=session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
+            var ghost=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
             var rect=(RectTransform)workspace.ProgramContainer.Find("StartConnector");
             Vector2 Edge(RectTransform r)=>r.TransformPoint(new Vector2(r.rect.xMin+49,r.rect.yMax));
             data.position+=Edge(rect)-Edge(ghost.Background.rectTransform); workspace.DropCommand(data); workspace.EndDrag();
@@ -80,7 +80,7 @@ namespace MotionCommotion.Tests
             var root=Root(); yield return Drop("MotionPosition",root.GetComponentInChildren<DirectionAttachment>());
             Assert.That(session.Program.Commands.Count,Is.EqualTo(2)); Assert.That(workspace.Notice,Is.EqualTo("Invalid placement"));
             var cap=root.GetComponentInChildren<DirectionAttachment>(); var data=Begin(cap.GetComponent<BlockDrag>());
-            Assert.That(session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost").GetComponentInChildren<DirectionArrow>(),Is.Not.Null);
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost").GetComponentInChildren<DirectionArrow>(),Is.Not.Null);
             workspace.DropOnPalette(); workspace.EndDrag(); yield return null; yield return null;
             Assert.That(session.Program.Commands,Is.Empty); Assert.That(session.Time,Is.Zero);
         }
@@ -98,15 +98,15 @@ namespace MotionCommotion.Tests
         [UnityTest] public IEnumerator UnlinkTooltipStaysOnscreenWithBlocksCollapsed()
         {
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction)); session.Program.Commands.Add(new ProgramCommand(CommandKind.Force)); workspace.Rebuild();
-            session.GetComponent<GameplayScreen>().SetPanels(false,true); yield return null; yield return null; Canvas.ForceUpdateCanvases();
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>(true).SetPanels(false,true); yield return null; yield return null; Canvas.ForceUpdateCanvases();
             var button=Root().GetComponentsInChildren<Button>().Single(x=>x.name=="RemoveDirection");
             ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current),ExecuteEvents.pointerEnterHandler); yield return null;
-            var label=session.GetComponentsInChildren<Text>().Single(x=>x.name=="TooltipText"); Assert.That(label.text,Is.EqualTo("Remove Direction"));
+            var label=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Text>().Single(x=>x.name=="TooltipText"); Assert.That(label.text,Is.EqualTo("Remove Direction"));
             var corners=new Vector3[4]; label.rectTransform.GetWorldCorners(corners);
             Assert.That(corners[0].x,Is.GreaterThanOrEqualTo(0)); Assert.That(corners[2].x,Is.LessThanOrEqualTo(Screen.width));
             Assert.That(corners[0].y,Is.GreaterThanOrEqualTo(0)); Assert.That(corners[2].y,Is.LessThanOrEqualTo(Screen.height));
             ExecuteEvents.Execute(button.gameObject,new PointerEventData(EventSystem.current),ExecuteEvents.pointerExitHandler); yield return null;
-            Assert.That(session.GetComponentsInChildren<Text>().Any(x=>x.name=="TooltipText"),Is.False);
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Text>().Any(x=>x.name=="TooltipText"),Is.False);
         }
     }
 }

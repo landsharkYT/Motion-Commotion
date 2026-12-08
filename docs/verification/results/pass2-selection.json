@@ -44,7 +44,7 @@
   "measurements": "",
   "controls": [
     {
-      "name": "Title/Canvas/SelectionView/SelectionBack",
+      "name": "Title/UI/Canvas/SelectionView/SelectionBack",
       "text": "",
       "x": 25,
       "y": 23,
@@ -54,7 +54,7 @@
       "enabled": true
     },
     {
-      "name": "Title/Canvas/SelectionView/Level1",
+      "name": "Title/UI/Canvas/SelectionView/Level1",
       "text": "1",
       "x": 198,
       "y": 252,
@@ -64,7 +64,7 @@
       "enabled": true
     },
     {
-      "name": "Title/Canvas/SelectionView/Level2",
+      "name": "Title/UI/Canvas/SelectionView/Level2",
       "text": "",
       "x": 630,
       "y": 252,
@@ -74,7 +74,7 @@
       "enabled": false
     },
     {
-      "name": "Title/Canvas/SelectionView/Level3",
+      "name": "Title/UI/Canvas/SelectionView/Level3",
       "text": "",
       "x": 1062,
       "y": 252,
@@ -84,7 +84,7 @@
       "enabled": false
     },
     {
-      "name": "Title/Canvas/SelectionView/Level4",
+      "name": "Title/UI/Canvas/SelectionView/Level4",
       "text": "",
       "x": 197.5,
       "y": 594,
@@ -94,7 +94,7 @@
       "enabled": false
     },
     {
-      "name": "Title/Canvas/SelectionView/Level5",
+      "name": "Title/UI/Canvas/SelectionView/Level5",
       "text": "",
       "x": 630,
       "y": 594,
@@ -104,7 +104,7 @@
       "enabled": false
     },
     {
-      "name": "Title/Canvas/SelectionView/OpenLevelEditorMenu",
+      "name": "Title/UI/Canvas/SelectionView/OpenLevelEditorMenu",
       "text": "",
       "x": 1062,
       "y": 594,

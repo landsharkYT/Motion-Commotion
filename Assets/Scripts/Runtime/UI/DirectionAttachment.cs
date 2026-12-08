@@ -34,14 +34,10 @@ namespace MotionCommotion
         public void OnPointerEnter(PointerEventData data)
         {
             if(!GetComponent<Button>().IsInteractable() || tooltip) return;
-            var rect=UiFactory.Rect("DirectionTooltip",Layer); tooltip=rect.gameObject;
-            rect.pivot=Vector2.one; rect.sizeDelta=new Vector2(130,26);
+            var rect=Instantiate(Layer.GetComponentInParent<UiTemplateScope>(true).Templates.Tooltip,Layer); tooltip=rect.gameObject; tooltip.name="DirectionTooltip";
             var source=(RectTransform)transform; rect.position=source.TransformPoint(new Vector2(source.rect.xMax,source.rect.yMin));
             var point=Layer.InverseTransformPoint(rect.position);
             rect.localPosition=new Vector3(Mathf.Clamp(point.x,Layer.rect.xMin+rect.rect.width,Layer.rect.xMax),Mathf.Clamp(point.y,Layer.rect.yMin+rect.rect.height,Layer.rect.yMax),0);
-            var image=tooltip.AddComponent<Image>(); image.color=Color.white; image.raycastTarget=false;
-            var label=UiFactory.Text("TooltipText",rect,Font,"Remove Direction",13); UiFactory.Stretch(label.rectTransform); label.alignment=TextAnchor.MiddleCenter;
-            tooltip.AddComponent<CanvasGroup>().blocksRaycasts=false;
         }
         public void OnPointerExit(PointerEventData data)=>Hide();
         private void Update() { if(tooltip && !GetComponent<Button>().IsInteractable()) Hide(); }

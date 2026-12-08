@@ -1,5 +1,7 @@
 # Motion Commotion pass 1 specification
 
+> Scene ownership update: [Scene ownership and Inspector authoring](../architecture/scene-ownership.md) replaces root controller co-location and runtime construction of fixed UI. Gameplay and interface behavior remain unchanged.
+
 > Direction update: [Direction attachments](direction-attachments.md) presents each Direction/action pair as one compact cap-and-equation assembly. Pairs move and delete atomically; explicit attachment is required. Compilation and time allowance still count both pieces.
 
 > Goal update: [Win-zone forgiveness and teleportation](win-zone-forgiveness.md) supersedes strict top-contact, approach-history and teleport-exclusion rules below. Goal overlap or physical passage wins; valid teleport destinations are checked immediately.

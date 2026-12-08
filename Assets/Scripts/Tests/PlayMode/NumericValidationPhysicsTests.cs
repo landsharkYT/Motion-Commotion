@@ -17,10 +17,10 @@ namespace MotionCommotion.Tests
         [UnitySetUp] public IEnumerator SetUp()
         {
             yield return SceneManager.LoadSceneAsync("Sandbox"); yield return null;
-            session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponent<BlockWorkspace>(); session.Simulation.Ball.Body.position=new Vector2(0,3); session.Simulation.Ball.transform.position=new Vector2(0,3); Physics2D.SyncTransforms(); yield return null;
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); session.Simulation.Ball.Body.position=new Vector2(0,3); session.Simulation.Ball.transform.position=new Vector2(0,3); Physics2D.SyncTransforms(); yield return null;
         }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
-        private InputField Palette(string card,string input)=>session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+card).GetComponentsInChildren<InputField>().First(x=>x.name=="Input_"+input);
+        private InputField Palette(string card,string input)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+card).GetComponentsInChildren<InputField>().First(x=>x.name=="Input_"+input);
         private void Program(CommandKind kind)
         { if(EquationCommands.RequiresDirection(kind)) session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction)); session.Program.Commands.Add(new ProgramCommand(kind)); workspace.Rebuild(); }
         [UnityTest] public IEnumerator DraftsCommitNormalizeRestoreAndRejectWholePaste()
@@ -61,11 +61,11 @@ namespace MotionCommotion.Tests
             session.Program.Commands[0].Value.Text="45"; Assert.That(session.Run(),Is.True);
             Assert.That(session.Simulation.Ball.Velocity.magnitude,Is.EqualTo(100).Within(.001)); Assert.That(session.Simulation.Ball.Velocity.x,Is.EqualTo(session.Simulation.Ball.Velocity.y).Within(.001));
             Assert.That(command.Value.Expression.Inputs[0].Text,Is.EqualTo("1000000"));
-            yield return null; Assert.That(session.GetComponent<GameplayScreen>().SpeedWarningText,Is.EqualTo("Speed limit reached. Movement capped at 100 m/s."));
-            var warning=session.GetComponentsInChildren<Text>().Single(x=>x.name=="SpeedWarning"); Assert.That(warning.color.r,Is.GreaterThan(warning.color.g)); Assert.That(warning.color.a,Is.GreaterThan(0));
+            yield return null; Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayWarnings>(true).SpeedWarningText,Is.EqualTo("Speed limit reached. Movement capped at 100 m/s."));
+            var warning=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Text>().Single(x=>x.name=="SpeedWarning"); Assert.That(warning.color.r,Is.GreaterThan(warning.color.g)); Assert.That(warning.color.a,Is.GreaterThan(0));
             yield return new WaitForSecondsRealtime(1.25f); Assert.That(warning.color.a,Is.GreaterThan(0).And.LessThan(1));
-            yield return new WaitForSecondsRealtime(.9f); Assert.That(session.GetComponent<GameplayScreen>().SpeedWarningText,Is.Empty);
-            session.ResetExperiment(); yield return null; Assert.That(session.GetComponent<GameplayScreen>().SpeedWarningText,Is.Empty);
+            yield return new WaitForSecondsRealtime(.9f); Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayWarnings>(true).SpeedWarningText,Is.Empty);
+            session.ResetExperiment(); yield return null; Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayWarnings>(true).SpeedWarningText,Is.Empty);
             session.Program.Commands.Clear(); Program(CommandKind.Force); session.EditMass("1000000"); command=session.Program.Commands.Last(); command.Value.Expression.Inputs[1].Text="1000000";
             Assert.That(session.Run(),Is.True); Assert.That(session.Simulation.Ball.Velocity.magnitude,Is.EqualTo(100).Within(.001)); Assert.That(session.Simulation.Ball.SpeedWasCapped,Is.True);
         }

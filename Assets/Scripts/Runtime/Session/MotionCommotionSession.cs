@@ -12,6 +12,9 @@ namespace MotionCommotion
     {
         [SerializeField] private WorkspaceSettings settings;
         [SerializeField] private SimulationController simulation;
+        [SerializeField] private LevelAttempt attempt;
+        public Func<bool> CommitPendingEdits { private get; set; }
+        public event Action Started, Paused, Resumed, ResetCompleted, Cleared, AttemptCompleted;
         public BlockProgram Program { get; } = new BlockProgram();
         public SessionState State { get; private set; } = SessionState.Ready;
         public ProgramRunner Runner { get; private set; }
@@ -19,7 +22,7 @@ namespace MotionCommotion
         public readonly List<string> Feedback = new List<string>();
         public event Action Changed;
         public SimulationController Simulation => simulation;
-        public LevelAttempt Attempt => GetComponent<LevelAttempt>();
+        public LevelAttempt Attempt => attempt;
         public WorkspaceSettings Settings => settings;
         public double Time => Runner?.Time ?? 0;
         public double TimeBudget { get; private set; }
@@ -74,7 +77,7 @@ namespace MotionCommotion
         public bool Run()
         {
             if (!Editable || HasInvalidInputDraft) return false;
-            var workspace=GetComponent<BlockWorkspace>(); if(workspace && !workspace.CommitEdits()) return false;
+            if(CommitPendingEdits!=null && !CommitPendingEdits()) return false;
             RefreshValidation();
             if (!Validation.Valid) { Changed?.Invoke(); return false; }
             try { TimeBudget=CalculateBudget(); }
@@ -83,7 +86,7 @@ namespace MotionCommotion
             snapshot = simulation.Ball.Capture(); Feedback.Clear(); RuntimeError = null; accumulator = 0;
             Runner = new ProgramRunner(Validation.Commands, StepSeconds);
             Runner.Action += Apply;
-            State = SessionState.Running;
+            State = SessionState.Running; Started?.Invoke();
             try
             {
                 if(Attempt) Attempt.EvaluatePosition();
@@ -130,10 +133,12 @@ namespace MotionCommotion
         public void TogglePause()
         {
             if (RuntimeError != null) return;
-            if (State == SessionState.Running) State = SessionState.Paused;
-            else if (State == SessionState.Paused) State = SessionState.Running;
+            if (State == SessionState.Running) { State = SessionState.Paused; Paused?.Invoke(); }
+            else if (State == SessionState.Paused) { State = SessionState.Running; Resumed?.Invoke(); }
             Changed?.Invoke();
         }
+        public void PauseForModal()
+        { if(State==SessionState.Running) { State=SessionState.Paused; Changed?.Invoke(); } }
         private void Update()
         {
             if (State != SessionState.Running) return;
@@ -169,7 +174,7 @@ namespace MotionCommotion
             FinishAttempt(); return true;
         }
         private void FinishAttempt()
-        { Runner.Stop(); State=SessionState.Completed; accumulator=0; Changed?.Invoke(); }
+        { Runner.Stop(); State=SessionState.Completed; accumulator=0; AttemptCompleted?.Invoke(); Changed?.Invoke(); }
         private void Fail(Exception error)
         { State = SessionState.Paused; RuntimeError = error.Message; Log("Stopped: " + error.Message); Changed?.Invoke(); }
         public void ResetExperiment()
@@ -178,14 +183,15 @@ namespace MotionCommotion
             Runner = null; TimeBudget=0; accumulator = 0; Feedback.Clear(); RuntimeError = null;
             simulation.Ball.Restore(snapshot); State = SessionState.Ready;
             if (Attempt) Attempt.ResetOutcome();
-            var camera=GetComponent<OrbCamera>(); if(camera) camera.Snap();
+            ResetCompleted?.Invoke();
             Program.Mass = snapshot.Mass.ToString(CultureInfo.InvariantCulture);
             RefreshValidation(); Changed?.Invoke();
         }
         public void Clear()
         {
             if (!Editable) return;
-            Program.Commands.Clear(); Feedback.Clear(); RefreshValidation(); Changed?.Invoke();
+            bool hadCommands=Program.Commands.Count>0;
+            Program.Commands.Clear(); Feedback.Clear(); RefreshValidation(); if(hadCommands) Cleared?.Invoke(); Changed?.Invoke();
         }
         private void OnDestroy() { if (Runner != null) Runner.Action -= Apply; }
     }

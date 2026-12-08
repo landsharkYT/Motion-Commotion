@@ -44,7 +44,7 @@
   "measurements": "",
   "controls": [
     {
-      "name": "Title/Canvas/TitleView/Play",
+      "name": "Title/UI/Canvas/TitleView/Play",
       "text": "PLAY",
       "x": 475.1999816894531,
       "y": 639,

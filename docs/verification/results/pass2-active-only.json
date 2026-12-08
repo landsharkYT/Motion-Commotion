@@ -44,7 +44,7 @@
   "measurements": "Ready   t = 0 s\nPosition (0, 0) m\nVelocity (0, 0) m/s\nMass  1 kg    Gravity  9.81",
   "controls": [
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SpeedWarning",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SpeedWarning",
       "text": "",
       "x": 308,
       "y": 108,
@@ -54,7 +54,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/CollapseActive",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/CollapseActive",
       "text": "",
       "x": 247,
       "y": 15,
@@ -64,7 +64,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/ActivePlay",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/ActivePlay",
       "text": "",
       "x": 7,
       "y": 15,
@@ -74,7 +74,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Menu",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu",
       "text": "",
       "x": 311.03997802734375,
       "y": 23,
@@ -84,7 +84,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Run",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run",
       "text": "",
       "x": 360.03997802734375,
       "y": 23,
@@ -94,7 +94,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Reset",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset",
       "text": "",
       "x": 409.03997802734375,
       "y": 23,
@@ -104,7 +104,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Clear",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear",
       "text": "",
       "x": 458.03997802734375,
       "y": 23,
@@ -114,7 +114,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
       "text": "",
       "x": 507.03997802734375,
       "y": 23,
@@ -124,7 +124,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SettingsOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen",
       "text": "",
       "x": 1383,
       "y": 11,
@@ -134,7 +134,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/HintOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen",
       "text": "",
       "x": 1383,
       "y": 67,
@@ -144,7 +144,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector",
       "text": "",
       "x": 9.8800048828125,
       "y": 79,
@@ -154,7 +154,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapTop",
       "text": "",
       "x": 58.8800048828125,
       "y": 79,
@@ -164,7 +164,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapBottom",
       "text": "",
       "x": 58.8800048828125,
       "y": 123,
@@ -174,7 +174,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport",
       "text": "",
       "x": 2.8800048828125,
       "y": 72,
@@ -184,7 +184,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
       "text": "",
       "x": 2.8800048828125,
       "y": 72,

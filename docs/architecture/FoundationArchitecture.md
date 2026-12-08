@@ -1,5 +1,7 @@
 # Motion Commotion foundation architecture
 
+> Scene ownership update: [Scene ownership and Inspector authoring](scene-ownership.md) supersedes root co-location, implicit controller lookups and runtime construction of fixed UI below.
+
 > Direction update: [Direction attachments](../design/direction-attachments.md) presents each Direction/action pair as one compact cap-and-equation assembly. Pairs move and delete atomically; explicit attachment is required. Compilation and time allowance still count both pieces.
 
 > Goal update: [Win-zone forgiveness and teleportation](../design/win-zone-forgiveness.md) supersedes strict top-contact, approach-history and teleport-exclusion rules below. Goal overlap or physical passage wins; valid teleport destinations are checked immediately.

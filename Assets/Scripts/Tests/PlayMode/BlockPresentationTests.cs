@@ -17,10 +17,10 @@ namespace MotionCommotion.Tests
         [UnitySetUp] public IEnumerator SetUp()
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
-            session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponent<BlockWorkspace>(); Canvas.ForceUpdateCanvases(); yield return null; Canvas.ForceUpdateCanvases();
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); Canvas.ForceUpdateCanvases(); yield return null; Canvas.ForceUpdateCanvases();
         }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
-        private BlockCard Palette(string name)=>session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+name);
+        private BlockCard Palette(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+name);
         private PointerEventData Begin(BlockCard card)
         {
             var handler=card.Header.GetComponent<BlockDrag>();
@@ -30,7 +30,7 @@ namespace MotionCommotion.Tests
         private static Vector2 Edge(RectTransform rect,bool top)=>rect.TransformPoint(new Vector2(rect.rect.xMin+49,top?rect.rect.yMax:rect.rect.yMin));
         private void Place(PointerEventData data,Vector2 target,bool ghostTop)
         {
-            var ghost=session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
+            var ghost=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
             data.position+=target-Edge(ghost.Background.rectTransform,ghostTop); workspace.MoveDrag(data);
         }
         private IEnumerator Append(string name)
@@ -49,7 +49,7 @@ namespace MotionCommotion.Tests
         {
             foreach(char character in "Δ₀²×½") Assert.That(session.Settings.Font.HasCharacter(character),Is.True,"Missing mathematical glyph: "+character);
             float left=Palette("Direction").Background.rectTransform.TransformPoint(Palette("Direction").Background.rectTransform.rect.min).x;
-            foreach(var card in session.GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Palette_") && x.EquationEdit.gameObject.activeSelf))
+            foreach(var card in session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Palette_") && x.EquationEdit.gameObject.activeSelf))
             {
                 Assert.That(card.Background.rectTransform.TransformPoint(card.Background.rectTransform.rect.min).x,Is.EqualTo(left).Within(.1),"Palette equations must remain left aligned");
                 var equals=card.GetComponentsInChildren<Text>().Single(x=>x.name=="Equals");
@@ -154,10 +154,10 @@ namespace MotionCommotion.Tests
         }
         [UnityTest] public IEnumerator CollapsedPaletteRetainsSizingSharedMassAndLinkedInputBindings()
         {
-            var screen=session.GetComponent<GameplayScreen>();
+            var screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true);
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction)); session.Program.Commands.Add(new ProgramCommand(CommandKind.Force)); session.Program.Commands.Add(new ProgramCommand(CommandKind.Wait));
-            screen.SetPanels(false,false); workspace.Rebuild(); session.EditMass("7");
-            screen.SetPanels(true,true); yield return null; Canvas.ForceUpdateCanvases(); yield return null;
+            screen.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>().SetPanels(false,false); workspace.Rebuild(); session.EditMass("7");
+            screen.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>().SetPanels(true,true); yield return null; Canvas.ForceUpdateCanvases(); yield return null;
             Assert.That(workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Count(x=>x.name.StartsWith("Command_")),Is.EqualTo(2));
             Assert.That(workspace.ProgramContainer.GetComponentsInChildren<InputField>().Any(x=>x.name=="Input_wait"),Is.True);
             Assert.That(Palette("Force").GetComponentsInChildren<InputField>().Single(x=>x.name=="Input_m").text,Is.EqualTo("7"));

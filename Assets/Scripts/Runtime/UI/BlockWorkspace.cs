@@ -12,10 +12,16 @@ namespace MotionCommotion
     public sealed partial class BlockWorkspace : MonoBehaviour
     {
         [SerializeField] private MotionCommotionSession session;
+        [SerializeField] private UIManager ui;
+        public event System.Action<FeedbackCue> Feedback;
+        private void Emit(FeedbackCue cue)=>Feedback?.Invoke(cue);
+        private bool Owns(Transform item)=>item.IsChildOf(palette)||item.IsChildOf(program)||item.IsChildOf(dragLayer);
+        private IEnumerable<NumericEditor> OwnedEditors()=>new[]{palette,program,dragLayer}.SelectMany(root=>root.GetComponentsInChildren<NumericEditor>(true));
         [SerializeField] private RectTransform palette, program, dragLayer;
         [SerializeField] private BlockCard cardPrefab;
         [SerializeField] private CanvasGroup editingGroup;
         [SerializeField] private Text notice;
+        [SerializeField] private Text[] sections;
         public MotionCommotionSession Session => session;
         public RectTransform ProgramContainer => program;
         public bool IsDragging => drag!=null;
@@ -29,13 +35,13 @@ namespace MotionCommotion
         private DragPayload drag;
         private bool rejectedGesture;
         private int rejectedFrame=-1;
-        public bool HasInvalidDraft => GetComponentsInChildren<NumericEditor>(true).Any(x=>x.transform.IsChildOf(transform) && x.BlocksRun && x.Invalid);
+        public bool HasInvalidDraft => OwnedEditors().Any(x=>Owns(x.transform) && x.BlocksRun && x.Invalid);
         private void RejectedEdit() { rejectedFrame=Time.frameCount; rejectedGesture=PointerHeld(); }
         private static bool PointerHeld()=>Mouse.current!=null && Mouse.current.leftButton.isPressed || Touchscreen.current!=null && Touchscreen.current.primaryTouch.press.isPressed;
         public bool CommitEdits(Transform scope=null)
         {
             bool valid=true;
-            foreach(var editor in GetComponentsInChildren<NumericEditor>(true)) if((editor.BlocksRun || scope && editor.transform.IsChildOf(scope)) && editor.Dirty && !editor.Commit()) valid=false;
+            foreach(var editor in OwnedEditors()) if((editor.BlocksRun || scope && editor.transform.IsChildOf(scope)) && editor.Dirty && !editor.Commit()) valid=false;
             return valid && !rejectedGesture && rejectedFrame!=Time.frameCount;
         }
         private void DraftChanged()
@@ -62,7 +68,7 @@ namespace MotionCommotion
             session.Changed+=OnChanged; Rebuild();
         }
         private void Section(string title)
-        { var text=UiFactory.Text(title.Replace(" ",""),palette,Font,title,16); UiFactory.Height(text.gameObject,28); }
+        { sections.Single(x=>x.text==title).transform.SetAsLastSibling(); }
         private void Palette(PaletteDefinition entry,FormulaExpression template=null)
         {
             var card=Instantiate(cardPrefab,palette); card.name="Palette_"+entry.name;
@@ -87,7 +93,7 @@ namespace MotionCommotion
             {
                 ((BlockShape)card.Background).Stack=!FormulaVariants.IsPure(entry.Formula);
                 card.ShowEquationEdit(true);
-                card.EquationEdit.onClick.AddListener(()=>GetComponent<GameplayScreen>().OpenEquationEditor(payload.TemplateExpression));
+                card.EquationEdit.onClick.AddListener(()=>ui.OpenEquationEditor(payload.TemplateExpression));
             }
             templates.Add(new KeyValuePair<BlockCard,DragPayload>(card,payload));
             AddDrag(card.Header,payload,label);
@@ -132,8 +138,8 @@ namespace MotionCommotion
         private void LateUpdate() { if(rebuild) { rebuild=false; Rebuild(); } RefreshWidths(); UpdateFeedback(); if(!PointerHeld()) rejectedGesture=false; }
         public void Rebuild()
         {
-            notice.text=""; UiFactory.Clear(program); cards.Clear(); massFields.RemoveAll(x=>!x || !x.transform.IsChildOf(transform)); PruneFields();
-            foreach(var input in errors.Where(x=>!x.Value || !x.Value.transform.IsChildOf(transform)).Select(x=>x.Key).ToArray()) errors.Remove(input);
+            notice.text=""; UiFactory.Clear(program); cards.Clear(); massFields.RemoveAll(x=>!x || !Owns(x.transform)); PruneFields();
+            foreach(var input in errors.Where(x=>!x.Value || !Owns(x.Value.transform)).Select(x=>x.Key).ToArray()) errors.Remove(input);
             ProgramEditing.InitializeAttachments(session.Program);
             foreach(var assembly in ProgramEditing.Groups(session.Program))
             {
@@ -144,7 +150,7 @@ namespace MotionCommotion
                 Title(card,command.Kind==CommandKind.Direction?"":command.Kind==CommandKind.Wait?"":command.Kind==CommandKind.Force && command.Value.Expression==null?"F =":"");
                 cards.Add(new KeyValuePair<string,BlockCard>(command.Id,card));
                 if(assembly.Count==2) cards.Add(new KeyValuePair<string,BlockCard>(assembly.Direction.Id,card));
-                card.Remove.onClick.AddListener(()=> { if(session.Editable) { ProgramEditing.Remove(session.Program,command); rebuild=true; } });
+                card.Remove.onClick.AddListener(()=> { if(session.Editable) { if(ProgramEditing.Remove(session.Program,command)) Emit(FeedbackCue.BlockRemoved); rebuild=true; } });
                 AddDrag(card.Header,new DragPayload{Command=command},command.Kind==CommandKind.Force?"F = m * a":command.Kind==CommandKind.Weight?"W = m * g":command.Kind==CommandKind.Wait?"s":card.Title.text);
                 if(command.Kind==CommandKind.Direction) DrawAngle(card.Body,command,command.Id);
                 else if(command.Kind==CommandKind.Wait)
@@ -285,7 +291,7 @@ namespace MotionCommotion
             if(owner!=null && expression.Contains(owner)) { Reject(target,"Invalid placement"); return; }
             if(ReferenceEquals(target,drag.Source)) return;
             if(drag.Source!=null) drag.Source.Expression=null;
-            target.Expression=expression; rebuild=true; notice.text="";
+            target.Expression=expression; rebuild=true; notice.text=""; Emit(FeedbackCue.BlockPlaced);
         }
         private void Reject(NumericInput input,string message)
         { if(errors.TryGetValue(input,out var error)) { error.gameObject.SetActive(true); error.text=message; UiFactory.Height(error.gameObject,18); } notice.text=message; }

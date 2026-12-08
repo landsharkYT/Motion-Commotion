@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d65d579d908c273f809b4f693065d7c, type: 3}
+  m_Name: UITemplates
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.UiTemplates
+  Container: {fileID: 7184715587468451409, guid: fc051a8b9426d4b6e9bb05e421b3360b, type: 3}
+  Label: {fileID: 4933341684568075288, guid: 03c44ddfa09e13f0b8b13d1c29f4b954, type: 3}
+  Button: {fileID: 4347525750580625766, guid: a1d19b624ab28f514b532412c9993daf, type: 3}
+  Input: {fileID: 1558775516033899503, guid: 501ad938ac3e72c83b211e56771e1bc8, type: 3}
+  Tooltip: {fileID: 954390856205098678, guid: a46cd3cb972ad22219990b5a4677ed21, type: 3}

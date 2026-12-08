@@ -19,7 +19,7 @@ namespace MotionCommotion
             createdEntries.Add(entry); var expression=session.Editable?FormulaVariants.Rearrange(source,variant,session.Program.Mass):FormulaVariants.Rearrange(source,variant,(double)session.Simulation.Ball.Mass);
             Palette(entry,expression); var card=templates.Last().Key;
             var wait=palette.Find("WaitBlocks"); if(wait) card.transform.SetSiblingIndex(wait.GetSiblingIndex());
-            RefreshWidths(); UpdateFeedback(); StartCoroutine(RevealVariant(card)); return true;
+            RefreshWidths(); UpdateFeedback(); StartCoroutine(RevealVariant(card)); Emit(FeedbackCue.EquationConfirmed); return true;
         }
         private IEnumerator RevealVariant(BlockCard card)
         {

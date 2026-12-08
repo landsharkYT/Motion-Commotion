@@ -185,3 +185,6 @@ The maximum unpaused simulation duration allowed for an attempt. Its allowance g
 
 **Remaining simulation time**:
 The unused portion of an attempt's simulation time budget. Pausing the attempt preserves it.
+
+**Sound cue**:
+A named presentation event, such as successful block placement or a won attempt, to which optional sound and feedback can be assigned.

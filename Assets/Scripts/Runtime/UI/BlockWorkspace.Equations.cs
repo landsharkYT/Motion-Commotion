@@ -53,11 +53,11 @@ namespace MotionCommotion
         private float SurfaceWidth(BlockCard card)=>Available(card.transform)-(card.EquationEdit.transform.parent.gameObject.activeSelf?27:0);
         private void RefreshWidths()
         {
-            foreach(var rect in widthBindings.Keys.Where(x=>!x || !x.transform.IsChildOf(transform)).ToArray()) widthBindings.Remove(rect);
-            foreach(var flow in flowWidths.Keys.Where(x=>!x || !x.transform.IsChildOf(transform)).ToArray()) flowWidths.Remove(flow);
-            foreach(var field in fieldWidths.Keys.Where(x=>!x || !x.transform.IsChildOf(transform)).ToArray()) fieldWidths.Remove(field);
-            foreach(var card in inlineCards.Keys.Where(x=>!x || !x.transform.IsChildOf(transform)).ToArray()) inlineCards.Remove(card);
-            foreach(var text in traceWidths.Keys.Where(x=>!x || !x.transform.IsChildOf(transform)).ToArray()) traceWidths.Remove(text);
+            foreach(var rect in widthBindings.Keys.Where(x=>!x || !Owns(x.transform)).ToArray()) widthBindings.Remove(rect);
+            foreach(var flow in flowWidths.Keys.Where(x=>!x || !Owns(x.transform)).ToArray()) flowWidths.Remove(flow);
+            foreach(var field in fieldWidths.Keys.Where(x=>!x || !Owns(x.transform)).ToArray()) fieldWidths.Remove(field);
+            foreach(var card in inlineCards.Keys.Where(x=>!x || !Owns(x.transform)).ToArray()) inlineCards.Remove(card);
+            foreach(var text in traceWidths.Keys.Where(x=>!x || !Owns(x.transform)).ToArray()) traceWidths.Remove(text);
             foreach(var pair in widthBindings) Width(pair.Key.gameObject,pair.Value());
             foreach(var pair in flowWidths) pair.Key.WidthLimit=pair.Value();
             foreach(var pair in traceWidths)
@@ -99,7 +99,7 @@ namespace MotionCommotion
             card.Error.gameObject.SetActive(false); card.Remove.gameObject.SetActive(source!=null); card.ShowEquationEdit(false);
             if(source!=null)
             {
-                card.Remove.onClick.AddListener(()=> { if(session.Editable) { source.Expression=null; rebuild=true; } });
+                card.Remove.onClick.AddListener(()=> { if(session.Editable) { source.Expression=null; rebuild=true; Emit(FeedbackCue.BlockRemoved); } });
                 AddDrag(card.Header,new DragPayload{Expression=expression,Source=source},definition.Label);
             }
             if((int)expression.Formula>4)
@@ -176,11 +176,11 @@ namespace MotionCommotion
         private void SyncFields(NumericInput input,string value)
         {
             if(!fields.TryGetValue(input,out var linked)) return;
-            foreach(var field in linked) if(field && field.transform.IsChildOf(transform)) { field.GetComponent<NumericEditor>().Synchronize(value); SizeField(field,value); }
+            foreach(var field in linked) if(field && Owns(field.transform)) { field.GetComponent<NumericEditor>().Synchronize(value); SizeField(field,value); }
         }
         private void PruneFields()
         {
-            foreach(var key in fields.Keys.ToArray()) { fields[key].RemoveAll(x=>!x || !x.transform.IsChildOf(transform)); if(fields[key].Count==0) fields.Remove(key); }
+            foreach(var key in fields.Keys.ToArray()) { fields[key].RemoveAll(x=>!x || !Owns(x.transform)); if(fields[key].Count==0) fields.Remove(key); }
         }
     }
 }

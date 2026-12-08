@@ -16,7 +16,7 @@ namespace MotionCommotion.Tests
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
             session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false;
-            ball=session.Simulation.Ball; environment=session.GetComponentInChildren<LevelEnvironment>();
+            ball=session.Simulation.Ball; environment=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<LevelEnvironment>();
         }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private void Move(float x,float y)
@@ -112,13 +112,13 @@ namespace MotionCommotion.Tests
         }
         [UnityTest] public IEnumerator InstantWinFramesFollowingBallWithoutChangingZoomOrFreeView()
         {
-            var follow=session.GetComponent<OrbCamera>(); var camera=session.GetComponentInChildren<Camera>();
-            foreach(var candidate in session.GetComponentsInChildren<Camera>()) if(candidate.name=="PhysicsCamera") camera=candidate;
+            var follow=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<OrbCamera>(true); var camera=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<Camera>();
+            foreach(var candidate in session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Camera>()) if(candidate.name=="PhysicsCamera") camera=candidate;
             Assert.That(follow.TryZoom(camera.pixelRect.center,.8f),Is.True); float zoom=follow.Zoom;
             Position("8"); Assert.That(session.Run(),Is.True); yield return null;
             var point=camera.WorldToViewportPoint(ball.transform.position);
             Assert.That(point.x,Is.InRange(0f,1f)); Assert.That(point.y,Is.InRange(0f,1f)); Assert.That(follow.Zoom,Is.EqualTo(zoom));
-            System.Array.Find(session.GetComponentsInChildren<UnityEngine.UI.Button>(),button=>button.name=="Retry").onClick.Invoke(); yield return null;
+            System.Array.Find(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<UnityEngine.UI.Button>(),button=>button.name=="Retry").onClick.Invoke(); yield return null;
             var from=camera.pixelRect.center; Assert.That(follow.TryPan(from,from+new Vector2(100,0)),Is.True);
             Assert.That(follow.Mode,Is.EqualTo(CameraMode.Free)); var position=camera.transform.position; zoom=follow.Zoom;
             Assert.That(session.Run(),Is.True); yield return null;

@@ -109,7 +109,7 @@ namespace MotionCommotion
             if(command==null) { notice.text="Invalid placement"; return; }
             if(drag.Command!=null) { if(!ProgramEditing.Move(session.Program,command,snapIndex)) { notice.text="Invalid placement"; return; } }
             else session.Program.Commands.Insert(Mathf.Clamp(snapIndex,0,session.Program.Commands.Count),command);
-            rebuild=true; notice.text="";
+            rebuild=true; notice.text=""; Emit(FeedbackCue.BlockPlaced);
         }
         public void DropOnPalette()
         {
@@ -121,7 +121,7 @@ namespace MotionCommotion
             }
             else if(drag.Source!=null) drag.Source.Expression=null;
             else return;
-            notice.text=""; rebuild=true;
+            notice.text=""; rebuild=true; Emit(FeedbackCue.BlockRemoved);
         }
         public void HighlightInput(FormulaDrop slot,bool hover)
         {

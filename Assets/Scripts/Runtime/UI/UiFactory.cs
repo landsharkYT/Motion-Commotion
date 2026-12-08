@@ -7,10 +7,17 @@ namespace MotionCommotion
     public static class UiFactory
     {
         public static RectTransform Rect(string name, Transform parent)
-        { var go = new GameObject(name, typeof(RectTransform)); go.transform.SetParent(parent, false); return (RectTransform)go.transform; }
+        {
+            if(Application.isPlaying) { var rect=UnityEngine.Object.Instantiate(Scope(parent).Templates.Container,parent); rect.name=name; return rect; }
+            var go = new GameObject(name, typeof(RectTransform)); go.transform.SetParent(parent, false); return (RectTransform)go.transform;
+        }
+        private static UiTemplateScope Scope(Transform parent)
+        { return parent.GetComponentInParent<UiTemplateScope>(true)??throw new InvalidOperationException("Dynamic UI requires an authored UiTemplateScope."); }
         public static Text Text(string name, Transform parent, Font font, string text, int size = 15)
         {
-            var rect = Rect(name, parent); var label = rect.gameObject.AddComponent<Text>();
+            Text label;
+            if(Application.isPlaying) { label=UnityEngine.Object.Instantiate(Scope(parent).Templates.Label,parent); label.name=name; }
+            else { var rect=Rect(name,parent); label=rect.gameObject.AddComponent<Text>(); }
             label.font = font; label.text = text; label.fontSize = size; label.color = new Color(.12f,.14f,.16f);
             label.horizontalOverflow = HorizontalWrapMode.Wrap; label.verticalOverflow = VerticalWrapMode.Overflow;
             label.raycastTarget = false; return label;
@@ -34,6 +41,13 @@ namespace MotionCommotion
         }
         public static Button Button(string name, Transform parent, Font font, string text, Action action)
         {
+            if(Application.isPlaying)
+            {
+                var scope=Scope(parent); var instance=UnityEngine.Object.Instantiate(scope.Templates.Button,parent); instance.name=name;
+                var value=instance.GetComponentInChildren<Text>(); value.name=name+"Label"; value.font=font; value.text=text;
+                instance.GetComponent<ButtonFeedback>().Bind(scope.Audio);
+                if(action!=null) instance.onClick.AddListener(()=>action()); return instance;
+            }
             var rect = Rect(name, parent); var image = rect.gameObject.AddComponent<Image>(); image.color = new Color(.89f,.9f,.92f);
             var button = rect.gameObject.AddComponent<Button>(); button.targetGraphic = image;
             var label = Text(name + "Label", rect, font, text); label.alignment = TextAnchor.MiddleCenter; Stretch(label.rectTransform);
@@ -41,6 +55,11 @@ namespace MotionCommotion
         }
         public static InputField Input(string name, Transform parent, Font font, string value, Action<string> change)
         {
+            if(Application.isPlaying)
+            {
+                var instance=UnityEngine.Object.Instantiate(Scope(parent).Templates.Input,parent); instance.name=name;
+                instance.textComponent.font=font; instance.text=value; instance.onValueChanged.AddListener(text=>change(text)); return instance;
+            }
             var rect = Rect(name, parent); var image = rect.gameObject.AddComponent<Image>(); image.color = Color.white;
             var field = rect.gameObject.AddComponent<DecimalInputField>(); field.targetGraphic = image;
             var label = Text("Value", rect, font, value); label.alignment = TextAnchor.MiddleCenter;

@@ -44,7 +44,7 @@
   "measurements": "Ready   t = 0 s\nPosition (0, 0) m\nVelocity (0, 0) m/s\nMass  1 kg    Gravity  9.81",
   "controls": [
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SpeedWarning",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SpeedWarning",
       "text": "",
       "x": 20,
       "y": 108,
@@ -54,7 +54,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Menu",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu",
       "text": "",
       "x": 28.79998779296875,
       "y": 23,
@@ -64,7 +64,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Run",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run",
       "text": "",
       "x": 77.79998779296875,
       "y": 23,
@@ -74,7 +74,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Reset",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset",
       "text": "",
       "x": 126.79998779296875,
       "y": 23,
@@ -84,7 +84,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Clear",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear",
       "text": "",
       "x": 175.79998779296875,
       "y": 23,
@@ -94,7 +94,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
       "text": "",
       "x": 224.79998779296875,
       "y": 23,
@@ -104,7 +104,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SettingsOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen",
       "text": "",
       "x": 1383,
       "y": 11,
@@ -114,7 +114,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/HintOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen",
       "text": "",
       "x": 1383,
       "y": 67,

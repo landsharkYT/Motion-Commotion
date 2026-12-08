@@ -44,7 +44,7 @@
   "measurements": "Ready   t = 0 s\nPosition (0, 0) m\nVelocity (0, 0) m/s\nMass  1 kg    Gravity  9.81",
   "controls": [
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/DirectionArrow",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/DirectionArrow",
       "text": "",
       "x": 21.95523452758789,
       "y": 97.23382568359375,
@@ -54,7 +54,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SpeedWarning",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SpeedWarning",
       "text": "",
       "x": 528.865478515625,
       "y": 91.0736083984375,
@@ -64,7 +64,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/CollapseBlocks",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/CollapseBlocks",
       "text": "",
       "x": 221.42572021484375,
       "y": 12.64910888671875,
@@ -74,7 +74,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/Slot_angle/Row/Input_angle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle/Body/Slot_angle/Row/Input_angle",
       "text": "0",
       "x": 44.723655700683594,
       "y": 97.23382568359375,
@@ -84,7 +84,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/Slot_ds/Row/Input_ds",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/Slot_ds/Row/Input_ds",
       "text": "12",
       "x": 82.67098236083984,
       "y": 164.69573974609375,
@@ -94,7 +94,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
       "text": "4",
       "x": 79.7195053100586,
       "y": 190.8372802734375,
@@ -104,7 +104,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Actions/EquationEdit",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Actions/EquationEdit",
       "text": "",
       "x": 153.50601196289062,
       "y": 157.94964599609375,
@@ -114,7 +114,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/Slot_dv/Row/Input_dv",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/Slot_dv/Row/Input_dv",
       "text": "6",
       "x": 92.7903060913086,
       "y": 229.62789916992188,
@@ -124,7 +124,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/Slot_dt/Row/Input_dt",
       "text": "2",
       "x": 85.2008285522461,
       "y": 255.7694091796875,
@@ -134,7 +134,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Actions/EquationEdit",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Actions/EquationEdit",
       "text": "",
       "x": 153.50601196289062,
       "y": 222.88168334960938,
@@ -144,7 +144,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/InitialPosition/Slot_s0/Row/Input_s0",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/InitialPosition/Slot_s0/Row/Input_s0",
       "text": "2",
       "x": 47.253501892089844,
       "y": 307.2091064453125,
@@ -154,7 +154,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/Slot_v0/Row/Input_v0",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/Slot_v0/Row/Input_v0",
       "text": "3",
       "x": 94.4768295288086,
       "y": 307.2091064453125,
@@ -164,7 +164,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/Slot_t/Row/Input_t",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/Slot_t/Row/Input_t",
       "text": "2",
       "x": 150.13291931152344,
       "y": 307.2091064453125,
@@ -174,7 +174,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/Slot_a/Row/Input_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/Slot_a/Row/Input_a",
       "text": "4",
       "x": 92.7903060913086,
       "y": 344.31317138671875,
@@ -184,7 +184,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/TimeSquared/Slot_t/Row/Input_t",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/TimeSquared/Slot_t/Row/Input_t",
       "text": "2",
       "x": 148.4463653564453,
       "y": 344.31317138671875,
@@ -194,7 +194,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Actions/EquationEdit",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Actions/EquationEdit",
       "text": "",
       "x": 227.2984619140625,
       "y": 287.8138122558594,
@@ -204,7 +204,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/Slot_m/Row/Input_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/Slot_m/Row/Input_m",
       "text": "1",
       "x": 47.253501892089844,
       "y": 395.7528991699219,
@@ -214,7 +214,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/Slot_a/Row/Input_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/Slot_a/Row/Input_a",
       "text": "10",
       "x": 96.1633529663086,
       "y": 395.7528991699219,
@@ -224,7 +224,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Actions/EquationEdit",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Actions/EquationEdit",
       "text": "",
       "x": 183.86386108398438,
       "y": 376.3575744628906,
@@ -234,7 +234,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/Slot_m/Row/Input_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/Slot_m/Row/Input_m",
       "text": "1",
       "x": 53.156394958496094,
       "y": 447.1925964355469,
@@ -244,7 +244,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/Slot_g/Row/Input_g",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/Slot_g/Row/Input_g",
       "text": "9.81",
       "x": 102.06632232666016,
       "y": 447.1925964355469,
@@ -254,7 +254,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Actions/EquationEdit",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Actions/EquationEdit",
       "text": "",
       "x": 183.86386108398438,
       "y": 427.79730224609375,
@@ -264,7 +264,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/DragHandle/Body/Slot_wait/Row/Input_wait",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/DragHandle/Body/Slot_wait/Row/Input_wait",
       "text": "1",
       "x": 21.955284118652344,
       "y": 512.968017578125,
@@ -274,7 +274,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/CollapseActive",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/CollapseActive",
       "text": "",
       "x": 477.42578125,
       "y": 12.64910888671875,
@@ -284,7 +284,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/ActivePlay",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/ActivePlay",
       "text": "",
       "x": 261.9029235839844,
       "y": 12.64910888671875,
@@ -294,7 +294,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Menu",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu",
       "text": "",
       "x": 527.3600463867188,
       "y": 17.447998046875,
@@ -304,7 +304,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Run",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run",
       "text": "",
       "x": 568.6804809570312,
       "y": 17.447998046875,
@@ -314,7 +314,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Reset",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset",
       "text": "",
       "x": 610.0009155273438,
       "y": 17.447998046875,
@@ -324,7 +324,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/Clear",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear",
       "text": "",
       "x": 651.3213500976562,
       "y": 17.447998046875,
@@ -334,7 +334,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
       "text": "",
       "x": 692.6417846679688,
       "y": 17.447998046875,
@@ -344,7 +344,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/SettingsOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen",
       "text": "",
       "x": 1231.9334716796875,
       "y": 9.2760009765625,
@@ -354,7 +354,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/WorldHUD/HintOpen",
+      "name": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen",
       "text": "",
       "x": 1231.9334716796875,
       "y": 56.49932861328125,
@@ -364,17 +364,17 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/DragHandle",
       "text": "0",
-      "x": 13.522502899169922,
+      "x": 13.522544860839844,
       "y": 97.23382568359375,
-      "width": 111.31216430664062,
+      "width": 155.16241455078125,
       "height": 21.9251708984375,
       "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle",
       "text": "v",
       "x": 13.522529602050781,
       "y": 164.69580078125,
@@ -384,7 +384,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle",
       "text": "a",
       "x": 13.522529602050781,
       "y": 229.62786865234375,
@@ -394,7 +394,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle",
       "text": "s",
       "x": 13.522544860839844,
       "y": 294.55999755859375,
@@ -404,7 +404,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle",
       "text": "F",
       "x": 13.522491455078125,
       "y": 383.1037902832031,
@@ -414,7 +414,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle",
       "text": "W",
       "x": 13.522491455078125,
       "y": 434.54351806640625,
@@ -424,7 +424,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/DragHandle",
       "text": "1",
       "x": 13.522529602050781,
       "y": 512.968017578125,
@@ -434,17 +434,17 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface",
       "text": "0",
-      "x": 8.46285629272461,
+      "x": 8.462905883789062,
       "y": 90.4876708984375,
-      "width": 121.43145751953125,
+      "width": 165.28170776367188,
       "height": 37.10400390625,
       "angle": 0,
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 90.4876708984375,
@@ -454,7 +454,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Direction/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 127.59173583984375,
@@ -464,7 +464,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface",
       "text": "v",
       "x": 8.462882995605469,
       "y": 157.94964599609375,
@@ -474,7 +474,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 157.9495849609375,
@@ -484,7 +484,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 219.50860595703125,
@@ -494,7 +494,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Output",
       "text": "v",
       "x": 21.95526123046875,
       "y": 177.76654052734375,
@@ -504,7 +504,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
       "text": "",
       "x": 22.96718978881836,
       "y": 181.52752685546875,
@@ -514,7 +514,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/OutputGroup/Equals",
       "text": "=",
       "x": 32.91781997680664,
       "y": 177.76654052734375,
@@ -524,7 +524,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/FractionBar",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageVelocity/Surface/DragHandle/Body/Fraction/FractionBar",
       "text": "",
       "x": 47.25348663330078,
       "y": 188.3074951171875,
@@ -534,7 +534,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface",
       "text": "a",
       "x": 8.462882995605469,
       "y": 222.88168334960938,
@@ -544,7 +544,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 222.8817138671875,
@@ -554,7 +554,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 284.4407043457031,
@@ -564,7 +564,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Output",
       "text": "a",
       "x": 21.95525360107422,
       "y": 242.69863891601562,
@@ -574,7 +574,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Output/MeanBar",
       "text": "",
       "x": 23.068376541137695,
       "y": 246.45965576171875,
@@ -584,7 +584,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/OutputGroup/Equals",
       "text": "=",
       "x": 33.76108169555664,
       "y": 242.69863891601562,
@@ -594,7 +594,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/FractionBar",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_AverageAcceleration/Surface/DragHandle/Body/Fraction/FractionBar",
       "text": "",
       "x": 48.09674072265625,
       "y": 253.23956298828125,
@@ -604,7 +604,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface",
       "text": "s",
       "x": 8.462898254394531,
       "y": 287.8138122558594,
@@ -614,7 +614,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 287.8138122558594,
@@ -624,7 +624,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 372.9844970703125,
@@ -634,7 +634,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "s",
       "x": 21.95526123046875,
       "y": 307.2091064453125,
@@ -644,7 +644,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 32.91781997680664,
       "y": 307.2091064453125,
@@ -654,7 +654,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/OperatorColumn/Operator",
       "text": "+",
       "x": 80.14115142822266,
       "y": 307.2091064453125,
@@ -664,7 +664,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/VelocityTerm/OperatorColumn/Operator",
       "text": "×",
       "x": 135.7972412109375,
       "y": 307.2091064453125,
@@ -674,7 +674,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
       "text": "+",
       "x": 47.25345230102539,
       "y": 344.31317138671875,
@@ -684,7 +684,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
       "text": "½",
       "x": 61.58912658691406,
       "y": 344.31317138671875,
@@ -694,7 +694,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
       "text": "×",
       "x": 78.45462799072266,
       "y": 344.31317138671875,
@@ -704,7 +704,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/OperatorColumn/Operator",
       "text": "×",
       "x": 134.1107177734375,
       "y": 344.31317138671875,
@@ -714,7 +714,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/TimeSquared/Exponent",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_MotionPosition/Surface/DragHandle/Body/AccelerationTerm/TimeSquared/Exponent",
       "text": "2",
       "x": 179.6475067138672,
       "y": 338.8318786621094,
@@ -724,7 +724,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface",
       "text": "F",
       "x": 8.462844848632812,
       "y": 376.35760498046875,
@@ -734,7 +734,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 376.3575744628906,
@@ -744,7 +744,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 424.4241943359375,
@@ -754,7 +754,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "F",
       "x": 21.95526123046875,
       "y": 395.7528991699219,
@@ -764,7 +764,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 32.91781997680664,
       "y": 395.7528991699219,
@@ -774,7 +774,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Force/Surface/DragHandle/Body/OperatorColumn/Operator",
       "text": "×",
       "x": 81.8277359008789,
       "y": 395.7528991699219,
@@ -784,7 +784,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface",
       "text": "W",
       "x": 8.462844848632812,
       "y": 427.79730224609375,
@@ -794,7 +794,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 427.79730224609375,
@@ -804,7 +804,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 475.8639221191406,
@@ -814,7 +814,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "W",
       "x": 21.955278396606445,
       "y": 447.1925964355469,
@@ -824,7 +824,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 38.82071304321289,
       "y": 447.1925964355469,
@@ -834,7 +834,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Weight/Surface/DragHandle/Body/OperatorColumn/Operator",
       "text": "×",
       "x": 87.73062896728516,
       "y": 447.1925964355469,
@@ -844,7 +844,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface",
       "text": "1",
       "x": 8.462882995605469,
       "y": 506.2218017578125,
@@ -854,7 +854,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/SnapTop",
       "text": "",
       "x": 49.7833251953125,
       "y": 506.2218017578125,
@@ -864,7 +864,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/Palette_Wait/Surface/SnapBottom",
       "text": "",
       "x": 49.7833251953125,
       "y": 543.3258666992188,
@@ -874,7 +874,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector",
       "text": "",
       "x": 264.462890625,
       "y": 63.5029296875,
@@ -884,7 +884,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapTop",
       "text": "",
       "x": 305.7833251953125,
       "y": 63.5029296875,
@@ -894,7 +894,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/StartConnector/SnapBottom",
       "text": "",
       "x": 305.7833251953125,
       "y": 100.60693359375,
@@ -904,7 +904,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport",
       "text": "Direction Blocks",
       "x": 2.5599365234375,
       "y": 57.5999755859375,
@@ -914,7 +914,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content",
+      "name": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content",
       "text": "Direction Blocks",
       "x": 2.5599365234375,
       "y": 57.5999755859375,
@@ -924,7 +924,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport",
       "text": "",
       "x": 258.5599670410156,
       "y": 57.5999755859375,
@@ -934,7 +934,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
       "text": "",
       "x": 258.5599670410156,
       "y": 57.5999755859375,

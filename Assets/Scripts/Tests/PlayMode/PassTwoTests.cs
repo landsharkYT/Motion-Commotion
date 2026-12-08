@@ -25,7 +25,7 @@ namespace MotionCommotion.Tests
         }
         private void Finish()
         { Assert.That(session.Run(),Is.True); for(int i=0;i<1000 && session.State==SessionState.Running;i++) session.AdvanceOneStep(); Assert.That(session.State,Is.EqualTo(SessionState.Completed)); }
-        private Button Button(string name)=>session.GetComponentsInChildren<Button>(true).First(x=>x.name==name);
+        private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).First(x=>x.name==name);
         [UnityTest] public IEnumerator GapHasReachableTopLandingAndStopsRemainingCommands()
         {
             Program(); var weight=new ProgramCommand(CommandKind.Weight); weight.Value.Expression.Inputs[1].Text="0"; session.Program.Commands.Add(weight);
@@ -86,36 +86,36 @@ namespace MotionCommotion.Tests
             foreach(var value in new[]{"0","-1"})
             {
                 force.Value.Expression.Inputs[1].Expression.Inputs[1].Text=value;
-                session.GetComponent<BlockWorkspace>().Rebuild(); yield return null;
+                session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true).Rebuild(); yield return null;
                 Assert.That(session.Validation.Valid,Is.False);
-                Assert.That(session.GetComponentsInChildren<Text>().Any(x=>x.name=="Error" && x.text.Contains("Allowed range: 0.001")),Is.True);
+                Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Text>().Any(x=>x.name=="Error" && x.text.Contains("Allowed range: 0.001")),Is.True);
             }
         }
         [UnityTest] public IEnumerator EquationEditButtonsExistOnlyInPaletteAndOpenEditor()
         {
             Program(); var force=session.Program.Commands[1];
             force.Value.Expression.Inputs[1].Expression=new FormulaExpression(FormulaId.AverageAcceleration);
-            session.GetComponent<BlockWorkspace>().Rebuild(); yield return null;
-            var buttons=session.GetComponentsInChildren<Button>().Where(x=>x.name=="EquationEdit").ToArray();
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true).Rebuild(); yield return null;
+            var buttons=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>().Where(x=>x.name=="EquationEdit").ToArray();
             Assert.That(buttons.Length,Is.EqualTo(5));
             foreach(var button in buttons) { Assert.That(button.IsInteractable(),Is.True); Assert.That(button.transform.GetComponentInParent<BlockCard>().name,Does.StartWith("Palette_")); }
-            Assert.That(session.GetComponent<BlockWorkspace>().ProgramContainer.GetComponentsInChildren<Button>().Any(x=>x.name=="EquationEdit"),Is.False);
-            buttons[0].onClick.Invoke(); yield return null; Assert.That(session.GetComponent<GameplayScreen>().OpenModal,Is.EqualTo("EquationEditor"));
-            session.GetComponent<GameplayScreen>().CloseModal(); Assert.That(session.GetComponent<GameplayScreen>().OpenModal,Is.Empty);
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true).ProgramContainer.GetComponentsInChildren<Button>().Any(x=>x.name=="EquationEdit"),Is.False);
+            buttons[0].onClick.Invoke(); yield return null; Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).OpenModal,Is.EqualTo("EquationEditor"));
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).CloseModal(); Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).OpenModal,Is.Empty);
         }
         [UnityTest] public IEnumerator PanelsReflowWithoutChangingZoomOrPhysics()
         {
-            var screen=session.GetComponent<GameplayScreen>(); var camera=session.GetComponent<OrbCamera>(); float zoom=camera.Zoom; var position=session.Simulation.Ball.Position;
+            var screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); var camera=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<OrbCamera>(true); float zoom=camera.Zoom; var position=session.Simulation.Ball.Position;
             foreach(var panels in new[]{new Vector2(0,1),new Vector2(1,0),Vector2.zero,Vector2.one})
-            { screen.SetPanels(panels.x>0,panels.y>0); Assert.That(camera.Zoom,Is.EqualTo(zoom)); Assert.That(session.Time,Is.Zero); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(position)); }
+            { screen.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>().SetPanels(panels.x>0,panels.y>0); Assert.That(camera.Zoom,Is.EqualTo(zoom)); Assert.That(session.Time,Is.Zero); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(position)); }
             yield return null;
         }
         [UnityTest] public IEnumerator SettingsPauseAndCloseNeverAutomaticallyResumes()
         {
             Program(wait:"10"); Assert.That(session.Run(),Is.True); Button("SettingsOpen").onClick.Invoke(); Assert.That(session.State,Is.EqualTo(SessionState.Paused));
-            Assert.That(session.GetComponent<GameplayScreen>().ModalOpen,Is.True);
-            var slider=session.GetComponentInChildren<Slider>(true); Assert.That(slider.interactable,Is.False);
-            session.GetComponent<GameplayScreen>().CloseModal(); Assert.That(session.State,Is.EqualTo(SessionState.Paused));
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).ModalOpen,Is.True);
+            var slider=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<Slider>(true); Assert.That(slider.interactable,Is.False);
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).CloseModal(); Assert.That(session.State,Is.EqualTo(SessionState.Paused));
             Button("Pause").onClick.Invoke(); Assert.That(session.State,Is.EqualTo(SessionState.Running)); yield return null;
         }
     }
