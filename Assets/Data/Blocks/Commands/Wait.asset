@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08009710cc6a008a8fe16d9605ed255, type: 3}
   m_Name: Wait
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.PaletteDefinition
-  Label: Wait
-  IsFormula: 0
-  Command: 2
-  Formula: 0
-  Color: {r: 1, g: 0.79, b: 0.45, a: 1}
-  Defaults:
+  isFormula: 0
+  command: 2
+  formula: 0
+  color: {r: 1, g: 0.79, b: 0.45, a: 1}
+  defaults:
   - 1

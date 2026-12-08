@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "baseline": "3d37337",
+  "preservedScriptGuids": 77,
+  "retiredScriptGuids": 8,
+  "unchangedCoreTokenSequences": 11,
+  "assemblyCount": 5
+}

@@ -15,11 +15,11 @@ namespace MotionCommotion.Tests
         [UnitySetUp] public IEnumerator SetUp()
         {
             yield return SceneManager.LoadSceneAsync("Sandbox"); yield return null;
-            session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false;
-            settings=session.Settings; original=settings.SimulationBudget; settings.SimulationBudget=new SimulationBudgetSettings();
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); session.enabled=false;
+            settings=session.Settings; original=settings.SimulationBudget; ConfigurationAuthoring.Set(settings,"simulationBudget",new SimulationBudgetSettings());
             session.Simulation.Ball.SetGravity(0); session.Simulation.Ball.Body.position=new Vector2(0,3); session.Simulation.Ball.transform.position=new Vector2(0,3); Physics2D.SyncTransforms();
         }
-        [UnityTearDown] public IEnumerator TearDown() { settings.SimulationBudget=original; yield return SceneManager.LoadSceneAsync("LevelEditor"); }
+        [UnityTearDown] public IEnumerator TearDown() { ConfigurationAuthoring.Set(settings,"simulationBudget",original); yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private void Kick(string angle="0")
         { var direction=new ProgramCommand(CommandKind.Direction); direction.Value.Text=angle; session.Program.Commands.Add(direction); session.Program.Commands.Add(new ProgramCommand(CommandKind.Force)); }
         [UnityTest] public IEnumerator ForceOnlyChangesVelocityImmediatelyThenMovesWithoutWait()
@@ -46,7 +46,7 @@ namespace MotionCommotion.Tests
         }
         [UnityTest] public IEnumerator StationarySandboxExpiresAndResetRestoresEditing()
         {
-            settings.SimulationBudget.BaseSeconds=.04f; settings.SimulationBudget.SecondsPerBlock=0;
+            ConfigurationAuthoring.Set(settings,"simulationBudget",new SimulationBudgetSettings(.04f,0));
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Wait)); session.Program.Commands[0].Value.Text="0"; session.ProgramChanged(); session.Run();
             Assert.That(session.TimeBudget,Is.EqualTo(.04).Within(.001)); session.AdvanceOneStep(); Assert.That(session.State,Is.EqualTo(SessionState.Running));
             session.AdvanceOneStep(); Assert.That(session.State,Is.EqualTo(SessionState.Completed)); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
@@ -56,30 +56,30 @@ namespace MotionCommotion.Tests
         [UnityTest] public IEnumerator LevelOverrideIsCapturedAtRunAndFinalDeadlineStepCanWin()
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
-            session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false;
+            session=Object.FindAnyObjectByType<MotionCommotionSession>(); session.enabled=false;
             var definition=session.Attempt.Definition; bool originalOverride=definition.OverrideSimulationBudget;
             var originalBudget=definition.SimulationBudget;
             try
             {
-                definition.OverrideSimulationBudget=true;
-                definition.SimulationBudget=new SimulationBudgetSettings { BaseSeconds=2,SecondsPerBlock=0 };
+                ConfigurationAuthoring.Set(definition,"overrideSimulationBudget",true);
+                ConfigurationAuthoring.Set(definition,"simulationBudget",new SimulationBudgetSettings(2,0));
                 var ball=session.Simulation.Ball; ball.Body.position=new Vector2(7,2); ball.transform.position=new Vector2(7,2); Physics2D.SyncTransforms();
                 var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="0"; session.Program.Commands.Add(wait);
                 Assert.That(session.Run(),Is.True); Assert.That(session.TimeBudget,Is.EqualTo(2));
                 while(session.State==SessionState.Running) session.AdvanceOneStep();
                 Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won)); double landingTime=session.Time;
-                session.ResetExperiment(); definition.SimulationBudget.BaseSeconds=(float)(landingTime-.005);
+                session.ResetExperiment(); ConfigurationAuthoring.Set(definition,"simulationBudget",new SimulationBudgetSettings((float)(landingTime-.005),0));
                 Assert.That(session.Run(),Is.True); Assert.That(session.TimeBudget,Is.EqualTo(landingTime).Within(.0001));
-                definition.SimulationBudget.BaseSeconds=30;
+                ConfigurationAuthoring.Set(definition,"simulationBudget",new SimulationBudgetSettings(30,0));
                 Assert.That(session.TimeBudget,Is.EqualTo(landingTime).Within(.0001));
                 while(session.State==SessionState.Running) session.AdvanceOneStep();
                 Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won)); Assert.That(session.Time,Is.EqualTo(session.TimeBudget).Within(.0001));
                 session.ResetExperiment(); ball.Body.position=Vector2.zero; ball.transform.position=Vector2.zero; Physics2D.SyncTransforms();
-                definition.SimulationBudget.BaseSeconds=.04f; Assert.That(session.Run(),Is.True);
+                ConfigurationAuthoring.Set(definition,"simulationBudget",new SimulationBudgetSettings(.04f,0)); Assert.That(session.Run(),Is.True);
                 session.AdvanceOneStep(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
                 session.AdvanceOneStep(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost));
             }
-            finally { definition.OverrideSimulationBudget=originalOverride; definition.SimulationBudget=originalBudget; }
+            finally { ConfigurationAuthoring.Set(definition,"overrideSimulationBudget",originalOverride); ConfigurationAuthoring.Set(definition,"simulationBudget",originalBudget); }
         }
     }
 }

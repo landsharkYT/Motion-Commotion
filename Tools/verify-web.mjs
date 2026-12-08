@@ -527,7 +527,8 @@ try {
   await page.keyboard.press('Escape'); await waitFor(s=>s.modal===''); assert.equal((await state()).state,'Ready');
   await click(c=>c.name.endsWith('/Run')); await waitFor(s=>s.state==='Running'&&s.time>0);
   await click(c=>c.name.endsWith('/SettingsOpen')); const paused=await waitFor(s=>s.modal==='Settings'&&s.state==='Paused');
-  assert(!(await control(c=>c.name.endsWith('/Volume'))).enabled); assert(paused.timeBudget>paused.time); assert(Math.abs(paused.remainingTime-(paused.timeBudget-paused.time))<.001); assert(/^\d+\.\d s$/.test(paused.timerText)); await save('pass2-settings');
+  for(const name of ['MasterVolume','MusicVolume','SoundEffectsVolume']) assert((await control(c=>c.name.endsWith('/'+name))).enabled);
+  assert(paused.timeBudget>paused.time); assert(Math.abs(paused.remainingTime-(paused.timeBudget-paused.time))<.001); assert(/^\d+\.\d s$/.test(paused.timerText)); await save('pass2-settings');
   const controlsButton=await control(c=>c.name.endsWith('/ControlsOpen')), titleButton=await control(c=>c.name.endsWith('/ReturnTitle'));
   assert.equal(controlsButton.width,titleButton.width); assert(Math.abs(controlsButton.height-titleButton.height)<.01);
   await click(c=>c.name.endsWith('/ControlsOpen')); await waitFor(s=>s.modal==='Controls');
@@ -548,13 +549,13 @@ try {
   await click(c=>c.name.endsWith('/ControlsBack')); await waitFor(s=>s.modal==='Settings');
   assert.equal((await state()).state,'Paused');
   record('Controls matches Settings button size, switches device tabs, scrolls vertically, blocks camera/physics, and returns one menu level');
-  const volume=await control(c=>c.name.endsWith('/Volume')); await drag(volume,volume,.9); await delay(300);
+  const volume=await control(c=>c.name.endsWith('/MusicVolume')); await drag(volume,volume,.9); await delay(300);
   assert.equal((await state()).time,paused.time); assert.equal((await state()).x,paused.x); assert.equal((await state()).y,paused.y);
   await page.keyboard.press('Escape'); await waitFor(s=>s.modal===''); assert.equal((await state()).state,'Paused'); await save('pass2-airborne');
   await click(c=>c.name.endsWith('/HintOpen')); await waitFor(s=>s.modal==='Hint'); await save('pass2-hint');
   await click(c=>c.name.includes('/HintModal/')&&c.name.endsWith('/Close')); await waitFor(s=>s.modal===''); assert.equal((await state()).state,'Paused');
   assert((await control(c=>c.name.endsWith('/EquationEdit'))).enabled);
-  record('Settings and Hint pause, block background controls, close without resuming, and expose inert volume while palette editing stays available');
+  record('Settings and Hint pause, block background controls, close without resuming, and expose three enabled volume sliders while palette editing stays available');
   const cameraAtPause=(await state()).cameraX; assert.notEqual(cameraAtPause,0); assert.equal((await state()).zoom,zoom);
   await click(c=>c.name.endsWith('/Reset')); await waitFor(s=>s.state==='Ready'); assert.equal((await state()).x,0); assert.equal((await state()).mass,3); assert.equal((await state()).commands,3);
   await save('pass2-program'); await click(c=>c.name.endsWith('/CollapseBlocks')); await click(c=>c.name.endsWith('/CollapseActive'));

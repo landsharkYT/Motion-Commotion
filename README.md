@@ -102,3 +102,5 @@ The [equation actions and block-return pass](docs/verification/reports/standalon
 Camera zoom settings are on the `OrbCamera` component of `Assets/Prefabs/Gameplay/Gameplay.prefab`, under **Player zoom**. Adjust **Allow Zoom**, **Minimum Size**, **Maximum Size**, **Wheel Sensitivity**, and **Pinch Sensitivity**. See the [map zoom contract](docs/design/map-camera-zoom.md).
 
 Camera panning uses middle-button drag or Space plus left-button drag over the map. Touch uses one-finger pan and combined two-finger pan/pinch. The target icon after the trash returns to ball following without changing zoom. Manual panning stays in Free view until Center or Reset. Configure **Player pan and recenter** on the same `OrbCamera` component. See the [navigation contract](docs/design/camera-pan-and-recenter.md#final-approvals-and-implementation-contract).
+
+Script ownership and Inspector configuration: [script guide](docs/architecture/script-ownership.md).

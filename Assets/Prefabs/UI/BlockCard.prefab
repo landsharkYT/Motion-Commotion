@@ -424,14 +424,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd74d37ebbf96350be6dfb940a0a0e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.BlockCard
-  Header: {fileID: 3047672585951169665}
-  Title: {fileID: 1229347527654406258}
-  Remove: {fileID: 6505898272566174482}
-  EquationEdit: {fileID: 5378063690263878099}
-  Body: {fileID: 6352143239384686062}
-  Background: {fileID: 2339543010097547091}
-  Error: {fileID: 2978899916334780469}
-  BaseColor: {r: 0, g: 0, b: 0, a: 0}
+  header: {fileID: 3047672585951169665}
+  title: {fileID: 1229347527654406258}
+  remove: {fileID: 6505898272566174482}
+  equationEdit: {fileID: 5378063690263878099}
+  body: {fileID: 6352143239384686062}
+  background: {fileID: 2339543010097547091}
+  error: {fileID: 2978899916334780469}
 --- !u!1 &2815269223627006606
 GameObject:
   m_ObjectHideFlags: 0

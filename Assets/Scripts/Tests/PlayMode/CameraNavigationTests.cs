@@ -149,7 +149,7 @@ namespace MotionCommotion.Tests
             Button("SettingsOpen").onClick.Invoke(); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); Assert.That(view.transform.position,Is.EqualTo(position));
             session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).CloseModal();
             var workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); var card=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait"); var drag=card.Header.GetComponent<BlockDrag>();
-            workspace.BeginDrag(drag.Payload,drag.Label,new PointerEventData(EventSystem.current) {pointerDrag=drag.gameObject,position=card.Header.position}); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); workspace.EndDrag();
+            workspace.Gestures.BeginDrag(drag.Payload,new PointerEventData(EventSystem.current) {pointerDrag=drag.gameObject,position=card.Header.position}); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); workspace.EndDrag();
             session.ResetExperiment(); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Follow)); Assert.That(camera.Zoom,Is.EqualTo(session.Attempt.Definition.CameraSize)); yield return null;
         }
         [UnityTest] public IEnumerator SandboxFollowsAndCanPanRecenterAndResetLikeGame()

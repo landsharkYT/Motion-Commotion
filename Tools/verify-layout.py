@@ -62,7 +62,7 @@ def verify():
         assert not re.search(r'\[MenuItem\("Motion Commotion/(?:Generate|Upgrade)', path.read_text()), f'Destructive asset reconstruction menu: {path}'
     fixed_views = ['UIManager', 'GameplayLayout', 'SimulationHUD', 'GameplayWarnings', 'SettingsPanel', 'HintPanel', 'OutcomePanel', 'CameraToolbar', 'ControlsReference', 'TitleScreen']
     for name in fixed_views:
-        path = scripts / 'Runtime/UI' / f'{name}.cs'
+        path = next((scripts / 'Runtime/UI').rglob(f'{name}.cs'))
         assert not re.search(r'\bUiFactory\.|\bnew\s+GameObject\b', path.read_text()), f'Fixed UI must be authored before Play Mode: {path}'
     links = 0
     for path in [ROOT / 'README.md', *(ROOT / 'docs').rglob('*.md')]:

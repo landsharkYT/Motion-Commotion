@@ -4,6 +4,18 @@ Motion Commotion is a physics teaching game in which players assemble coding blo
 
 ## Language
 
+**Sound effects**:
+The audio category for interface clicks, block connections and orb reactions, separate from music.
+
+**Music**:
+The audio category for the menu loop and alternating level tracks, separate from sound effects.
+
+**Master volume**:
+The overall listening level applied to both music and sound effects.
+
+**Idle reaction**:
+An occasional orb voice line, alternating between Idle1 and Idle2 after a randomly chosen first line.
+
 **Orb**:
 The gray ball whose motion results from running a block program.
 

@@ -44,7 +44,7 @@ namespace MotionCommotion.Tests
                 {
                     if(property.propertyType!=SerializedPropertyType.ObjectReference || property.name=="m_Script") continue;
                     if(component.GetType().GetField(property.propertyPath.Split('.')[0],System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.Public|System.Reflection.BindingFlags.NonPublic|System.Reflection.BindingFlags.DeclaredOnly)==null) continue;
-                    if(property.propertyPath=="title" || property.propertyPath.Contains("Clip") || property.propertyPath.Contains("OnTriggered") || property.propertyPath.Contains("m_OnClick") || property.propertyPath.Contains("m_Target")) continue;
+                    if(property.propertyPath=="title" || (component is FeedbackAudio && property.name=="clip") || property.propertyPath.Contains("OnTriggered") || property.propertyPath.Contains("m_OnClick") || property.propertyPath.Contains("m_Target")) continue;
                     Assert.That(property.objectReferenceValue,Is.Not.Null,component.GetType().Name+"."+property.propertyPath);
                 }
             }

@@ -1,0 +1,115 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {
+      "detail": "full"
+    },
+    "result": {
+      "status": "completed",
+      "duration": 11.41,
+      "summary": {
+        "total": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "MotionCommotion.Tests.MusicVolumeTests.AuthoredSlidersChangeLiveCategoryGainsAndKeepClipVolumes",
+          "status": "Passed",
+          "duration": 1.0193749,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.MusicVolumeTests.PauseAndRetryPreserveMusicAndSandboxHasNone",
+          "status": "Passed",
+          "duration": 1.1175689,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.MusicVolumeTests.PreferencesHaveDefaultsAndClampValuesAtTheirBoundary",
+          "status": "Passed",
+          "duration": 0.6323688,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.MusicVolumeTests.SavedLevelsReachTitleAndMenuTrackContinuesAcrossLevelSelect",
+          "status": "Passed",
+          "duration": 1.3496043,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.MusicVolumeTests.ShortTracksAlternateOnTheAudioClockAndMutingKeepsTheirTimeline",
+          "status": "Passed",
+          "duration": 1.2909411,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.AuthoredClipsAreClassifiedAndTitleButtonsPlayClicks",
+          "status": "Passed",
+          "duration": 0.799507,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.ClickPitchDoesNotRetuneEarlierVoices",
+          "status": "Passed",
+          "duration": 0.5883022,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.EurekaOnlyRollsForAcceptedRunAndDoesNotRepeatOnResume",
+          "status": "Passed",
+          "duration": 0.6579451,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.FailurePlaysLoseOnceAndBlocksFurtherReactions",
+          "status": "Passed",
+          "duration": 0.5963139,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.IdleAlternatesAndMenusAndPauseSuppressIt",
+          "status": "Passed",
+          "duration": 1.6005061,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.RealCollisionAlwaysReactsAndUsesSharedCooldown",
+          "status": "Passed",
+          "duration": 0.5870581,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SoundEffectTests.TeleportSuccessInterruptsVoiceAndQueuesWinThenRetryCancelsIt",
+          "status": "Passed",
+          "duration": 1.1095305,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

@@ -51,7 +51,7 @@ namespace MotionCommotion.Tests
             Program(CommandKind.Wait); var divisor=Palette("AverageVelocity","dt"); divisor.text="0";
             Assert.That(workspace.HasInvalidDraft,Is.False);
             var card=divisor.GetComponentInParent<BlockCard>(); var drag=card.Header.GetComponent<BlockDrag>();
-            workspace.BeginDrag(drag.Payload,drag.Label,new PointerEventData(EventSystem.current) { pointerDrag=drag.gameObject });
+            workspace.Gestures.BeginDrag(drag.Payload,new PointerEventData(EventSystem.current) { pointerDrag=drag.gameObject });
             Assert.That(workspace.IsDragging,Is.False); yield return null;
             Assert.That(session.Run(),Is.True);
         }

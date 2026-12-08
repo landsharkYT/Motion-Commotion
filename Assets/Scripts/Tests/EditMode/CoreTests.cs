@@ -90,7 +90,7 @@ namespace MotionCommotion.Tests
             foreach(var scene in new[]{"Title","InGame","LevelEditor","Sandbox"}) Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>("Assets/Scenes/"+(scene=="Sandbox"?"Testing/":"Application/")+scene+".unity"),Is.Not.Null);
             foreach(var shape in new[]{"Circle","Triangle","Square","Rectangle"})
             { var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Shapes/"+shape+".prefab"); Assert.That(prefab.GetComponent<Collider2D>(),Is.Not.Null); }
-            var settings=AssetDatabase.LoadAssetAtPath<WorkspaceSettings>("Assets/Settings/Gameplay/Workspace.asset"); Assert.That(settings.Palette.Length,Is.EqualTo(9));
+            var settings=AssetDatabase.LoadAssetAtPath<WorkspaceSettings>("Assets/Settings/Gameplay/Workspace.asset"); Assert.That(settings.Palette.Count,Is.EqualTo(9));
         }
         [Test]
         public void ExtremeFiniteKickIsRejectedWithoutDiscardingDraft()

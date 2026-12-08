@@ -27,7 +27,22 @@ namespace MotionCommotion.Tests
         {
             var rect=(RectTransform)handler.transform;
             var pointer=new PointerEventData(EventSystem.current) { pointerDrag=handler.gameObject,position=rect.TransformPoint(rect.rect.center) };
-            workspace.BeginDrag(handler.Payload,handler.Label,pointer); return pointer;
+            workspace.Gestures.BeginDrag(handler.Payload,pointer); return pointer;
+        }
+        [UnityTest] public IEnumerator DragGhostOwnsItsDirectionIconAndTelemetryCanReadIt()
+        {
+            var command=session.Program.Commands[1];
+            var card=workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Command_"+command.Id);
+            var sourceArrow=card.GetComponentInChildren<DirectionArrow>();
+            Begin(card.Header.GetComponent<BlockDrag>());
+            var ghost=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
+            var arrow=ghost.GetComponentInChildren<DirectionArrow>();
+            Assert.That(arrow.Angle,Is.EqualTo(sourceArrow.Angle));
+            Assert.That(arrow.GetComponent<ControlIcon>(),Is.Not.SameAs(sourceArrow.GetComponent<ControlIcon>()));
+            yield return new WaitForSecondsRealtime(.2f);
+            Assert.That(workspace.IsDragging,Is.True);
+            LogAssert.NoUnexpectedReceived();
+            workspace.EndDrag();
         }
         [UnityTest] public IEnumerator DroppingAnActiveCommandOnThePaletteDeletesIt()
         {
@@ -75,7 +90,7 @@ namespace MotionCommotion.Tests
                 var ghost=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
                 Vector2 Edge(RectTransform rect,bool top)=>rect.TransformPoint(new Vector2(rect.rect.xMin+49,top?rect.rect.yMax:rect.rect.yMin));
                 pointer.position+=Edge(last.Background.rectTransform,false)+Vector2.up*7*last.transform.lossyScale.y-Edge(ghost.Background.rectTransform,true);
-                workspace.MoveDrag(pointer); Assert.That(workspace.SnapIndex,Is.GreaterThanOrEqualTo(0)); workspace.DropCommand(pointer); workspace.EndDrag();
+                workspace.Gestures.MoveDrag(pointer); Assert.That(workspace.Gestures.SnapIndex,Is.GreaterThanOrEqualTo(0)); workspace.Gestures.DropCommand(pointer); workspace.EndDrag();
                 yield return null; yield return null; Canvas.ForceUpdateCanvases();
                 Assert.That(session.Program.Commands.Count,Is.EqualTo(count+1),card.name);
                 Assert.That(session.Program.Commands.Last().Kind,Is.EqualTo(EquationCommands.ForFormula(handler.Payload.Palette.Formula)));

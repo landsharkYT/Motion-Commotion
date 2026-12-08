@@ -47,7 +47,7 @@ namespace MotionCommotion.Tests
             yield return Wheel(new Vector2(Screen.width*.1f,Screen.height*.5f),1); Assert.That(follow.Zoom,Is.EqualTo(start).Within(.001));
             yield return Wheel(Button("SettingsOpen").transform.position,1); Assert.That(follow.Zoom,Is.EqualTo(start).Within(.001));
             var workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); var card=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait");
-            var handler=card.Header.GetComponent<BlockDrag>(); workspace.BeginDrag(handler.Payload,handler.Label,new PointerEventData(EventSystem.current) { pointerDrag=handler.gameObject,position=card.Header.position });
+            var handler=card.Header.GetComponent<BlockDrag>(); workspace.Gestures.BeginDrag(handler.Payload,new PointerEventData(EventSystem.current) { pointerDrag=handler.gameObject,position=card.Header.position });
             Assert.That(workspace.IsDragging,Is.True); Assert.That(follow.TryZoom(MapPoint,.5f),Is.False); workspace.EndDrag();
             Assert.That(session.Time,Is.Zero); Assert.That(session.Simulation.Ball.Position,Is.EqualTo(state.Position)); Assert.That(session.Simulation.Ball.Velocity,Is.EqualTo(state.Velocity));
         }

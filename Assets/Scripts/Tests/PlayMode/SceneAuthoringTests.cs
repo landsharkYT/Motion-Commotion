@@ -14,7 +14,7 @@ namespace MotionCommotion.Tests
     {
         private GameplayScene scene;
         private Button Button(string name)=>scene.GetComponentsInChildren<Button>(true).Single(x=>x.name==name);
-        [UnitySetUp] public IEnumerator Load() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; scene=Object.FindFirstObjectByType<GameplayScene>(); }
+        [UnitySetUp] public IEnumerator Load() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; scene=Object.FindAnyObjectByType<GameplayScene>(); }
         [UnityTearDown] public IEnumerator Unload() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         [UnityTest] public IEnumerator StaticControlsKeepIdentityAcrossMenuAndTabChanges()
         {
@@ -43,7 +43,7 @@ namespace MotionCommotion.Tests
             Assert.That(cues,Is.EqualTo(new[]{FeedbackCue.Run}));
             scene.Session.TogglePause(); scene.Session.TogglePause(); scene.Session.ResetExperiment();
             Assert.That(cues,Is.EqualTo(new[]{FeedbackCue.Run,FeedbackCue.Pause,FeedbackCue.Resume,FeedbackCue.Reset}));
-            Assert.That(scene.GetComponentsInChildren<AudioSource>().All(x=>!x.isPlaying),Is.True,"Unassigned clips remain silent");
+            Assert.That(scene.GetComponentsInChildren<AudioSource>().Where(x=>x.name=="GameplayAudio" || x.name=="OutcomeAudio").All(x=>!x.isPlaying),Is.True,"Reset cancels character voices and queued outcomes");
         }
         [UnityTest] public IEnumerator ClosingReusedOperationPopupRestoresActiveKeyboardFocus()
         {
@@ -86,11 +86,11 @@ namespace MotionCommotion.Tests
         {
             scene.Session.Program.Commands.Add(new ProgramCommand(CommandKind.Wait));
             yield return SceneManager.LoadSceneAsync("Title"); yield return null;
-            Assert.That(Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length,Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<AudioListener>().Length,Is.EqualTo(1));
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
-            scene=Object.FindFirstObjectByType<GameplayScene>();
+            scene=Object.FindAnyObjectByType<GameplayScene>();
             Assert.That(scene.Session.Program.Commands,Is.Empty);
-            Assert.That(Object.FindObjectsByType<AudioListener>(FindObjectsSortMode.None).Length,Is.EqualTo(1));
+            Assert.That(Object.FindObjectsByType<AudioListener>().Length,Is.EqualTo(1));
             Assert.That(scene.GetComponentsInChildren<UnityEngine.EventSystems.EventSystem>().Length,Is.EqualTo(1));
         }
     }

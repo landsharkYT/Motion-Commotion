@@ -15,7 +15,7 @@ namespace MotionCommotion.Tests
         private MotionCommotionSession session;
         private BlockWorkspace workspace;
         [UnitySetUp] public IEnumerator SetUp()
-        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); session.enabled=false; workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); yield return null; }
+        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>(); session.enabled=false; workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); yield return null; }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private BlockCard Palette(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_"+name);
         private BlockCard Root()=>workspace.ProgramContainer.GetComponentsInChildren<BlockCard>().Single(x=>x.name.StartsWith("Command_"));
@@ -23,7 +23,7 @@ namespace MotionCommotion.Tests
         {
             var rect=(RectTransform)source.transform;
             var data=new PointerEventData(EventSystem.current) { pointerDrag=source.gameObject,position=rect.TransformPoint(new Vector2(rect.rect.xMin+6,rect.rect.center.y)) };
-            workspace.BeginDrag(source.Payload,source.Label,data); Canvas.ForceUpdateCanvases(); return data;
+            workspace.Gestures.BeginDrag(source.Payload,data); Canvas.ForceUpdateCanvases(); return data;
         }
         private IEnumerator Append(string name)
         {
@@ -31,7 +31,7 @@ namespace MotionCommotion.Tests
             var ghost=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost");
             var rect=(RectTransform)workspace.ProgramContainer.Find("StartConnector");
             Vector2 Edge(RectTransform r)=>r.TransformPoint(new Vector2(r.rect.xMin+49,r.rect.yMax));
-            data.position+=Edge(rect)-Edge(ghost.Background.rectTransform); workspace.DropCommand(data); workspace.EndDrag();
+            data.position+=Edge(rect)-Edge(ghost.Background.rectTransform); workspace.Gestures.DropCommand(data); workspace.EndDrag();
             yield return null; yield return null; Canvas.ForceUpdateCanvases();
         }
         private IEnumerator Drop(string name,DirectionAttachment target)
@@ -65,7 +65,7 @@ namespace MotionCommotion.Tests
             var field=Palette("Direction").GetComponentsInChildren<InputField>().Single(x=>x.name=="Input_angle"); field.text="45"; field.onEndEdit.Invoke("45");
             yield return Drop("Direction",Root().GetComponentInChildren<DirectionAttachment>());
             Assert.That(session.Program.Commands[0].Value.Text,Is.EqualTo("45")); Assert.That(force.Value.Expression,Is.SameAs(expression));
-            var arrow=Root().GetComponentInChildren<DirectionArrow>(); yield return null; Assert.That(arrow.Icon.Angle,Is.EqualTo(45));
+            var arrow=Root().GetComponentInChildren<DirectionArrow>(); yield return null; Assert.That(arrow.Angle,Is.EqualTo(45));
             Root().GetComponentsInChildren<Button>().Single(x=>x.name=="RemoveDirection").onClick.Invoke(); yield return null; yield return null;
             Assert.That(session.Program.Commands.Single(),Is.SameAs(force)); Assert.That(session.Validation.Valid,Is.False);
             Assert.That(Root().GetComponentInChildren<DirectionAttachment>().name,Is.EqualTo("DirectionDock"));
@@ -81,7 +81,7 @@ namespace MotionCommotion.Tests
             Assert.That(session.Program.Commands.Count,Is.EqualTo(2)); Assert.That(workspace.Notice,Is.EqualTo("Invalid placement"));
             var cap=root.GetComponentInChildren<DirectionAttachment>(); var data=Begin(cap.GetComponent<BlockDrag>());
             Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="DragGhost").GetComponentInChildren<DirectionArrow>(),Is.Not.Null);
-            workspace.DropOnPalette(); workspace.EndDrag(); yield return null; yield return null;
+            workspace.Gestures.DropOnPalette(); workspace.EndDrag(); yield return null; yield return null;
             Assert.That(session.Program.Commands,Is.Empty); Assert.That(session.Time,Is.Zero);
         }
         [UnityTest] public IEnumerator AllDirectedVariantsGetExactlyOneCapAndNestedValuesNeverGetOne()

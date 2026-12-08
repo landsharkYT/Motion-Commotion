@@ -11,8 +11,8 @@
   "equationPopup": false,
   "availableVariants": 8,
   "zoom": 5,
-  "cameraX": 0.2736506462097168,
-  "cameraY": 2.5044844150543213,
+  "cameraX": 0.26627016067504883,
+  "cameraY": 2.504460334777832,
   "cameraMode": "Follow",
   "time": 0.4,
   "timeBudget": 9,
@@ -44,7 +44,7 @@
   "measurements": "Paused   t = 0.4 s\nPosition (0.4, 0.0049423) m\nVelocity (1, 0) m/s\nMass  2 kg    Gravity  0",
   "controls": [
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap",
       "text": "0",
       "x": 303.8800048828125,
       "y": 203,
@@ -64,7 +64,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap/DirectionArrow",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap/DirectionArrow",
       "text": "",
       "x": 303.8800048828125,
       "y": 206,
@@ -104,7 +104,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/Error",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/Error",
       "text": "",
       "x": 303.8800048828125,
       "y": 128,
@@ -114,7 +114,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/Error",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/Error",
       "text": "",
       "x": 303.8800048828125,
       "y": 194,
@@ -124,7 +124,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/Error",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/Error",
       "text": "",
       "x": 303.8800048828125,
       "y": 276,
@@ -594,7 +594,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/Slot_m/Row/Input_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/Slot_m/Row/Input_m",
       "text": "2",
       "x": 350.8800048828125,
       "y": 102,
@@ -604,7 +604,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/Slot_g/Row/Input_g",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/Slot_g/Row/Input_g",
       "text": "0",
       "x": 408.8800048828125,
       "y": 102,
@@ -614,7 +614,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Actions/Remove",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Actions/Remove",
       "text": "",
       "x": 542.1199951171875,
       "y": 79,
@@ -624,7 +624,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/Math/Fraction/Part/Slot_F/Row/Input_F",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/Math/Fraction/Part/Slot_F/Row/Input_F",
       "text": "20",
       "x": 381.8800048828125,
       "y": 137,
@@ -634,7 +634,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/Math/Fraction/Part/Slot_a/Row/Input_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/Math/Fraction/Part/Slot_a/Row/Input_a",
       "text": "10",
       "x": 399.8800048828125,
       "y": 168,
@@ -644,7 +644,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Actions/Remove",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Actions/Remove",
       "text": "",
       "x": 542.1199951171875,
       "y": 129,
@@ -654,7 +654,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap/Slot_angle/Row/Input_angle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap/Slot_angle/Row/Input_angle",
       "text": "0",
       "x": 329.8800048828125,
       "y": 206,
@@ -664,7 +664,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap/RemoveDirection",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap/RemoveDirection",
       "text": "",
       "x": 435.8800048828125,
       "y": 205,
@@ -674,7 +674,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/Slot_m/Row/Input_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/Slot_m/Row/Input_m",
       "text": "2",
       "x": 343.8800048828125,
       "y": 250,
@@ -684,7 +684,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/Slot_a/Row/Input_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/Slot_a/Row/Input_a",
       "text": "10",
       "x": 401.8800048828125,
       "y": 250,
@@ -694,7 +694,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Actions/Remove",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Actions/Remove",
       "text": "",
       "x": 509.1199951171875,
       "y": 235,
@@ -704,7 +704,7 @@
       "enabled": false
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Actions/Remove",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Actions/Remove",
       "text": "",
       "x": 542.1199951171875,
       "y": 195,
@@ -884,7 +884,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle",
       "text": "W",
       "x": 303.8800048828125,
       "y": 87,
@@ -894,7 +894,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle",
       "text": "m",
       "x": 303.8800048828125,
       "y": 137,
@@ -904,7 +904,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap",
       "text": "0",
       "x": 303.8800048828125,
       "y": 203,
@@ -914,7 +914,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle",
       "text": "F",
       "x": 303.8800048828125,
       "y": 235,
@@ -924,7 +924,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle",
       "text": "F",
       "x": 313.8800048828125,
       "y": 235,
@@ -934,7 +934,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/Slot_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/Slot_m",
       "text": "m [kg]",
       "x": 350.8800048828125,
       "y": 87,
@@ -944,7 +944,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/Slot_g",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/Slot_g",
       "text": "g [m/s²]",
       "x": 408.8800048828125,
       "y": 87,
@@ -954,7 +954,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/Math/Fraction/Part/Slot_F",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/Math/Fraction/Part/Slot_F",
       "text": "F [N]",
       "x": 350.8800048828125,
       "y": 137,
@@ -964,7 +964,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/Math/Fraction/Part/Slot_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/Math/Fraction/Part/Slot_a",
       "text": "a [m/s²]",
       "x": 350.8800048828125,
       "y": 168,
@@ -974,7 +974,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DirectionCap/Slot_angle",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DirectionCap/Slot_angle",
       "text": "0",
       "x": 329.8800048828125,
       "y": 206,
@@ -984,7 +984,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force",
       "text": "F",
       "x": 313.8800048828125,
       "y": 235,
@@ -994,7 +994,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/Slot_m",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/Slot_m",
       "text": "m [kg]",
       "x": 343.8800048828125,
       "y": 235,
@@ -1004,7 +1004,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/Slot_a",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/Slot_a",
       "text": "a [m/s²]",
       "x": 401.8800048828125,
       "y": 235,
@@ -1934,7 +1934,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface",
       "text": "W",
       "x": 297.8800048828125,
       "y": 79,
@@ -1944,7 +1944,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/SnapTop",
       "text": "",
       "x": 346.8800048828125,
       "y": 79,
@@ -1954,7 +1954,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/SnapBottom",
       "text": "",
       "x": 346.8800048828125,
       "y": 136,
@@ -1964,7 +1964,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface",
       "text": "W",
       "x": 313.8800048828125,
       "y": 87,
@@ -1974,7 +1974,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/SnapTop",
       "text": "",
       "x": 362.8800048828125,
       "y": 87,
@@ -1984,7 +1984,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/SnapBottom",
       "text": "",
       "x": 362.8800048828125,
       "y": 128,
@@ -1994,7 +1994,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "W",
       "x": 313.8800048828125,
       "y": 102,
@@ -2004,7 +2004,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 333.8800048828125,
       "y": 102,
@@ -2014,7 +2014,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_66e58fd59e394bb7adc82a3870abbc3d/Surface/DragHandle/Body/Formula_a388ccf2c67344feab1fc608b68d5295/Surface/DragHandle/Body/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_d4c12c262e6247b7affb0b04d5554abc/Surface/DragHandle/Body/Formula_9314df82873e453787792c8e0d1b712e/Surface/DragHandle/Body/OperatorColumn/Operator",
       "text": "×",
       "x": 391.8800048828125,
       "y": 102,
@@ -2024,7 +2024,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface",
       "text": "m",
       "x": 297.8800048828125,
       "y": 129,
@@ -2034,7 +2034,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/SnapTop",
       "text": "",
       "x": 346.8800048828125,
       "y": 129,
@@ -2044,7 +2044,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/SnapBottom",
       "text": "",
       "x": 346.8800048828125,
       "y": 202,
@@ -2054,7 +2054,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface",
       "text": "m",
       "x": 313.8800048828125,
       "y": 137,
@@ -2064,7 +2064,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/SnapTop",
       "text": "",
       "x": 362.8800048828125,
       "y": 137,
@@ -2074,7 +2074,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/SnapBottom",
       "text": "",
       "x": 362.8800048828125,
       "y": 194,
@@ -2084,7 +2084,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/OutputGroup/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/OutputGroup/Output",
       "text": "m",
       "x": 313.8800048828125,
       "y": 152.5,
@@ -2094,7 +2094,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/OutputGroup/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/OutputGroup/Equals",
       "text": "=",
       "x": 333.8800048828125,
       "y": 152.5,
@@ -2104,7 +2104,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_8a51f25122eb433b8491702e538c93da/Surface/DragHandle/Body/Formula_b53d1f1c03214fc787ac541829f2893a/Surface/DragHandle/Body/Math/Fraction/FractionBar",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_f871b2d63200481bac61c45fc660047e/Surface/DragHandle/Body/Formula_3d4f8aa5de34470da1bff5b4a41061bc/Surface/DragHandle/Body/Math/Fraction/FractionBar",
       "text": "",
       "x": 350.8800048828125,
       "y": 165,
@@ -2114,7 +2114,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface",
       "text": "0",
       "x": 297.8800048828125,
       "y": 195,
@@ -2124,7 +2124,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/SnapTop",
       "text": "",
       "x": 346.8800048828125,
       "y": 195,
@@ -2134,7 +2134,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/SnapBottom",
       "text": "",
       "x": 346.8800048828125,
       "y": 284,
@@ -2144,7 +2144,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface",
       "text": "F",
       "x": 313.8800048828125,
       "y": 235,
@@ -2154,7 +2154,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/SnapTop",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/SnapTop",
       "text": "",
       "x": 362.8800048828125,
       "y": 235,
@@ -2164,7 +2164,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/SnapBottom",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/SnapBottom",
       "text": "",
       "x": 362.8800048828125,
       "y": 276,
@@ -2174,7 +2174,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/OutputGroup/OutputColumn/Output",
       "text": "F",
       "x": 313.8800048828125,
       "y": 250,
@@ -2184,7 +2184,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/OutputGroup/EqualsColumn/Equals",
       "text": "=",
       "x": 326.8800048828125,
       "y": 250,
@@ -2194,7 +2194,7 @@
       "enabled": true
     },
     {
-      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_cfac5687c6e44950bdf826baee4c0b07/Surface/DragHandle/Body/Slot_force/Row/Formula_f54b05afe1d6434a91d04270c3c9693e/Surface/DragHandle/Body/OperatorColumn/Operator",
+      "name": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content/Command_94b883302bb9490da4c094154e41e126/Surface/DragHandle/Body/Slot_force/Row/Formula_0cf252164a034e6d8645700229788a58/Surface/DragHandle/Body/OperatorColumn/Operator",
       "text": "×",
       "x": 384.8800048828125,
       "y": 250,

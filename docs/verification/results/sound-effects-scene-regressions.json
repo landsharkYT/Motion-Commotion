@@ -1,0 +1,73 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {
+      "detail": "full"
+    },
+    "result": {
+      "status": "completed",
+      "duration": 4.79,
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.ClosingReusedOperationPopupRestoresActiveKeyboardFocus",
+          "status": "Passed",
+          "duration": 0.9940836,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.FeedbackIsSuccessfulOnlyAndSubscriptionsDoNotDuplicate",
+          "status": "Passed",
+          "duration": 0.6152094,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.NestedAndWholeBlockRemovalEachEmitOneCue",
+          "status": "Passed",
+          "duration": 0.6481019,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.OpeningSettingsPausesWithoutLayeringPauseAndClickCues",
+          "status": "Passed",
+          "duration": 0.6206057,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.ReenteringGameplayKeepsOneListenerAndFreshSession",
+          "status": "Passed",
+          "duration": 1.2060647,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.StaticControlsKeepIdentityAcrossMenuAndTabChanges",
+          "status": "Passed",
+          "duration": 0.6672886,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

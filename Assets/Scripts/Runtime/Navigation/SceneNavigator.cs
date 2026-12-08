@@ -8,10 +8,27 @@ namespace MotionCommotion
         private bool loading;
         public static bool SelectOnEntry;
         public void OpenDemo() => Open("InGame");
-        public void OpenLevelEditorMenu() { SelectOnEntry = true; Open("LevelEditorMenu"); }
-        public void BackToTitle() { SelectOnEntry=false; Open("Title"); }
-        public void BackToSelection() { SelectOnEntry=true; Open("Title"); }
+        public void OpenLevelEditorMenu()
+        {
+            SelectOnEntry = true;
+            Open("LevelEditorMenu");
+        }
+        public void BackToTitle()
+        {
+            SelectOnEntry = false;
+            Open("Title");
+        }
+        public void BackToSelection()
+        {
+            SelectOnEntry = true;
+            Open("Title");
+        }
         private void Open(string scene)
-        { if (loading) return; loading = true; SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single); }
+        {
+            if (loading)
+                return;
+            loading = true;
+            SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+        }
     }
 }

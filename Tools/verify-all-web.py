@@ -27,10 +27,10 @@ if __name__ == "__main__":
                 env.pop(key, None)
         if flag:
             env[flag] = "1"
-        with (logs / f"scene-ownership-web-{name}.log").open("w") as log:
+        with (logs / f"web-{name}.log").open("w") as log:
             subprocess.run(["npm", "--prefix", "Tools", "run", "verify:web"], cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)
         result = json.loads((RESULTS / filename).read_text())
         assert result["passed"] and not result["errors"], result
         summary.append({"suite": name, "checks": len(result["checks"]), "passed": True})
         print(f"{name}: {len(result['checks'])} checks passed", flush=True)
-    (RESULTS / "all-web-results.json").write_text(json.dumps({"passed": True, "suites": summary, "checks": sum(row["checks"] for row in summary)}, indent=2) + "\n")
+    (RESULTS / "all-web-results.json").write_text(json.dumps({"passed": True, "suites": summary, "checks": sum(row["checks"] for row in summary), "buildJobId": os.environ.get("MOTION_WEB_BUILD_JOB_ID")}, indent=2) + "\n")

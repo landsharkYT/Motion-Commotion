@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08009710cc6a008a8fe16d9605ed255, type: 3}
   m_Name: AverageVelocity
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.PaletteDefinition
-  Label: Average velocity
-  IsFormula: 1
-  Command: 0
-  Formula: 0
-  Color: {r: 0.72, g: 0.85, b: 0.57, a: 1}
-  Defaults:
+  isFormula: 1
+  command: 0
+  formula: 0
+  color: {r: 0.72, g: 0.85, b: 0.57, a: 1}
+  defaults:
   - 12
   - 4

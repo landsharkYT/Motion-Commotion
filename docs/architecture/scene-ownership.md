@@ -1,5 +1,7 @@
 # Scene ownership and Inspector authoring
 
+The [script ownership guide](script-ownership.md) describes the subsequent script cleanup.
+
 This contract replaces the root-component and generated fixed UI arrangements described in older foundation documents. The refactor preserves gameplay and visible interface behavior. The [audit and approved decisions](scene-hierarchy-audit.md) explain its scope.
 
 ## Gameplay hierarchy
@@ -39,9 +41,12 @@ Gameplay                         GameplayScene: explicit composition references
         EquationEditorModal      EquationEditor
   Input
     EventSystem
-  Audio                          FeedbackAudio
+  Audio                          FeedbackAudio, MusicPlayback
     UIAudio                      AudioSource
+    ClickVoice2 / 3 / 4           Independent pitched clicks
     GameplayAudio                AudioSource
+    OutcomeAudio                 Scheduled Win
+    MusicA / MusicB               Music AudioSources
   Diagnostics                    VerificationTelemetry
 ```
 
@@ -59,9 +64,12 @@ Title
       SelectionView
   Input
     EventSystem
-  Audio                          FeedbackAudio, AudioListener
+  Audio                          FeedbackAudio, MusicPlayback, AudioListener
     UIAudio
+    ClickVoice2 / 3 / 4
     GameplayAudio
+    OutcomeAudio
+    MusicA / MusicB
   Diagnostics                    VerificationTelemetry
 ```
 
@@ -76,7 +84,7 @@ TitleScreen only changes title/selection visibility and focus. Existing level-ed
 | SimulationController / BallBody | Manual physics stepping / ball physics state. Formula arithmetic remains in the Unity-independent Core assembly. |
 | UIManager | Modal visibility, focus restoration/trapping, and content interaction gating. |
 | GameplayLayout | Sidebar visibility and viewport layout; cancels an active drag before reflow. |
-| BlockWorkspace | Palette and program views, dynamic math/input presentation, dragging, nesting and attachment. Its palette/program/drag roots are explicit. |
+| BlockWorkspace | Coordinates palette/program changes and per-level variants. Its owned BlockPresentation renders views; WorkspaceDragDrop handles gestures. |
 | SimulationHUD | Both Run buttons, pause/resume, reset/clear, and the authored timer display. |
 | CameraToolbar | Center-camera button state and requests. OrbCamera owns camera behavior. |
 | OutcomePanel | Result labels, action ordering, retry/navigation requests and winning camera framing. |
@@ -102,7 +110,7 @@ Permanent buttons, tabs, reference pages, timer, warnings, operation menu and pa
 
 Blocks, mathematical terms, fields and drag previews have variable counts. They instantiate the authored `BlockCard` and widget prefabs. `Assets/Settings/Gameplay/UITemplates.asset` references Container, Label, Button, NumericInput and DirectionTooltip templates. UiTemplateScope supplies those templates and the scene's audio reference to dynamic views. Change source prefabs rather than temporary Play Mode instances.
 
-The old Generate foundation / Upgrade UI commands were retired because they could overwrite manual changes. Build Web proof and verification remain available. Editor migration helpers record the one-time transition; they are not the normal UI-authoring workflow.
+The old Generate foundation / Upgrade UI commands were retired because they could overwrite manual changes. Build Web proof and verification remain available. The completed Editor migration helpers were removed during script cleanup; their source remains in Git history.
 
 ## Adding sound by hand
 
@@ -110,7 +118,7 @@ The old Generate foundation / Upgrade UI commands were retired because they coul
 2. Select `Audio` and inspect FeedbackAudio's Sounds list.
 3. Assign a clip and volume to a named cue. Leave other clips empty for silence.
 4. Optionally configure that cue's On Triggered UnityEvent to call another component. It fires even when no clip is assigned.
-5. Use the UIAudio and GameplayAudio sources to configure playback. Neither plays on awake. Win/loss cues use GameplayAudio; other cues use UIAudio. Each scene has one AudioListener.
+5. UIAudio and ClickVoice2–4 play independent pitched clicks. GameplayAudio plays orb voices, including GotIt and Lose; OutcomeAudio schedules Win immediately after GotIt. MusicPlayback owns MusicA/MusicB. Each scene retains one AudioListener. Clips start through their owners, not Play On Awake.
 
 | Cue | Trigger |
 | --- | --- |
@@ -123,11 +131,11 @@ The old Generate foundation / Upgrade UI commands were retired because they coul
 | EquationConfirmed | A new equation variant is added. |
 | Won / Lost | A level attempt reaches that outcome. Sandbox expiration has no loss cue. |
 
-Buttons whose actions emit semantic cues suppress their generic Button cue. Rebuilding a view, opening a saved scene, invalid drops, rejected Run requests and duplicate equation confirmation do not emit success cues. Intentional sound layering remains possible through Inspector events. Physical collision sounds are outside this refactor; GrayBall remains authorable for later additions.
+Buttons whose actions emit semantic cues suppress their generic Button event but still play a menu click. Rebuilding a view, invalid drops, rejected Run requests and duplicate equation confirmation do not emit success cues. BallBody reports impact speed; FeedbackAudio owns the Hurt threshold, cooldown and voice selection. See the [sound-effects rules](../design/sound-effects.md).
 
-For a new ordinary button, add ButtonFeedback and assign the scene's FeedbackAudio reference and Button cue. Gameplay UI instances can also inherit that audio reference from UiTemplateScope. For a button whose operation already emits a semantic cue, select None to suppress the extra generic click. Add the component to a reusable button source prefab when the button will be instantiated dynamically.
+For a new ordinary button, add ButtonFeedback and assign the scene's FeedbackAudio reference and Button cue. Gameplay UI instances can also inherit that audio reference from UiTemplateScope. For a button whose operation already emits a semantic cue, select None to suppress the duplicate generic event while retaining the menu click. Add the component to a reusable button source prefab when the button will be instantiated dynamically.
 
-Audio subscriptions are removed on disable and restored on enable. Sound playback never advances physics or inserts program delays. All default clips remain unassigned.
+Audio subscriptions are removed on disable and restored on enable. Sound playback never advances physics or inserts program delays. All eleven sound effects and the three music tracks are assigned in the authored Audio owners. See [music and volume](../design/music-and-volume.md) for playlist and saved volume behavior.
 
 ## Verification requirements
 

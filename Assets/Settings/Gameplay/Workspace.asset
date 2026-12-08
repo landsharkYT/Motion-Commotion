@@ -12,11 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c75a62c62f45d119afea53819f2569b, type: 3}
   m_Name: Workspace
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.WorkspaceSettings
-  SimulationStep: 0.02
-  StartingMass: 1
-  StartingGravity: 9.81
-  StartingVelocity: {x: 0, y: 0}
-  Palette:
+  simulationStep: 0.02
+  maximumSpeed: 100
+  startingMass: 1
+  startingGravity: 9.81
+  startingVelocity: {x: 0, y: 0}
+  simulationBudget:
+    baseSeconds: 5
+    secondsPerBlock: 1
+    maximumObservationSeconds: 60
+  palette:
   - {fileID: 11400000, guid: d764ad19200eae628a9d62ca1dfe7f0c, type: 2}
   - {fileID: 11400000, guid: 2b9ff1c2968c7c3e191252d7a9e86a99, type: 2}
   - {fileID: 11400000, guid: 947feafc338a7c809a274e1edc5c3570, type: 2}
@@ -26,6 +31,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 61b2956a44ddeef8486f612495057334, type: 2}
   - {fileID: 11400000, guid: 8fdf8760d8feac700a09c53647f17781, type: 2}
   - {fileID: 11400000, guid: 2ec0cd9fd7f28bc0d952c194a49e79c2, type: 2}
-  CommandColor: {r: 0.88, g: 0.89, b: 0.9, a: 1}
-  FormulaColor: {r: 0.91, g: 0.93, b: 0.94, a: 1}
-  Font: {fileID: 12800000, guid: 7d98aafabf81b97d1935d230af9e168e, type: 3}
+  formulaColor: {r: 0.91, g: 0.93, b: 0.94, a: 1}
+  font: {fileID: 12800000, guid: 7d98aafabf81b97d1935d230af9e168e, type: 3}

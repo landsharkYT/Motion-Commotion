@@ -17,7 +17,7 @@ namespace MotionCommotion.Tests
         private UIManager screen;
         private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).First(x=>x.name==name);
         private EquationEditor Editor=>session.GetComponentInParent<GameplayScene>().GetComponentInChildren<EquationEditor>(true);
-        [UnitySetUp] public IEnumerator SetUp() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); }
+        [UnitySetUp] public IEnumerator SetUp() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private void Direction(string angle="0") { var command=new ProgramCommand(CommandKind.Direction); command.Value.Text=angle; session.Program.Commands.Add(command); }
         private void Move(string token,bool output=false)
@@ -39,7 +39,7 @@ namespace MotionCommotion.Tests
             Assert.That(workspace.AddVariant(new FormulaExpression(FormulaId.Force),FormulaId.ForceMass),Is.False);
             Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>().Count(x=>x.name=="EquationEdit"),Is.EqualTo(6));
             session.ResetExperiment(); session.Clear(); Assert.That(workspace.AvailableVariants.Count(),Is.EqualTo(6));
-            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; Assert.That(Object.FindFirstObjectByType<BlockWorkspace>().AvailableVariants.Count(),Is.EqualTo(5));
+            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; Assert.That(Object.FindAnyObjectByType<BlockWorkspace>().AvailableVariants.Count(),Is.EqualTo(5));
         }
         [UnityTest] public IEnumerator PopupEscapeUndoResetAndTimeSelectionUseApprovedStateRules()
         {

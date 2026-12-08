@@ -18,7 +18,7 @@ namespace MotionCommotion.Tests
         {
             oldMode=Physics2D.simulationMode; oldGravity=Physics2D.gravity;
             yield return SceneManager.LoadSceneAsync("Sandbox"); yield return null;
-            session=Object.FindFirstObjectByType<MotionCommotionSession>();
+            session=Object.FindAnyObjectByType<MotionCommotionSession>();
         }
         [UnityTearDown]
         public IEnumerator TearDown()
@@ -74,8 +74,8 @@ namespace MotionCommotion.Tests
             session.EditMass("0.001"); session.Simulation.Ball.SetGravity(.0001f);
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction));
             var force=new ProgramCommand(CommandKind.Force); force.Value.Expression.Inputs[1].Text="0.001"; session.Program.Commands.Add(force);
-            Object.FindFirstObjectByType<BlockWorkspace>().Rebuild(); yield return null;
-            var hud=Object.FindFirstObjectByType<SimulationHUD>();
+            Object.FindAnyObjectByType<BlockWorkspace>().Rebuild(); yield return null;
+            var hud=Object.FindAnyObjectByType<SimulationHUD>();
             Assert.That(hud.MeasurementText,Does.Contain("Mass  0.001 kg"));
             Assert.That(hud.MeasurementText,Does.Contain("Gravity  0.0001"));
             Assert.That(FormulaEvaluator.Evaluate(force.Value.Expression,session.Program.Mass),Is.EqualTo(1e-6).Within(1e-14));
@@ -124,8 +124,8 @@ namespace MotionCommotion.Tests
         {
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Direction));
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Force));
-            var workspace=Object.FindFirstObjectByType<BlockWorkspace>(); workspace.Rebuild(); workspace.Rebuild();
-            foreach(var card in Object.FindObjectsByType<BlockCard>(FindObjectsSortMode.None))
+            var workspace=Object.FindAnyObjectByType<BlockWorkspace>(); workspace.Rebuild(); workspace.Rebuild();
+            foreach(var card in Object.FindObjectsByType<BlockCard>())
                 Assert.That(card.transform.IsChildOf(session.GetComponentInParent<GameplayScene>().transform),Is.True,"Replaced cards must stop rendering immediately.");
             yield return null;
         }
@@ -133,12 +133,12 @@ namespace MotionCommotion.Tests
         public IEnumerator TitleNavigationStartsFreshSessionAndHasNoDeveloperButtons()
         {
             yield return SceneManager.LoadSceneAsync("Title"); yield return null;
-            Assert.That(Object.FindFirstObjectByType<MotionCommotionSession>(),Is.Null);
+            Assert.That(Object.FindAnyObjectByType<MotionCommotionSession>(),Is.Null);
             GameObject.Find("Play").GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
             var button=GameObject.Find("Level1").GetComponent<UnityEngine.UI.Button>();
             Assert.That(button.onClick.GetPersistentEventCount(),Is.EqualTo(1)); button.onClick.Invoke(); yield return null;
             while(SceneManager.GetActiveScene().name!="InGame") yield return null;
-            yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>();
+            yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>();
             Assert.That(session.Program.Commands.Count,Is.Zero); Assert.That(session.Simulation.Ball.Mass,Is.EqualTo(1));
         }
     }

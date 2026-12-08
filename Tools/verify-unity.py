@@ -55,7 +55,10 @@ def verify(mode, filename):
             (OUT / filename).write_text(json.dumps(response, indent=2) + "\n")
             summary = result.get("summary", {})
             if not response.get("success") or summary.get("total", 0) == 0 or summary.get("failed", 0):
-                raise RuntimeError(response)
+                failures = [{key: item.get(key) for key in ("fullName", "message", "stackTrace")}
+                            for item in result.get("results", []) if item.get("status") == "Failed"]
+                raise RuntimeError({"mode": mode, "summary": summary, "failures": failures,
+                                    "errors": response.get("errors", [])})
             print(f"{mode}: {summary}", flush=True)
             return
         time.sleep(1)

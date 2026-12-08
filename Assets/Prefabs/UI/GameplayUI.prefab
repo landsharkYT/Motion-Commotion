@@ -962,8 +962,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e5634abc523839ec9c00cad55b6876b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.UiTemplateScope
-  Templates: {fileID: 11400000, guid: 3586a7b3a083dc3038d70dc76d96232f, type: 2}
-  Audio: {fileID: 0}
+  presentation: {fileID: 11400000, guid: b00d8c862aa890d7c8f6a4636e8744ce, type: 2}
+  templates: {fileID: 11400000, guid: 3586a7b3a083dc3038d70dc76d96232f, type: 2}
+  audio: {fileID: 0}
 --- !u!1 &4203965042908851220
 GameObject:
   m_ObjectHideFlags: 0
@@ -1601,6 +1602,7 @@ GameObject:
   - component: {fileID: 5366686320528832925}
   - component: {fileID: 4483578974283473031}
   - component: {fileID: 7788921332330880993}
+  - component: {fileID: 1491543083692812794}
   m_Layer: 0
   m_Name: Content
   m_TagString: Untagged
@@ -1692,6 +1694,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.WorkspaceEditingGate
   session: {fileID: 0}
+--- !u!114 &1491543083692812794
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6592350024346746794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33d97d2f391dfd5e7ab64e4bad16e8dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.ProgramDrop
+  workspace: {fileID: 5734548505222513850}
 --- !u!1 &6625112861871627194
 GameObject:
   m_ObjectHideFlags: 0
@@ -1704,6 +1719,7 @@ GameObject:
   - component: {fileID: 2837794384491624104}
   - component: {fileID: 5332604720515995107}
   - component: {fileID: 4923200604547042057}
+  - component: {fileID: 6159586679670835159}
   m_Layer: 0
   m_Name: Viewport
   m_TagString: Untagged
@@ -1783,6 +1799,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RectMask2D
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!114 &6159586679670835159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6625112861871627194}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33d97d2f391dfd5e7ab64e4bad16e8dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.ProgramDrop
+  workspace: {fileID: 5734548505222513850}
 --- !u!1 &6714822895148657398
 GameObject:
   m_ObjectHideFlags: 0
@@ -2526,6 +2555,7 @@ GameObject:
   - component: {fileID: 5036086322722120966}
   - component: {fileID: 2401256961187475022}
   - component: {fileID: 78212382908149390}
+  - component: {fileID: 1380451240481068971}
   m_Layer: 0
   m_Name: BlocksPanel
   m_TagString: Untagged
@@ -2594,6 +2624,19 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1380451240481068971
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9136526398561391141}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e2365947b5f2b08384dac70eaf7eea0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.PaletteDrop
+  workspace: {fileID: 5734548505222513850}
 --- !u!1001 &891309875921975056
 PrefabInstance:
   m_ObjectHideFlags: 0

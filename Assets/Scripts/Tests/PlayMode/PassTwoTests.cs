@@ -13,7 +13,7 @@ namespace MotionCommotion.Tests
     {
         private MotionCommotionSession session;
         [UnitySetUp] public IEnumerator SetUp()
-        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); }
+        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>(); }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private void Program(float acceleration=90,float angle=45,string wait="2")
         {
@@ -62,7 +62,7 @@ namespace MotionCommotion.Tests
         {
             session.Simulation.Ball.Body.position=new Vector2(3,-5.8f); session.Simulation.Ball.transform.position=new Vector2(3,-5.8f); Physics2D.SyncTransforms();
             var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="10"; session.Program.Commands.Add(wait); Finish(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost)); Assert.That(session.Time,Is.LessThan(10));
-            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>();
+            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>();
             Program(); Finish(); double landed=session.Time;
             session.ResetExperiment(); session.Program.Commands.Last().Value.Text=landed.ToString("0.###",System.Globalization.CultureInfo.InvariantCulture); Finish();
             Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));

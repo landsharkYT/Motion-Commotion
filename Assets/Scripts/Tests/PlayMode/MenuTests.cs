@@ -16,7 +16,7 @@ namespace MotionCommotion.Tests
         private UIManager screen;
         private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).First(x=>x.name==name);
         [UnitySetUp] public IEnumerator SetUp()
-        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); }
+        { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>(); screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         [UnityTest] public IEnumerator ControlsReturnsToSettingsRemembersTabAndPreservesPause()
         {
