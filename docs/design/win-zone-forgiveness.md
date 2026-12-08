@@ -1,5 +1,7 @@
 # Win-zone forgiveness and teleportation
 
+> Updated defaults: [Goal contact tolerance](goal-contact-tolerance.md) replaces the oversized region described below. The current band uses 0.02 metres of horizontal grace and matches the visible strip's height. Teleport and swept-crossing behavior remain supported.
+
 Status: Q1–Q7 approved. Interview complete. Implemented and verified: 183 native tests passed, the broad browser suite passed 36 checks before the camera refinement, and 3 focused checks passed on the final rebuilt player. Independent review: 9/10, Pass, with no substantive missing approved features. See [verification](../verification/reports/goal-region.md). The consolidated contract below supersedes earlier strict-landing and teleport-exclusion rules.
 
 ## Report

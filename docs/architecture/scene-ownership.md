@@ -16,7 +16,9 @@ Gameplay                         GameplayScene: explicit composition references
     Attempt                      LevelAttempt
     Navigation                   SceneNavigator
   World
-    GrayBall                     BallBody, Rigidbody2D, collider, renderer
+    GrayBall                     BallBody, Rigidbody2D, circular collider
+      Visuals                    BallAppearance, SortingGroup
+        BodyFill / BodyMask / Shine / Outline / Face
     LevelRoot                    Environment instance appears here during Play
     HarnessGeometry              Sandbox mechanics geometry
   Cameras

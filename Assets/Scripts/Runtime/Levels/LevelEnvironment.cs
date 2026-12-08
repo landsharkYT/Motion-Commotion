@@ -13,12 +13,13 @@ namespace MotionCommotion
         [Min(0)]
         [SerializeField, FormerlySerializedAs("GoalHorizontalPadding")]
         [Tooltip("Extra goal width in world meters on each side of the landing surface.")]
-        private float goalHorizontalPadding = .25f;
+        private float goalHorizontalPadding = .02f;
         public float GoalHorizontalPadding => goalHorizontalPadding;
         [Min(.001f)]
         [SerializeField, FormerlySerializedAs("GoalHeight")]
-        [Tooltip("Goal height in world meters above the landing surface.")]
-        private float goalHeight = 1;
+        [Tooltip("Height above the landing surface, in meters. Match the visible goal strip; larger values " +
+                 "allow early wins.")]
+        private float goalHeight = .1f;
         public float GoalHeight => goalHeight;
         public bool GoalValid => LandingSurface && LandingSurface.enabled &&
             LandingSurface.gameObject.activeInHierarchy && FormulaEvaluator.Finite(GoalHorizontalPadding) &&

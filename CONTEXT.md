@@ -19,6 +19,12 @@ An occasional orb voice line, alternating between Idle1 and Idle2 after a random
 **Orb**:
 The gray ball whose motion results from running a block program.
 
+**Orb expression**:
+The character's Neutral, Happy or Hurt face, used to communicate its current state.
+
+**Visual overhang**:
+The part of the character's artwork extending beyond its collision boundary. It does not collide with obstacles.
+
 **Block program**:
 An ordered arrangement of coding blocks that specifies the orb's actions.
 
@@ -107,7 +113,7 @@ A temporary gap-crossing environment used to exercise the player interface and l
 The marked destination for the orb. The entire colored strip is valid; its colors do not award different scores in the current scope.
 
 **Goal region**:
-The forgiving area above the landing target. Overlap by any part of the orb counts as reaching the goal, regardless of its approach direction. A valid teleport destination can also reach it.
+The narrow area matching the visible landing target, with a small contact tolerance. Overlap by the orb's physical circle counts as reaching the goal, regardless of its approach direction. A valid teleport destination can also reach it; decorative overhang does not count.
 
 **Attempt**:
 One execution of a block program toward a level objective. It succeeds on reaching the goal region and fails if the orb falls out of bounds or its simulation time budget expires before reaching the target. Finishing the command queue alone does not end an attempt.

@@ -26,6 +26,7 @@ This guide describes the script cleanup specified in the
 | Sound clips and cue subscriptions | Runtime/Audio/FeedbackAudio.cs and the scene's Audio object. |
 | Menu loop and alternating level music | Runtime/Audio/MusicPlayback.cs and authored MusicA/MusicB sources. |
 | Saved Master, Music and Sound effects levels | Runtime/Audio/AudioVolumes.cs; SettingsPanel binds the authored sliders. |
+| Character sprite layers and expressions | Runtime/Presentation/BallAppearance.cs on GrayBall/Visuals; collider and Rigidbody remain on GrayBall. |
 
 Paths in the table are relative to Assets/Scripts unless otherwise stated.
 
@@ -54,6 +55,14 @@ Their runtime commands, inputs and pointer state are not Inspector settings.
 Core remains independent of Unity. UI rendering and pointer targeting must not
 duplicate program-editing rules. No helper discovers its session through a scene
 search, and diagnostics do not change application state.
+
+## Editing scripts during Play Mode
+
+Runtime programs, workspace helpers and numeric callbacks are created at scene
+startup and do not support continuing across a script-domain reload. The approved
+Editor/StopPlayBeforeCompilation.cs hook exits Play Mode when compilation starts.
+Press Play again after it finishes. This policy is local to this project and does
+not change global Editor preferences or save live attempt edits.
 
 ## Inspector configuration
 

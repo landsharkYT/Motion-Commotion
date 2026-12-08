@@ -7,6 +7,7 @@ using UnityEngine.TestTools;
 
 namespace MotionCommotion.Tests
 {
+    [Category("CharacterAndGoals")]
     public sealed class GoalRegionTests
     {
         private MotionCommotionSession session;
@@ -85,12 +86,12 @@ namespace MotionCommotion.Tests
             session.ResetExperiment(); session.Attempt.EvaluatePosition(); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None)); Assert.That(session.State,Is.EqualTo(SessionState.Ready));
             Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won)); yield return null;
         }
-        [UnityTest] public IEnumerator BoundsAreForgivingAdjustableAndLeaveSolidColliderUnchanged()
+        [UnityTest] public IEnumerator BoundsMatchTheVisibleStripAndLeaveSolidColliderUnchanged()
         {
             var solid=environment.LandingSurface.bounds; var area=environment.Goal;
-            Assert.That(area.Left,Is.EqualTo(4.75)); Assert.That(area.Right,Is.EqualTo(11.25)); Assert.That(area.Bottom,Is.EqualTo(-.5)); Assert.That(area.Top,Is.EqualTo(.5));
-            Move(4.3f,0); Wait(); Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
-            session.ResetExperiment(); Move(4.249f,0); Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
+            Assert.That(area.Left,Is.EqualTo(4.98).Within(.0001)); Assert.That(area.Right,Is.EqualTo(11.02).Within(.0001)); Assert.That(area.Bottom,Is.EqualTo(-.5)); Assert.That(area.Top,Is.EqualTo(-.4).Within(.0001));
+            Move(4.3f,0); Wait(); Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
+            session.ResetExperiment(); Move(4.71f,0); Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
             session.ResetExperiment(); ConfigurationAuthoring.Set(environment,"goalHorizontalPadding",.5f); ConfigurationAuthoring.Set(environment,"goalHeight",2f);
             Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
             Assert.That(environment.LandingSurface.bounds,Is.EqualTo(solid));
@@ -98,7 +99,7 @@ namespace MotionCommotion.Tests
         }
         [UnityTest] public IEnumerator FastCrossingWinsBetweenSamplesAndPauseDoesNotEvaluate()
         {
-            ConfigurationAuthoring.Set(environment,"goalHeight",.05f); Move(4.4f,1); ball.SetGravity(0); ball.SetVelocity(Vector2.down*100); Wait("1");
+            ConfigurationAuthoring.Set(environment,"goalHeight",.05f); Move(4.49f,1); ball.SetGravity(0); ball.SetVelocity(Vector2.down*100); Wait("1");
             Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
             session.TogglePause(); session.AdvanceOneStep(); Assert.That(session.Time,Is.Zero); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None));
             var definition=session.Attempt.Definition; float fall=definition.FallY;
@@ -109,6 +110,20 @@ namespace MotionCommotion.Tests
             }
             finally { ConfigurationAuthoring.Set(definition,"fallY",fall); }
             Assert.That(environment.Goal.Overlaps(ball.Position.x,ball.Position.y,.5),Is.False); yield return null;
+        }
+        [UnityTest] public IEnumerator VisibleGapsAndDecorativeOverhangDoNotAwardWins()
+        {
+            foreach(var point in new[]{new Vector2(4.3f,0),new Vector2(4.4f,0),new Vector2(4.6f,.2f),new Vector2(8,.25f),new Vector2(8,.5f)})
+            {
+                session.Program.Commands.Clear(); Move(point.x,point.y); Wait(); ball.SetGravity(0);
+                Assert.That(session.Run(),Is.True);
+                Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None),point.ToString());
+                session.AdvanceOneStep();
+                Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None),point.ToString());
+                session.ResetExperiment();
+            }
+            Move(8,.09f); Assert.That(session.Run(),Is.True); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
+            yield return null;
         }
         [UnityTest] public IEnumerator InstantWinFramesFollowingBallWithoutChangingZoomOrFreeView()
         {
