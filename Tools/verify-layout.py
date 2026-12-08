@@ -45,8 +45,8 @@ def verify():
         'Assets/Scenes/Application/LevelEditorMenu.unity',
     ]
     settings = (ROOT / 'ProjectSettings/EditorBuildSettings.asset').read_text()
-    assert re.findall(r'    path: (.*)', settings) == scenes, 'Unexpected build scene inventory/order'
-    assert sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'Assets').rglob('*.unity')) == sorted(scenes)
+    assert [path.strip() for path in re.findall(r'    path: (.*)', settings)] == scenes, 'Unexpected build scene inventory/order'
+    assert sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'Assets').rglob('*.unity')) == sorted(scenes)
     scripts = ROOT / 'Assets/Scripts'
     assemblies = {p.parent: json.loads(p.read_text()) for p in scripts.rglob('*.asmdef')}
     assert len(assemblies) == 5
@@ -59,14 +59,14 @@ def verify():
     assert 'Assets/MotionCommotion' not in generator
     assert 'Generate foundation assets' not in generator
     for path in (scripts / 'Editor').glob('*.cs'):
-        assert not re.search(r'\[MenuItem\("Motion Commotion/(?:Generate|Upgrade)', path.read_text()), f'Destructive asset reconstruction menu: {path}'
-    fixed_views = ['UIManager', 'GameplayLayout', 'SimulationHUD', 'GameplayWarnings', 'SettingsPanel', 'HintPanel', 'OutcomePanel', 'CameraToolbar', 'ControlsReference', 'TitleScreen']
+        assert not re.search(r'\[MenuItem\("Motion Commotion/(?:Generate|Upgrade)', path.read_text(encoding='utf-8')), f'Destructive asset reconstruction menu: {path}'
+    fixed_views = ['UIManager', 'GameplayLayout', 'SimulationHUD', 'GameplayWarnings', 'SettingsPanel', 'HintPanel', 'OutcomePanel', 'CameraToolbar', 'ControlsReference', 'TitleScreen', 'LevelEditorMenuScreen', 'LevelEditorScreen']
     for name in fixed_views:
         path = scripts / 'Runtime/UI' / f'{name}.cs'
-        assert not re.search(r'\bUiFactory\.|\bnew\s+GameObject\b', path.read_text()), f'Fixed UI must be authored before Play Mode: {path}'
+        assert not re.search(r'\bUiFactory\.|\bnew\s+GameObject\b', path.read_text(encoding='utf-8')), f'Fixed UI must be authored before Play Mode: {path}'
     links = 0
     for path in [ROOT / 'README.md', *(ROOT / 'docs').rglob('*.md')]:
-        for url in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text()):
+        for url in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text(encoding='utf-8')):
             if re.match(r'[a-z]+:', url) or url.startswith('#'):
                 continue
             target = path.parent / unquote(url.split('#')[0])

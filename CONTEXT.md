@@ -109,6 +109,15 @@ Reaching the end of a block program’s commands. The attempt can continue simul
 **Level editor**:
 The authoring tool teammates use within Unity to build levels.
 
+**Level file**:
+A JSON file saved by the level editor, holding a level's menu information and its objects. See [level JSON format](docs/design/level-json-format.md).
+
+**Level Editor menu**:
+The screen, reached from Level Select, that lists level files and opens the level editor for the selected level or a new one.
+
+**Art library**:
+The project's set of sprites that level files refer to by name.
+
 **Foundation**:
 The reusable game mechanics and authoring capabilities on which the team builds levels.
 _Avoid_: First level, campaign

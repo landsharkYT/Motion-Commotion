@@ -28,7 +28,11 @@ Reach the forgiving goal region above any colored target segment to win. Any par
 
 Settings and Hint pause a running attempt. Settings > Controls opens a scrollable reference with Mouse & Keyboard, Trackpad, and Touch tabs. Back or Escape returns to Settings. See the [menu contract](docs/design/outcome-and-controls-menus.md#exact-ui-copy-proposal). Closing either leaves it paused until Resume. The volume slider remains disabled. Equation pencils appear only in Blocks and open the symbolic equation editor. Rearrange using supported variable/term drags, choose an inverse operation, and use Swap to isolate the output on the left. Confirm adds a reusable level-local variant; Undo and Reset affect only the editor draft. Textures, audio, scoring, progression, and the level editor remain deferred. See the [rearrangement contract](docs/design/equation-rearrangement.md#consolidated-approved-contract) for all 18 forms, new output effects, mass sequencing and time-branch edge cases.
 
-`Assets/Scenes/Testing/Sandbox.unity` exercises the shared interface and mechanics with its primitive test chamber and the same simulation deadline, without a level-failure screen. `LevelEditor.unity` remains an inaccessible placeholder.
+`Assets/Scenes/Testing/Sandbox.unity` exercises the shared interface and mechanics with its primitive test chamber and the same simulation deadline, without a level-failure screen.
+
+The grid tile on Level Select opens the Level Editor menu (`LevelEditorMenu.unity`). It lists every level file in `Assets/Scenes/Application/Resources/LevelFiles`, shows the selected level's description, preview and creator, and offers Edit selected level and New level. Files that fail validation are listed with their errors. Edit the menu in `Assets/Prefabs/UI/LevelEditorMenuUI.prefab` and each list row in `LevelListRow.prefab`.
+
+Both buttons open the level editor (`LevelEditor.unity`). The side panel edits the level's name, creator, description, notes and preview art key, and the selected object's position, size, colour (hex) and art key. Add object places a 2 × 1 rectangle in the middle of the view. Drag an object with the left mouse button to move it; it snaps to 0.25 units. Drag empty space, or drag with another button, to pan; scroll to zoom; Fit view frames every object. Save writes `Assets/Scenes/Application/Resources/LevelFiles/<name>.json`, checked with the same reader the menu uses; the file name comes from the level name on the first save and stays the same afterwards. Back asks again before discarding unsaved changes. Saving works in the Unity Editor only, because level files are part of the project. See the [level JSON format](docs/design/level-json-format.md). Edit the editor's interface in `Assets/Prefabs/UI/LevelEditorUI.prefab`, each object-list row in `LevelObjectRow.prefab`, and how objects are drawn in `Assets/Prefabs/LevelEditor/LevelObject.prefab`.
 
 ## Change configuration and content
 
@@ -75,6 +79,7 @@ See the [pass 2 implementation report](docs/verification/reports/pass2-implement
 
 ## Project documents
 
+- [Level JSON format](docs/design/level-json-format.md)
 - [Standalone equation behavior contract](docs/design/standalone-equation-actions.md)
 - [Equation action and block-return verification](docs/verification/reports/standalone-equation-actions.md)
 - [Compact block layout specification](docs/design/compact-block-layout.md)

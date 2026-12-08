@@ -65,8 +65,38 @@ Title
   Diagnostics                    VerificationTelemetry
 ```
 
-TitleScreen only changes title/selection visibility and focus. Existing level-editor navigation is retained. Scene replacement destroys scene-local systems; no persistent global manager is introduced.
+TitleScreen only changes title/selection visibility and focus. Existing level-editor navigation is retained.
 
+## Level Editor menu and level editor hierarchy
+
+```text
+LevelEditorMenu
+  Systems
+    Navigation                   SceneNavigator
+  UI
+    Canvas                       LevelEditorMenuUI: LevelEditorMenuScreen, UiTemplateScope
+  Input
+    EventSystem
+  Audio                          FeedbackAudio, AudioListener
+
+LevelEditor
+  Systems
+    Navigation                   SceneNavigator
+  World                          LevelEditorWorld
+    Backdrop                     LevelEditorBackdrop, BoxCollider2D
+    Grid, XAxis, YAxis           SpriteRenderer
+    Objects                      LevelObject instances appear here during Play
+    SelectionFrame               SpriteRenderer
+  Cameras
+    EditorCamera                 Camera, Physics2DRaycaster
+  UI
+    Canvas                       LevelEditorUI: LevelEditorScreen, UiTemplateScope
+  Input
+    EventSystem
+  Audio                          FeedbackAudio, AudioListener
+```
+
+The menu's fixed interface is authored in `LevelEditorMenuUI.prefab`. Its list has a variable number of rows, so LevelEditorMenuScreen instantiates the authored `LevelListRow.prefab`; edit that prefab to change every row. The editor's fixed interface is authored in `LevelEditorUI.prefab`; LevelEditorScreen instantiates `LevelObjectRow.prefab` for each object in the list, and LevelEditorWorld instantiates `Assets/Prefabs/LevelEditor/LevelObject.prefab` for each object in the level. The camera's Physics2DRaycaster lets the scene's one EventSystem deliver presses, drags and scrolls to objects and to the Backdrop behind them; the overlay canvas still takes input wherever the top bar and side panel are. Each scene binds its navigator and FeedbackAudio as instance overrides. `LevelEditorMenuAuthoring` and `LevelEditorAuthoring` recorded the one-time creation and refuse to run again once their prefabs exist. Scene replacement destroys scene-local systems; no persistent global manager is introduced.
 ## Responsibility boundaries
 
 | Owner | Responsibility |

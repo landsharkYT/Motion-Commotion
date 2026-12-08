@@ -1,7 +1,7 @@
 {
   "passed": true,
   "migratedAssetChecks": 64,
-  "uniqueAssetGuids": 196,
+  "uniqueAssetGuids": 233,
   "buildScenes": [
     "Assets/Scenes/Application/Title.unity",
     "Assets/Scenes/Application/InGame.unity",
@@ -10,5 +10,5 @@
     "Assets/Scenes/Application/LevelEditorMenu.unity"
   ],
   "assemblyCount": 5,
-  "documentationLinks": 397
+  "documentationLinks": 399
 }
