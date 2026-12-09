@@ -15,6 +15,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Application/LevelEditor.unity
     guid: 706c81647c6ff1431a79b2a2e19c20b1
   - enabled: 1
+    path: Assets/Scenes/Application/LevelEditorMenu.unity
+    guid: 994fe52a42cd5e7448e1e3c168027f9b
+  - enabled: 1
     path: Assets/Scenes/Testing/Sandbox.unity
     guid: 1dc948789c6466346ab5fe2592efb2b5
   m_configObjects:
