@@ -232,6 +232,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.LevelEnvironment
   LandingSurface: {fileID: 4652211348575884698}
+  GoalHorizontalPadding: 0.02
+  GoalHeight: 0.1
 --- !u!1 &3057373388145463655
 GameObject:
   m_ObjectHideFlags: 0

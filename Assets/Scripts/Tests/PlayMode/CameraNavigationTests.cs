@@ -34,7 +34,7 @@ namespace MotionCommotion.Tests
         private void FindCamera()
         {
             session=Object.FindAnyObjectByType<MotionCommotionSession>(); session.enabled=false;
-            camera=session.GetComponent<OrbCamera>(); view=session.GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
+            camera=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<OrbCamera>(true); view=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Camera>().Single(x=>x.name=="PhysicsCamera");
         }
         [UnityTearDown] public IEnumerator Teardown()
         {
@@ -50,7 +50,7 @@ namespace MotionCommotion.Tests
         }
         private void Finger(int id,Vector2 p,UnityEngine.InputSystem.TouchPhase phase)=>InputSystem.QueueStateEvent(touch,new TouchState { touchId=id,position=p,phase=phase });
         private void TouchFrame() { InputSystem.Update(); touch.MakeCurrent(); camera.SendMessage("Update"); }
-        private Button Button(string name)=>session.GetComponentsInChildren<Button>(true).Single(x=>x.name==name);
+        private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).Single(x=>x.name==name);
         private void WaitProgram() { var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="2"; session.Program.Commands.Add(wait); session.ProgramChanged(); Assert.That(session.Run(),Is.True); }
         private Vector3 World(Vector2 p)=>view.ScreenToWorldPoint(new Vector3(p.x,p.y,-view.transform.position.z));
         [UnityTest] public IEnumerator MiddleDragUsesThresholdStopsOnReleaseAndKeepsClockAndBall()
@@ -63,12 +63,12 @@ namespace MotionCommotion.Tests
         }
         [UnityTest] public IEnumerator SpaceDragDoesNotSubmitFocusedRunAndIsIgnoredWhileTyping()
         {
-            var wait=new ProgramCommand(CommandKind.Wait); session.Program.Commands.Add(wait); session.GetComponent<BlockWorkspace>().Rebuild(); yield return null;
+            var wait=new ProgramCommand(CommandKind.Wait); session.Program.Commands.Add(wait); session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true).Rebuild(); yield return null;
             EventSystem.current.SetSelectedGameObject(Button("Run").gameObject);
             Pointer(Map,false,true); yield return null; Assert.That(session.State,Is.EqualTo(SessionState.Ready));
             var p=Map; Pointer(p,true,true,true); Pointer(p+Vector2.right*70,true,true,true); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free)); Pointer(p,false);
             session.ResetExperiment(); yield return null;
-            var field=session.GetComponentsInChildren<InputField>().First(x=>x.name=="Input_wait"); field.Select(); field.ActivateInputField(); yield return null;
+            var field=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<InputField>().First(x=>x.name=="Input_wait"); field.Select(); field.ActivateInputField(); yield return null;
             Assert.That(field.isFocused,Is.True); Pointer(p,true,true,true); Pointer(p+Vector2.right*70,true,true,true);
             Assert.That(camera.Mode,Is.EqualTo(CameraMode.Follow)); Pointer(p,false);
         }
@@ -115,9 +115,9 @@ namespace MotionCommotion.Tests
         {
             var p=Map; Assert.That(camera.TryPan(p,p+Vector2.right*80),Is.True); var anchorPoint=p+Vector2.right*30; var anchor=World(anchorPoint);
             camera.TryZoom(anchorPoint,.7f); Assert.That((World(anchorPoint)-anchor).magnitude,Is.LessThan(.001)); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free));
-            float zoom=camera.Zoom; var screen=session.GetComponent<GameplayScreen>(); screen.SetPanels(false,false); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free)); Assert.That(camera.Zoom,Is.EqualTo(zoom));
+            float zoom=camera.Zoom; var screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); screen.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>().SetPanels(false,false); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free)); Assert.That(camera.Zoom,Is.EqualTo(zoom));
             Assert.That(camera.TryPan(new Vector2(Screen.width*.1f,Screen.height*.5f),new Vector2(Screen.width*.1f+30,Screen.height*.5f)),Is.True);
-            screen.SetPanels(true,true); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free)); yield return null;
+            screen.GetComponentInParent<GameplayScene>().GetComponentInChildren<GameplayLayout>().SetPanels(true,true); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Free)); yield return null;
             Assert.That(Button("CenterCamera").GetComponentInChildren<ControlIcon>().Active,Is.False);
         }
         [UnityTest] public IEnumerator RecenterPreservesZoomRunsPausedAndPanInterruptsIt()
@@ -147,9 +147,9 @@ namespace MotionCommotion.Tests
         {
             var p=Map; camera.TryPan(p,p+Vector2.right*50); camera.TryZoom(p,.7f); var position=view.transform.position;
             Button("SettingsOpen").onClick.Invoke(); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); Assert.That(view.transform.position,Is.EqualTo(position));
-            session.GetComponent<GameplayScreen>().CloseModal();
-            var workspace=session.GetComponent<BlockWorkspace>(); var card=session.GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait"); var drag=card.Header.GetComponent<BlockDrag>();
-            workspace.BeginDrag(drag.Payload,drag.Label,new PointerEventData(EventSystem.current) {pointerDrag=drag.gameObject,position=card.Header.position}); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); workspace.EndDrag();
+            session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true).CloseModal();
+            var workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); var card=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Single(x=>x.name=="Palette_Wait"); var drag=card.Header.GetComponent<BlockDrag>();
+            workspace.Gestures.BeginDrag(drag.Payload,new PointerEventData(EventSystem.current) {pointerDrag=drag.gameObject,position=card.Header.position}); Assert.That(camera.TryPan(p,p+Vector2.right*50),Is.False); Assert.That(camera.Recenter(),Is.False); workspace.EndDrag();
             session.ResetExperiment(); Assert.That(camera.Mode,Is.EqualTo(CameraMode.Follow)); Assert.That(camera.Zoom,Is.EqualTo(session.Attempt.Definition.CameraSize)); yield return null;
         }
         [UnityTest] public IEnumerator SandboxFollowsAndCanPanRecenterAndResetLikeGame()

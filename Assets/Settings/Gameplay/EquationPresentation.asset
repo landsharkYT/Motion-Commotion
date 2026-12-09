@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cebc962aca5a178089b3a8e9e680ac15, type: 3}
+  m_Name: EquationPresentation
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.EquationPresentationSettings
+  symbolSize: 16
+  inputSize: 14
+  variableSize: 11
+  editorSymbolSize: 22
+  ink: {r: 0.12, g: 0.14, b: 0.16, a: 1}
+  cardPadding: {x: 6, y: 8}
+  headerSpacing: 2
+  termSpacing: 3
+  inputHeight: 26
+  minimumInputWidth: 36
+  maximumInputWidth: 64
+  inlineInputWidth: 48
+  inputError: {r: 0.65, g: 0.08, b: 0.08, a: 1}
+  invalidCard: {r: 1, g: 0.65, b: 0.64, a: 1}
+  executingCard: {r: 0.65, g: 0.94, b: 0.6, a: 1}
+  snapPreview: {r: 0.15, g: 0.55, b: 0.35, a: 0.35}
+  attachmentHighlight: {r: 0.55, g: 0.9, b: 0.7, a: 1}
+  inputHighlight: {r: 0.2, g: 0.65, b: 0.4, a: 0.3}
+  variableDrag: {r: 1, g: 0.93, b: 0.6, a: 1}
+  velocityColor: {r: 0.72, g: 0.85, b: 0.57, a: 1}
+  accelerationColor: {r: 0.74, g: 0.68, b: 0.96, a: 1}
+  positionColor: {r: 0.98, g: 0.7, b: 0.75, a: 1}
+  forceColor: {r: 0.96, g: 0.84, b: 0.45, a: 1}
+  weightColor: {r: 0.59, g: 0.86, b: 0.8, a: 1}

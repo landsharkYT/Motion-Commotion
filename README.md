@@ -20,21 +20,21 @@ Open `Assets/Scenes/Application/Title.unity` and press Play. Select PLAY, then t
 
 Blocks and Active are independently collapsible left sidebars. Their edge chevrons close them; the world's hamburger menu reopens them. The camera follows the orb. Scroll over the map or use a two-finger pinch to zoom. World execution controls remain accessible when both sidebars close.
 
-Drag Direction, F = ma, and Wait into Active. Edit the inline values. Velocity, Acceleration, Position, and Force each need their own immediately preceding Direction. Compatible equations nest into input sockets. Drag a command back to Blocks to delete it; drag a nested formula back to remove that formula. The Active workspace scrolls vertically; compact cards fit its width.
+Drag equations and Wait into Active. Attach Direction to an equation’s Direction dock, or drop a directed equation into an empty Direction cap. The blue cap and equation move, reorder and delete together. Its unlink control removes only Direction. Edit the inline values; the arrow follows the angle, with 0° right and 90° up. Each directed equation needs its own Direction. Compatible equations nest into input sockets. Drag a command back to Blocks to delete it; drag a nested formula back to remove that formula. The Active workspace scrolls vertically; compact cards fit its width.
 
-Only Wait advances simulation time and performs physics steps. Force applies a single kick using `impulse = force × 0.1 seconds`. The orb starts at 1 kg; editing an equation's mass input changes the actual physical mass and synchronizes the other mass fields. Standalone W = mg changes gravity without a kick; nested W = mg supplies a force value.
+Physics advances continuously after Run, during Wait and after the command queue ends. Wait delays following instructions. The attempt budget defaults to min(5 seconds + 1 second per top-level block, 60 seconds) plus all effective Wait durations; Workspace settings and optional LevelDefinition overrides expose these values in the Inspector. Force applies a single kick using `impulse = force × 0.1 seconds`. The orb starts at 1 kg; editing an equation's mass input changes the actual physical mass and synchronizes the other mass fields. Standalone W = mg changes gravity without a kick; nested W = mg supplies a force value.
 
-Land on the top of any colored target segment to win. Falling below the fixture boundary or finishing the program without landing fails. A kick without a following Wait can therefore fail immediately at t = 0. Failure shows Try again with Retry and Level Select. Success shows Level complete with Level Select and Replay. Retry and Replay retain the program and edited starting configuration; selection reentry starts fresh.
+Reach the forgiving goal region above any colored target segment to win. Any part of the ball overlapping the region counts; a valid Position or Displacement teleport destination wins immediately. Teleport paths alone do not count. Falling below the fixture boundary or reaching the simulation deadline without reaching the goal fails. A kick without Wait applies immediately and the ball continues moving. Reaching the goal on the final allowed step wins. Failure shows Try again with Retry and Level Select. Success shows Level complete with Level Select and Replay. Retry and Replay retain the program and edited starting configuration; selection reentry starts fresh. See the [goal-region contract](docs/design/win-zone-forgiveness.md) for bounds, teleport rules and arrival edge cases.
 
 Settings and Hint pause a running attempt. Settings > Controls opens a scrollable reference with Mouse & Keyboard, Trackpad, and Touch tabs. Back or Escape returns to Settings. See the [menu contract](docs/design/outcome-and-controls-menus.md#exact-ui-copy-proposal). Closing either leaves it paused until Resume. The volume slider remains disabled. Equation pencils appear only in Blocks and open the symbolic equation editor. Rearrange using supported variable/term drags, choose an inverse operation, and use Swap to isolate the output on the left. Confirm adds a reusable level-local variant; Undo and Reset affect only the editor draft. Textures, audio, scoring, progression, and the level editor remain deferred. See the [rearrangement contract](docs/design/equation-rearrangement.md#consolidated-approved-contract) for all 18 forms, new output effects, mass sequencing and time-branch edge cases.
 
-`Assets/Scenes/Testing/Sandbox.unity` exercises the shared interface and mechanics with its primitive test chamber and ordinary program-completion behavior. `LevelEditor.unity` remains an inaccessible placeholder.
+`Assets/Scenes/Testing/Sandbox.unity` exercises the shared interface and mechanics with its primitive test chamber and the same simulation deadline, without a level-failure screen. `LevelEditor.unity` remains an inaccessible placeholder.
 
 ## Change configuration and content
 
-- `Assets/Settings/Gameplay/Workspace.asset` controls physical defaults, maximum actual speed, simulation step, font, and palette definitions.
-- `Assets/Data/Levels/PlaceholderLevel.asset` references the replaceable environment, spawn, camera settings, fall boundary, and conceptual hint.
-- `Assets/Prefabs/Levels/GapFixture.prefab` contains the platforms and landing surface reference.
+- `Assets/Settings/Gameplay/Workspace.asset` controls physical defaults, maximum actual speed, simulation step, simulation budget, font, and palette definitions.
+- `Assets/Data/Levels/PlaceholderLevel.asset` references the replaceable environment, spawn, camera settings, fall boundary, optional simulation-budget override, and conceptual hint.
+- `Assets/Prefabs/Levels/GapFixture.prefab` contains the platforms and landing surface reference. Its LevelEnvironment component exposes Goal Horizontal Padding and Goal Height, with defaults of 0.25 m and 1 m. The green Scene-view outline shows the success region without changing solid collisions.
 - `Assets/Prefabs/Gameplay/Gameplay.prefab` supplies shared mechanics and the player interface.
 - `Assets/Prefabs/UI/BlockCard.prefab` supplies compact block presentation.
 - `Assets/Data/Blocks` contains named command/formula definitions. The player palette shows Direction, the five equations, and Wait.
@@ -43,13 +43,11 @@ The supplied title reference is copied into `Assets/Textures/TitleReference.png`
 
 The [numeric validation contract](docs/design/input-validation.md#approved-implementation-contract) defines decimal editing, per-quantity constraints, and motion clamping. Large valid inputs remain unchanged; reaching the actual-speed cap shows a red warning and play continues. Historical pass 1 kick budgets no longer apply.
 
-## Generate defaults
+## Edit the scenes and UI
 
-The shipped scenes and prefabs are editable Unity assets. **Motion Commotion -> Generate foundation assets** explicitly rebuilds the default assets, including pass 2. It can overwrite customizations. Normal project opening does not run generation.
+The interface is authored in nested prefabs under `Assets/Prefabs/UI`. Controllers live beside their owned views and systems. The [scene ownership guide](docs/architecture/scene-ownership.md) shows both hierarchies, prefab boundaries, and how to assign sound clips and Inspector events.
 
-```sh
-unity command 'editor invoke_menu' --path 'Motion Commotion/Generate foundation assets'
-```
+Fixed UI exists before Play Mode. Changing block stacks and mathematical content instantiate authored templates. Edit source assets rather than temporary runtime instances. Destructive foundation/UI reconstruction commands have been retired so they cannot erase manual authoring.
 
 ## Verify
 
@@ -68,7 +66,7 @@ unity command --detach 'editor invoke_menu' --path 'Motion Commotion/Build Web p
 unity job wait JOB_ID
 npm --prefix Tools ci
 npx --prefix Tools playwright install chromium
-npm --prefix Tools run verify:web
+python3 Tools/verify-all-web.py
 ```
 
 The browser checker starts its own localhost server if none is running. To serve manually, run `python3 Tools/serve-web.py`. Output is `Builds/Web`; checks and screenshots are written under `docs/verification`. The checker uses real mouse/keyboard input and read-only telemetry.
@@ -104,3 +102,5 @@ The [equation actions and block-return pass](docs/verification/reports/standalon
 Camera zoom settings are on the `OrbCamera` component of `Assets/Prefabs/Gameplay/Gameplay.prefab`, under **Player zoom**. Adjust **Allow Zoom**, **Minimum Size**, **Maximum Size**, **Wheel Sensitivity**, and **Pinch Sensitivity**. See the [map zoom contract](docs/design/map-camera-zoom.md).
 
 Camera panning uses middle-button drag or Space plus left-button drag over the map. Touch uses one-finger pan and combined two-finger pan/pinch. The target icon after the trash returns to ball following without changing zoom. Manual panning stays in Free view until Center or Reset. Configure **Player pan and recenter** on the same `OrbCamera` component. See the [navigation contract](docs/design/camera-pan-and-recenter.md#final-approvals-and-implementation-contract).
+
+Script ownership and Inspector configuration: [script guide](docs/architecture/script-ownership.md).

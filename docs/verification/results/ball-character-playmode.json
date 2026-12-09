@@ -1,0 +1,66 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {
+      "detail": "full"
+    },
+    "result": {
+      "status": "completed",
+      "duration": 5.21,
+      "summary": {
+        "total": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.AuthoredLayersShareCoordinatesAndLeavePhysicsUnchanged",
+          "status": "Passed",
+          "duration": 1.1711728,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.HurtRetriggersAndPauseAndMenusFreezeItsRemainingDuration",
+          "status": "Passed",
+          "duration": 1.4944038,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.SupportFlightDescentAndRealImpactSelectTheRightFaces",
+          "status": "Passed",
+          "duration": 0.884562,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.TeleportWinOverridesHurtAndLossStaysHurtOffscreenUntilRetry",
+          "status": "Passed",
+          "duration": 0.9328802,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.WallContactDoesNotCountAsStandingAndVisualTuningDoesNotResizeCollider",
+          "status": "Passed",
+          "duration": 0.6888712,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

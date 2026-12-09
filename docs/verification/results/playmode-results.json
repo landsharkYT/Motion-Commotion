@@ -8,10 +8,10 @@
     },
     "result": {
       "status": "completed",
-      "duration": 51.06,
+      "duration": 113.81,
       "summary": {
-        "total": 68,
-        "passed": 68,
+        "total": 95,
+        "passed": 95,
         "failed": 0,
         "skipped": 0,
         "inconclusive": 0
@@ -20,476 +20,665 @@
         {
           "fullName": "MotionCommotion.Tests.BlockInteractionTests.AllFiveEquationPaletteTilesHaveBlockConnectorsAndSnapIntoActive",
           "status": "Passed",
-          "duration": 1.2662898,
+          "duration": 2.0623445,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockInteractionTests.DroppingAnActiveCommandOnThePaletteDeletesIt",
           "status": "Passed",
-          "duration": 0.6045745,
+          "duration": 0.9575592,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockInteractionTests.ReturningANestedFormulaDeletesOnlyThatFormula",
           "status": "Passed",
-          "duration": 0.6561384,
+          "duration": 1.0913879,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockInteractionTests.TheVisiblePrimaryEquationDragsItsWholeCommand",
           "status": "Passed",
-          "duration": 0.592393,
+          "duration": 0.9313887,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.CollapsedPaletteRetainsSizingSharedMassAndLinkedInputBindings",
           "status": "Passed",
-          "duration": 0.5657521,
+          "duration": 0.9223298,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.CompactPaletteAndDeepLinkedEquationsFitWithoutHorizontalScrolling",
           "status": "Passed",
-          "duration": 0.7004855,
+          "duration": 1.0811075,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.CompatibleInputHighlightsAndNestingCopiesThePaletteTemplate",
           "status": "Passed",
-          "duration": 0.6453139,
+          "duration": 0.9737864,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.EquationsHaveOnlyWhiteCenteredRightHandInputsAndProperNotation",
           "status": "Passed",
-          "duration": 0.5835318,
+          "duration": 0.9104612,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.PaletteDefaultsAreCopiedRepeatedTimeIsLinkedAndMassStaysShared",
           "status": "Passed",
-          "duration": 0.5852716,
+          "duration": 1.1511905,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.BlockPresentationTests.SnapsUnequalBlocksRejectsDistantDropsAndReordersOneCommand",
           "status": "Passed",
-          "duration": 0.675808,
+          "duration": 1.3122787,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.FreeZoomUsesPointerAnchorAndSidebarChangesPreserveMode",
           "status": "Passed",
-          "duration": 0.6221704,
+          "duration": 1.0105119,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.MiddleDragUsesThresholdStopsOnReleaseAndKeepsClockAndBall",
           "status": "Passed",
-          "duration": 0.6871363,
+          "duration": 1.1225813,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.ModalAndDragBlockNavigationAndResetRestoresDefaultFollow",
           "status": "Passed",
-          "duration": 0.55788,
+          "duration": 0.9776361,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.OutsideBallCanBeFocusedAndPanReturnsToNormalBoundsWithoutSnap",
           "status": "Passed",
-          "duration": 0.5544516,
+          "duration": 0.9149527,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.PointerCannotStartInUiOrResumeAcrossBoundaryOrFocusLoss",
           "status": "Passed",
-          "duration": 0.5707363,
+          "duration": 1.0426108,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.RecenterPreservesZoomRunsPausedAndPanInterruptsIt",
           "status": "Passed",
-          "duration": 1.1349008,
+          "duration": 1.5907615,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.ReusedIdsAndUnrenderedBeginsRetainCorrectTouchOwnership",
           "status": "Passed",
-          "duration": 0.5683385,
+          "duration": 0.9064113,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.SandboxFollowsAndCanPanRecenterAndResetLikeGame",
           "status": "Passed",
-          "duration": 1.6400623,
+          "duration": 2.263435,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.SpaceDragDoesNotSubmitFocusedRunAndIsIgnoredWhileTyping",
           "status": "Passed",
-          "duration": 0.562625,
+          "duration": 1.1817421,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraNavigationTests.TouchOriginOwnershipReentryAndCombinedGestureAreStable",
           "status": "Passed",
-          "duration": 0.5986556,
+          "duration": 1.0431844,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.InspectorLimitsBelowLevelDefaultStillFrameBallOnReset",
           "status": "Passed",
-          "duration": 0.5236223,
+          "duration": 0.894275,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.LimitsSidebarReflowResetAndModalsAreRespected",
           "status": "Passed",
-          "duration": 0.5890651,
+          "duration": 1.0907569,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.PausedZoomDoesNotAdvanceSimulationAndOutcomeBlocksZoom",
           "status": "Passed",
-          "duration": 0.5774256,
+          "duration": 0.9262814,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.PinchUsesTwoMapTouchesAndRestartsWithoutJumpAfterLeavingMap",
           "status": "Passed",
-          "duration": 0.5804941,
+          "duration": 1.0219584,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.SandboxZoomUsesSameInputAndResetRestoresItsDefault",
           "status": "Passed",
-          "duration": 0.8618133,
+          "duration": 1.339081,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CameraZoomTests.WheelIsRestrictedToMapAndKeepsPhysicsUnchanged",
           "status": "Passed",
-          "duration": 0.6108951,
+          "duration": 1.0472402,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ContinuousPhysicsTests.ConsecutiveKicksShareInstantAndPausePreservesClockAndDeadline",
+          "status": "Passed",
+          "duration": 0.7614767,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ContinuousPhysicsTests.ForceOnlyChangesVelocityImmediatelyThenMovesWithoutWait",
+          "status": "Passed",
+          "duration": 0.9892429,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ContinuousPhysicsTests.LevelOverrideIsCapturedAtRunAndFinalDeadlineStepCanWin",
+          "status": "Passed",
+          "duration": 2.9574398,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ContinuousPhysicsTests.StationarySandboxExpiresAndResetRestoresEditing",
+          "status": "Passed",
+          "duration": 0.9678798,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ContinuousPhysicsTests.WaitBuffersSecondKickAndDoesNotControlKickDuration",
+          "status": "Passed",
+          "duration": 0.9344096,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.DirectionAttachmentTests.AllDirectedVariantsGetExactlyOneCapAndNestedValuesNeverGetOne",
+          "status": "Passed",
+          "duration": 1.3547332,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.DirectionAttachmentTests.BothOrdersUseDocksAndKeepEquationWidthAndTwoInstructionBudget",
+          "status": "Passed",
+          "duration": 1.3374279,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.DirectionAttachmentTests.CapDragReturnsBothPiecesAndRejectedReplacementPreservesProgram",
+          "status": "Passed",
+          "duration": 0.9406722,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.DirectionAttachmentTests.ReplacementUnlinkAndResetPreserveNestedEquationContent",
+          "status": "Passed",
+          "duration": 1.2267843,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.DirectionAttachmentTests.UnlinkTooltipStaysOnscreenWithBlocksCollapsed",
+          "status": "Passed",
+          "duration": 1.1562035,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.AccelerationRunsAlongsideGravityOnlyDuringWaitAndResetRestoresIt",
           "status": "Passed",
-          "duration": 0.5739369,
+          "duration": 1.0131106,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.InvalidPositionDestinationPausesWithoutChangingLocationAndRequiresReset",
           "status": "Passed",
-          "duration": 0.6092352,
+          "duration": 1.0360892,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.OtherActionsKeepCommandedAccelerationAndZeroAccelerationTurnsItOff",
           "status": "Passed",
-          "duration": 0.6248906,
+          "duration": 0.9802329,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.PositionCanSkipAnObstacleAlongThePathToAClearDestination",
           "status": "Passed",
-          "duration": 0.5859056,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.PositionClearsLandingApproachHistoryFromBeforeTheTeleport",
-          "status": "Passed",
-          "duration": 0.9122452,
+          "duration": 1.0309241,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.PositionUsesFixedOriginPreservesMotionAndDoesNotConsumeFormulaTime",
           "status": "Passed",
-          "duration": 0.5957968,
+          "duration": 1.0125637,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.TeleportToTargetDoesNotWinButFallingOntoItAfterWaitCanWin",
+          "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.PositionWinsAfterAnEarlierPhysicsStepWithoutNeedingApproachHistory",
           "status": "Passed",
-          "duration": 0.935997,
+          "duration": 1.5714355,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.TeleportToTargetWinsImmediatelyAndFallingFromAboveCanAlsoWin",
+          "status": "Passed",
+          "duration": 1.5033892,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionPhysicsTests.VelocityReplacesWholeVectorAndSignedOutputReversesDirection",
           "status": "Passed",
-          "duration": 0.6048517,
+          "duration": 0.9889444,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.BoundsAreForgivingAdjustableAndLeaveSolidColliderUnchanged",
+          "status": "Passed",
+          "duration": 0.8951501,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.FastCrossingWinsBetweenSamplesAndPauseDoesNotEvaluate",
+          "status": "Passed",
+          "duration": 0.9724272,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.InstantWinFramesFollowingBallWithoutChangingZoomOrFreeView",
+          "status": "Passed",
+          "duration": 1.0510778,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.InvalidFollowingInstructionRejectsBeforeAnEarlyTeleportWin",
+          "status": "Passed",
+          "duration": 0.9642975,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.PositionAndDisplacementWinImmediatelyAndSuppressFollowingActions",
+          "status": "Passed",
+          "duration": 1.006863,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.SandboxNeverAwardsGoalOutcomeForTeleportOrRun",
+          "status": "Passed",
+          "duration": 1.6627261,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.SolidDestinationCannotAwardWinAndRestoresPreviousPosition",
+          "status": "Passed",
+          "duration": 0.9802163,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.StartingOverlapWinsOnlyAfterValidRunAndResetDoesNotWin",
+          "status": "Passed",
+          "duration": 1.1043138,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.TeleportPathAcrossGoalDoesNotWinOnLaterPhysicsSteps",
+          "status": "Passed",
+          "duration": 1.0078409,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.MenuTests.ControlsReturnsToSettingsRemembersTabAndPreservesPause",
           "status": "Passed",
-          "duration": 0.6156631,
+          "duration": 1.00788,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.MenuTests.FailureHasLabelledActionsAndRetryKeepsDraftAndPanels",
           "status": "Passed",
-          "duration": 0.6157834,
+          "duration": 1.0288317,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.MenuTests.SuccessPrioritizesLevelSelectAndReplayReturnsReady",
           "status": "Passed",
-          "duration": 0.6235253,
+          "duration": 1.1414922,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.NumericValidationPhysicsTests.AccelerationIsCappedDuringStepAndGlobalSpeedSettingIsRestored",
           "status": "Passed",
-          "duration": 0.5862893,
+          "duration": 0.9015152,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.NumericValidationPhysicsTests.DraftsCommitNormalizeRestoreAndRejectWholePaste",
           "status": "Passed",
-          "duration": 0.627927,
+          "duration": 1.1169497,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.NumericValidationPhysicsTests.InvalidUnusedPaletteDoesNotBlockRunButCannotBePlaced",
           "status": "Passed",
-          "duration": 0.6150069,
+          "duration": 1.1289405,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.NumericValidationPhysicsTests.LargeVelocityAndKickClampImmediatelyPreserveDirectionAndShowWarning",
           "status": "Passed",
-          "duration": 2.7890076,
+          "duration": 3.1747432,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.NumericValidationPhysicsTests.MassAndRepeatedValuesChangeOnlyAfterCommitAndInvalidActiveDraftBlocksRun",
           "status": "Passed",
-          "duration": 0.5989992,
+          "duration": 0.9979437,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.BothOuterTargetColorsCountAsSuccess",
           "status": "Passed",
-          "duration": 0.5587332,
+          "duration": 1.2164667,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.EquationEditButtonsExistOnlyInPaletteAndOpenEditor",
           "status": "Passed",
-          "duration": 0.6195135,
+          "duration": 1.1723762,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.FallEndsBeforeLongWaitAndFinalLandingStepWinsOverExhaustion",
           "status": "Passed",
-          "duration": 0.9455392,
+          "duration": 1.7023816,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.GapHasReachableTopLandingAndStopsRemainingCommands",
           "status": "Passed",
-          "duration": 0.6186137,
+          "duration": 1.0589888,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.PassTwoTests.KickWithoutWaitFailsAtZeroTimeAndRetryRetainsDraft",
+          "fullName": "MotionCommotion.Tests.PassTwoTests.KickWithoutWaitMovesAndLandsAndRetryRetainsDraft",
           "status": "Passed",
-          "duration": 0.5785473,
+          "duration": 0.9897984,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.PassTwoTests.MovementBelowOrAboveGoalRegionDoesNotWin",
+          "status": "Passed",
+          "duration": 1.1655254,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.PanelsReflowWithoutChangingZoomOrPhysics",
           "status": "Passed",
-          "duration": 0.6099768,
+          "duration": 1.3260688,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.SettingsPauseAndCloseNeverAutomaticallyResumes",
           "status": "Passed",
-          "duration": 0.6031257,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.PassTwoTests.SideAndAirContactsDoNotWin",
-          "status": "Passed",
-          "duration": 0.6272808,
+          "duration": 1.1550239,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PassTwoTests.StrictlyPositiveInputsShowApprovedValidationText",
           "status": "Passed",
-          "duration": 1.7913369,
+          "duration": 1.2773475,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.PassTwoTests.UndersideAndExistingReadyContactDoNotWin",
+          "fullName": "MotionCommotion.Tests.PassTwoTests.UndersideOutsideGoalRegionDoesNotWin",
           "status": "Passed",
-          "duration": 0.6770951,
+          "duration": 1.1672212,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.FixedImpulseUsesActualBodyMass",
           "status": "Passed",
-          "duration": 0.67046,
+          "duration": 0.998539,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.InvalidProgramNeverPartiallyExecutes",
           "status": "Passed",
-          "duration": 0.6761329,
+          "duration": 0.9727933,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.OrthogonalKicksCombineBeforeAnyPhysicsStep",
           "status": "Passed",
-          "duration": 0.6815803,
+          "duration": 0.9388117,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.PauseStopsClockAndPhysicsAndResumeDoesNotRepeatKick",
           "status": "Passed",
-          "duration": 0.7642432,
+          "duration": 1.0408651,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.RebuildingWorkspaceLeavesNoActiveOrphanCards",
           "status": "Passed",
-          "duration": 0.6977739,
+          "duration": 1.0770753,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.ResetRestoresRenderedTransformAfterMotion",
           "status": "Passed",
-          "duration": 0.6525093,
+          "duration": 1.0324699,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.SmallPhysicalValuesRemainVisibleInTelemetryAndEditableInputs",
           "status": "Passed",
-          "duration": 0.7054424,
+          "duration": 1.0350864,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.TitleNavigationStartsFreshSessionAndHasNoDeveloperButtons",
           "status": "Passed",
-          "duration": 1.3265147,
+          "duration": 1.9876149,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.UnsafeKickRejectsWholeProgramBeforeGravityChanges",
           "status": "Passed",
-          "duration": 0.6816196,
+          "duration": 1.0053414,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.PhysicsTests.WeightExecutionAndResetRestoreEditedStartingState",
           "status": "Passed",
-          "duration": 0.6775857,
+          "duration": 0.982672,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.AllVariantsFitPaletteAndPureVariantsRejectMainStack",
           "status": "Passed",
-          "duration": 0.8422529,
+          "duration": 1.2820826,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.EditorPausesRunningAttemptAndCloseDoesNotResume",
           "status": "Passed",
-          "duration": 0.7316068,
+          "duration": 0.9760044,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.InverseMoveSwapConfirmCreatesOneReusablePaletteOnlyVariant",
           "status": "Passed",
-          "duration": 1.110419,
+          "duration": 1.5977897,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.LaterInvalidEquationRejectsBeforeMassOrKickAndNestedTimeDrivesWait",
           "status": "Passed",
-          "duration": 0.6971028,
+          "duration": 1.0910125,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.MassGravityDisplacementAndVelocityChangeExecuteWithoutAdvancingTime",
           "status": "Passed",
-          "duration": 0.6798709,
+          "duration": 1.1924841,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementPhysicsTests.PopupEscapeUndoResetAndTimeSelectionUseApprovedStateRules",
           "status": "Passed",
-          "duration": 0.8112333,
+          "duration": 1.3037515,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.ClosingReusedOperationPopupRestoresActiveKeyboardFocus",
+          "status": "Passed",
+          "duration": 1.0630693,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.FeedbackIsSuccessfulOnlyAndSubscriptionsDoNotDuplicate",
+          "status": "Passed",
+          "duration": 1.075016,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.NestedAndWholeBlockRemovalEachEmitOneCue",
+          "status": "Passed",
+          "duration": 1.1501327,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.OpeningSettingsPausesWithoutLayeringPauseAndClickCues",
+          "status": "Passed",
+          "duration": 1.2303946,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.ReenteringGameplayKeepsOneListenerAndFreshSession",
+          "status": "Passed",
+          "duration": 2.5811774,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneAuthoringTests.StaticControlsKeepIdentityAcrossMenuAndTabChanges",
+          "status": "Passed",
+          "duration": 1.1251639,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.WorkspaceOwnershipTests.DisablingWorkspaceCancelsGhostAndDoesNotAddFixedHandlersOnReenable",
+          "status": "Passed",
+          "duration": 0.9322835,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.WorkspaceOwnershipTests.SharedPresentationSettingChangesNewDynamicInputsWithoutChangingFixedText",
+          "status": "Passed",
+          "duration": 1.1335118,
           "message": null,
           "stackTrace": null
         }

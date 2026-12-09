@@ -68,37 +68,37 @@
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/UiFactory.cs",
-      "new": "Assets/Scripts/Runtime/UI/UiFactory.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/UiFactory.cs",
       "guid": "7fb10f81bf90d22efaa58d52a044745e",
       "sha256": "80295f08479567870158d17f0e493d80b8954a4d9161421f1c6a75155c6ba31b"
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/BlockCard.cs",
-      "new": "Assets/Scripts/Runtime/UI/BlockCard.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockCard.cs",
       "guid": "9bd74d37ebbf96350be6dfb940a0a0e8",
       "sha256": "040362ab151ea8e4ba42c9893f188f95cae608bfb467f49cd13e62f2d5f7e5a1"
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/BlockDrag.cs",
-      "new": "Assets/Scripts/Runtime/UI/BlockDrag.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockDrag.cs",
       "guid": "9c793ee50a32b4247bd43b23fcb373ce",
       "sha256": "6e80caab24ec3a866b2f1501b0196ce2b085c49e002d4f5ba291ebd4589bd3b9"
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/BlockWorkspace.cs",
-      "new": "Assets/Scripts/Runtime/UI/BlockWorkspace.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockWorkspace.cs",
       "guid": "f54a82ea914c565b7b9f31d19d05fa84",
       "sha256": "c45f7319f10f5d78bf169807aa0d9383c5559f2e004f27f630813445cc9c38d5"
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/SimulationHUD.cs",
-      "new": "Assets/Scripts/Runtime/UI/SimulationHUD.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/SimulationHUD.cs",
       "guid": "07a0454e426169a4cad1fdf3b9d93bc5",
       "sha256": "5c4473280c72354f9828e7f2d591470f1522015e43faa661c1091be007641037"
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/WorkspaceEditingGate.cs",
-      "new": "Assets/Scripts/Runtime/UI/WorkspaceEditingGate.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/WorkspaceEditingGate.cs",
       "guid": "7b400e431312f8003941732b71673ac1",
       "sha256": "d40f17c90406ec229517fe67fca5d653839ba9260221e71aba36768c096921d4"
     },
@@ -110,7 +110,7 @@
     },
     {
       "old": "Assets/MotionCommotion/Runtime/UI/EquationEditIcon.cs",
-      "new": "Assets/Scripts/Runtime/UI/EquationEditIcon.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/EquationEditIcon.cs",
       "guid": "4c3a9bcfd4b19ecc99e32a1816139fff",
       "sha256": "40fe679b6456642387162f54a86f88ac7b33de68ba12bf0a8ac1f9fe0ec10d5e"
     },

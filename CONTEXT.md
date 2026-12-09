@@ -4,8 +4,26 @@ Motion Commotion is a physics teaching game in which players assemble coding blo
 
 ## Language
 
+**Sound effects**:
+The audio category for interface clicks, block connections and orb reactions, separate from music.
+
+**Music**:
+The audio category for the menu loop and alternating level tracks, separate from sound effects.
+
+**Master volume**:
+The overall listening level applied to both music and sound effects.
+
+**Idle reaction**:
+An occasional orb voice line, alternating between Idle1 and Idle2 after a randomly chosen first line.
+
 **Orb**:
 The gray ball whose motion results from running a block program.
+
+**Orb expression**:
+The character's Neutral, Happy or Hurt face, used to communicate its current state.
+
+**Visual overhang**:
+The part of the character's artwork extending beyond its collision boundary. It does not collide with obstacles.
 
 **Block program**:
 An ordered arrangement of coding blocks that specifies the orb's actions.
@@ -44,7 +62,19 @@ A block based on W = mg that changes ongoing gravity when executed, without appl
 The orb's physical mass, initially 1 kg. Editable mass inputs change this physical property.
 
 **Direction block**:
-A block that specifies the direction of its immediately following Velocity, Acceleration, Position, or Force command. Zero degrees points right and 90 degrees points up.
+A separately draggable block that specifies the direction of one attached Velocity, Acceleration, Position, Force, Displacement or VelocityChange command. Zero degrees points right and 90 degrees points up.
+
+**Direction cap**:
+The blue part of a directed equation assembly that holds its angle and encloses exactly one equation. It does not apply a shared direction to several actions.
+
+**Directed equation assembly**:
+A Direction block attached to one directed equation. Its pieces move and reorder together; deleting the assembly removes both, while unlinking removes only Direction.
+
+**Direction dock**:
+The visible attachment point on a directed equation awaiting its required Direction block.
+
+**Equation dock**:
+The visible attachment point inside an empty Direction cap awaiting one directed equation.
 
 **Wait block**:
 A block that delays program execution for a duration in seconds.
@@ -80,16 +110,19 @@ A team-authored physics puzzle played using the game's mechanics.
 A temporary gap-crossing environment used to exercise the player interface and level outcomes before teammates replace it with an authored puzzle.
 
 **Landing target**:
-The marked destination region for the orb. The entire colored strip is valid; its colors do not award different scores in the current scope.
+The marked destination for the orb. The entire colored strip is valid; its colors do not award different scores in the current scope.
+
+**Goal region**:
+The narrow area matching the visible landing target, with a small contact tolerance. Overlap by the orb's physical circle counts as reaching the goal, regardless of its approach direction. A valid teleport destination can also reach it; decorative overhang does not count.
 
 **Attempt**:
-One execution of a block program toward a level objective. It succeeds on a valid landing and fails if the orb falls out of bounds or the program ends before reaching the target.
+One execution of a block program toward a level objective. It succeeds on reaching the goal region and fails if the orb falls out of bounds or its simulation time budget expires before reaching the target. Finishing the command queue alone does not end an attempt.
 
 **Successful landing**:
-Contact by the orb with the top of the landing target from above. Side or underside contact does not count, and remaining at rest is not required.
+Reaching the goal region. Physical contact, downward motion and remaining at rest are not required. A valid teleport into the region also counts.
 
 **Program completion**:
-Reaching the end of a block program, which freezes simulation time. An attempt that completes without a successful landing fails.
+Reaching the end of a block program’s commands. The attempt can continue simulating afterward.
 
 **Level editor**:
 The authoring tool teammates use within Unity to build levels.
@@ -163,3 +196,13 @@ A formula variant added to Blocks through the equation editor. It remains availa
 
 **Initial-condition value**:
 An initial position or velocity used in a calculation. Calculating such a value does not itself change the orb's current state.
+
+
+**Simulation time budget**:
+The maximum unpaused simulation duration allowed for an attempt. Its allowance grows with the block program and its Wait durations.
+
+**Remaining simulation time**:
+The unused portion of an attempt's simulation time budget. Pausing the attempt preserves it.
+
+**Sound cue**:
+A named presentation event, such as successful block placement or a won attempt, to which optional sound and feedback can be assigned.

@@ -1,5 +1,7 @@
 # Numeric input validation audit
 
+> Timing update: [Continuous physics and Wait](continuous-physics-and-wait.md) supersedes the Wait-only stepping and command-exhaustion termination rules below. Physics runs until a level outcome or the configured simulation deadline; Wait delays subsequent commands.
+
 Status: design approved; implemented and verified with 52 EditMode tests, 43 PlayMode tests, and 27 browser checks. The approved contract below supersedes the baseline audit and rejected proposals.
 
 ## Request

@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 5378063690263878099}
   - component: {fileID: 1371894188995662530}
   - component: {fileID: 6033973527061980433}
+  - component: {fileID: 2436666940724278921}
   m_Layer: 0
   m_Name: EquationEdit
   m_TagString: Untagged
@@ -238,6 +239,20 @@ MonoBehaviour:
   m_EffectColor: {r: 0.6, g: 0.6, b: 0.6, a: 1}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &2436666940724278921
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 366493216171111479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93af6eb6c25cf2f3ea3f11f462838cdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.ButtonFeedback
+  audioFeedback: {fileID: 0}
+  cue: 1
 --- !u!1 &960548773856298574
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,14 +424,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bd74d37ebbf96350be6dfb940a0a0e8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.BlockCard
-  Header: {fileID: 3047672585951169665}
-  Title: {fileID: 1229347527654406258}
-  Remove: {fileID: 6505898272566174482}
-  EquationEdit: {fileID: 5378063690263878099}
-  Body: {fileID: 6352143239384686062}
-  Background: {fileID: 2339543010097547091}
-  Error: {fileID: 2978899916334780469}
-  BaseColor: {r: 0, g: 0, b: 0, a: 0}
+  header: {fileID: 3047672585951169665}
+  title: {fileID: 1229347527654406258}
+  remove: {fileID: 6505898272566174482}
+  equationEdit: {fileID: 5378063690263878099}
+  body: {fileID: 6352143239384686062}
+  background: {fileID: 2339543010097547091}
+  error: {fileID: 2978899916334780469}
 --- !u!1 &2815269223627006606
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,6 +1213,7 @@ GameObject:
   - component: {fileID: 7766946650737722550}
   - component: {fileID: 6505898272566174482}
   - component: {fileID: 9163527550000667878}
+  - component: {fileID: 6136459953138574820}
   m_Layer: 0
   m_Name: Remove
   m_TagString: Untagged
@@ -1329,6 +1344,20 @@ MonoBehaviour:
   m_FlexibleWidth: 0
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &6136459953138574820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7860260816833417314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93af6eb6c25cf2f3ea3f11f462838cdf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.ButtonFeedback
+  audioFeedback: {fileID: 0}
+  cue: 0
 --- !u!1 &8812624905786723001
 GameObject:
   m_ObjectHideFlags: 0
@@ -1395,3 +1424,5 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   Kind: 8
+  Active: 0
+  Angle: 0

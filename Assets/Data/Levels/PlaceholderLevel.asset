@@ -12,16 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8cfd71c3a073c642ea071aca310afdcd, type: 3}
   m_Name: PlaceholderLevel
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.LevelDefinition
-  Environment: {fileID: 2469651162795388216, guid: 1d17980298bcd4599b3790b383a78707, type: 3}
-  Spawn: {x: 0, y: 0}
-  FallY: -6
-  CameraBounds:
+  environment: {fileID: 2469651162795388216, guid: 1d17980298bcd4599b3790b383a78707, type: 3}
+  spawn: {x: 0, y: 0}
+  fallY: -6
+  overrideSimulationBudget: 0
+  simulationBudget:
+    baseSeconds: 5
+    secondsPerBlock: 1
+    maximumObservationSeconds: 60
+  cameraBounds:
     serializedVersion: 2
     x: -12
     y: -8
     width: 36
     height: 22
-  CameraSize: 5
-  CameraOffset: {x: 0, y: 2.5}
-  CameraSmoothing: 0.15
-  Hint: Use an upward kick and allow time to land.
+  cameraSize: 5
+  cameraOffset: {x: 0, y: 2.5}
+  cameraSmoothing: 0.15
+  hint: Use an upward kick and allow time to land.

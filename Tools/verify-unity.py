@@ -55,7 +55,10 @@ def verify(mode, filename):
             (OUT / filename).write_text(json.dumps(response, indent=2) + "\n")
             summary = result.get("summary", {})
             if not response.get("success") or summary.get("total", 0) == 0 or summary.get("failed", 0):
-                raise RuntimeError(response)
+                failures = [{key: item.get(key) for key in ("fullName", "message", "stackTrace")}
+                            for item in result.get("results", []) if item.get("status") == "Failed"]
+                raise RuntimeError({"mode": mode, "summary": summary, "failures": failures,
+                                    "errors": response.get("errors", [])})
             print(f"{mode}: {summary}", flush=True)
             return
         time.sleep(1)
@@ -71,5 +74,19 @@ if __name__ == "__main__":
         time.sleep(1)
     else:
         raise RuntimeError("Unity did not leave Play Mode before verification")
+    refreshed = command("script eval", "--code", 'UnityEditor.AssetDatabase.Refresh(UnityEditor.ImportAssetOptions.ForceUpdate); return "refreshed";')
+    if not refreshed.get("success"):
+        raise RuntimeError(refreshed)
+    time.sleep(2)
+    for _ in range(60):
+        compilation = command("script recompile_status")
+        status = (compilation.get("data") or {}).get("result") or {}
+        if status.get("failed") or status.get("compilationFailed"):
+            raise RuntimeError(compilation)
+        if status.get("status") in ("completed", "up_to_date"):
+            break
+        time.sleep(1)
+    else:
+        raise RuntimeError("Unity compilation did not complete before verification")
     verify("editor", "editmode-results.json")
     verify("playmode", "playmode-results.json")

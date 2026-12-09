@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "baseline": "3d37337",
+  "authoredAssetsChecked": 50,
+  "byteIdenticalAssets": 35,
+  "migratedObjectsChecked": 312,
+  "allowedRetiredFields": [
+    "CommandColor",
+    "BaseColor",
+    "PaletteDefinition.Label"
+  ]
+}

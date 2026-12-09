@@ -1,0 +1,4121 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "var reports=new System.Collections.Generic.List<object>(); foreach(var path in new[]{\"Assets/Scenes/Application/Title.unity\",\"Assets/Scenes/Application/InGame.unity\"}) { var scene=UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path); var nodes=new System.Collections.Generic.List<object>(); var callbacks=new System.Collections.Generic.List<string>(); foreach(var root in scene.GetRootGameObjects()) { foreach(var t in root.GetComponentsInChildren<UnityEngine.Transform>(true)) { var types=new System.Collections.Generic.List<string>(); foreach(var c in t.GetComponents<UnityEngine.Component>()) types.Add(c?c.GetType().Name:\"Missing script\"); nodes.Add(new {path=root.name+\"/\"+UnityEditor.AnimationUtility.CalculateTransformPath(t,root.transform),active=t.gameObject.activeSelf,components=types}); } foreach(var button in root.GetComponentsInChildren<UnityEngine.UI.Button>(true)) for(int i=0;i<button.onClick.GetPersistentEventCount();i++) { var target=button.onClick.GetPersistentTarget(i); callbacks.Add(button.name+\" -> \"+(target?target.GetType().Name:\"MISSING\")+\".\"+button.onClick.GetPersistentMethodName(i)); } } reports.Add(new {scene=scene.name,hierarchy=nodes,navigationCallbacks=callbacks}); } return reports;"
+    },
+    "result": [
+      {
+        "scene": "Title",
+        "hierarchy": [
+          {
+            "path": "Title/",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Title/Systems",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Title/Systems/Navigation",
+            "active": true,
+            "components": [
+              "Transform",
+              "SceneNavigator"
+            ]
+          },
+          {
+            "path": "Title/UI",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "Canvas",
+              "CanvasScaler",
+              "GraphicRaycaster",
+              "TitleScreen"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/TitleView",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/TitleView/LogoFrame",
+            "active": true,
+            "components": [
+              "RectTransform"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/TitleView/LogoFrame/Logo",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "RawImage",
+              "AspectRatioFitter"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/TitleView/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Button",
+              "LayoutElement",
+              "TitleOval",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/TitleView/Play/PlayLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/SelectionBack",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/SelectionBack/SelectionBackLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/SelectionBack/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level1",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level1/Level1Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level2",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level2/Level2Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level2/Lock",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level3",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level3/Level3Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level3/Lock",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level4",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level4/Level4Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level4/Lock",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level5",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level5/Level5Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/Level5/Lock",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/OpenLevelEditorMenu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "Outline",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/OpenLevelEditorMenu/OpenLevelEditorMenuLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Title/UI/Canvas/SelectionView/OpenLevelEditorMenu/Grid",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Title/Input",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Title/Input/EventSystem",
+            "active": true,
+            "components": [
+              "Transform",
+              "EventSystem",
+              "InputSystemUIInputModule"
+            ]
+          },
+          {
+            "path": "Title/Diagnostics",
+            "active": true,
+            "components": [
+              "Transform",
+              "VerificationTelemetry"
+            ]
+          },
+          {
+            "path": "Title/Audio",
+            "active": true,
+            "components": [
+              "Transform",
+              "FeedbackAudio",
+              "AudioListener"
+            ]
+          },
+          {
+            "path": "Title/Audio/UIAudio",
+            "active": true,
+            "components": [
+              "Transform",
+              "AudioSource"
+            ]
+          },
+          {
+            "path": "Title/Audio/GameplayAudio",
+            "active": true,
+            "components": [
+              "Transform",
+              "AudioSource"
+            ]
+          }
+        ],
+        "navigationCallbacks": [
+          "Level1 -> SceneNavigator.OpenDemo",
+          "OpenLevelEditorMenu -> SceneNavigator.OpenLevelEditorMenu"
+        ]
+      },
+      {
+        "scene": "InGame",
+        "hierarchy": [
+          {
+            "path": "Gameplay/",
+            "active": true,
+            "components": [
+              "Transform",
+              "GameplayScene"
+            ]
+          },
+          {
+            "path": "Gameplay/Systems",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/Systems/Session",
+            "active": true,
+            "components": [
+              "Transform",
+              "MotionCommotionSession"
+            ]
+          },
+          {
+            "path": "Gameplay/Systems/Simulation",
+            "active": true,
+            "components": [
+              "Transform",
+              "SimulationController"
+            ]
+          },
+          {
+            "path": "Gameplay/Systems/Attempt",
+            "active": true,
+            "components": [
+              "Transform",
+              "LevelAttempt"
+            ]
+          },
+          {
+            "path": "Gameplay/Systems/Navigation",
+            "active": true,
+            "components": [
+              "Transform",
+              "SceneNavigator"
+            ]
+          },
+          {
+            "path": "Gameplay/World",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/World/GrayBall",
+            "active": true,
+            "components": [
+              "Transform",
+              "MeshFilter",
+              "MeshRenderer",
+              "CircleCollider2D",
+              "Rigidbody2D",
+              "BallBody"
+            ]
+          },
+          {
+            "path": "Gameplay/World/LevelRoot",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/World/HarnessGeometry",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/World/HarnessGeometry/TestFloor",
+            "active": true,
+            "components": [
+              "Transform",
+              "MeshFilter",
+              "MeshRenderer",
+              "BoxCollider2D"
+            ]
+          },
+          {
+            "path": "Gameplay/World/HarnessGeometry/LeftBound",
+            "active": true,
+            "components": [
+              "Transform",
+              "MeshFilter",
+              "MeshRenderer",
+              "BoxCollider2D"
+            ]
+          },
+          {
+            "path": "Gameplay/World/HarnessGeometry/RightBound",
+            "active": true,
+            "components": [
+              "Transform",
+              "MeshFilter",
+              "MeshRenderer",
+              "BoxCollider2D"
+            ]
+          },
+          {
+            "path": "Gameplay/World/HarnessGeometry/TopBound",
+            "active": true,
+            "components": [
+              "Transform",
+              "MeshFilter",
+              "MeshRenderer",
+              "BoxCollider2D"
+            ]
+          },
+          {
+            "path": "Gameplay/Cameras",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/Cameras/PhysicsCamera",
+            "active": true,
+            "components": [
+              "Transform",
+              "Camera",
+              "OrbCamera",
+              "AudioListener",
+              "UniversalAdditionalCameraData"
+            ]
+          },
+          {
+            "path": "Gameplay/Cameras/BackgroundCamera",
+            "active": true,
+            "components": [
+              "Transform",
+              "Camera",
+              "UniversalAdditionalCameraData"
+            ]
+          },
+          {
+            "path": "Gameplay/UI",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "Canvas",
+              "CanvasScaler",
+              "GraphicRaycaster",
+              "UIManager",
+              "UiTemplateScope"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasGroup",
+              "GameplayLayout",
+              "BlockWorkspace"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Separator",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/CollapseBlocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/CollapseBlocks/CollapseBlocksLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/CollapseBlocks/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "ScrollRect"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "RectMask2D"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter",
+              "CanvasGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/DirectionBlocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/EquationBlocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/BlocksPanel/Palette/Viewport/Content/WaitBlocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Separator",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/CollapseActive",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/CollapseActive/CollapseActiveLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/CollapseActive/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/ActivePlay",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/ActivePlay/ActivePlayLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/ActivePlay/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "ScrollRect"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "RectMask2D"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/Program/Viewport/Content",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter",
+              "CanvasGroup",
+              "WorkspaceEditingGate"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/ActivePanel/DropNotice",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "GameplayWarnings"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "HorizontalLayoutGroup",
+              "CameraToolbar",
+              "SimulationHUD"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu/MenuLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Menu/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run/RunLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Run/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Pause",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Pause/PauseLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Pause/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset/ResetLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Reset/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear/ClearLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/Clear/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera/CenterCameraLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/CenterCamera/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/SimulationTimer",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "HorizontalLayoutGroup",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/SimulationTimer/Clock",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/Controls/SimulationTimer/RemainingTime",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen/SettingsOpenLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SettingsOpen/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen/HintOpenLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/HintOpen/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/VisibilityMenu",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "VerticalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/VisibilityMenu/ToggleBlocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/VisibilityMenu/ToggleBlocks/ToggleBlocksLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/VisibilityMenu/ToggleActive",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/VisibilityMenu/ToggleActive/ToggleActiveLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/RuntimeError",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/WorldHUD/SpeedWarning",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/GameplayContent/DragLayer",
+            "active": true,
+            "components": [
+              "RectTransform"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals",
+            "active": true,
+            "components": [
+              "RectTransform"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "SettingsPanel"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Close",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Close/CloseLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Close/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Speaker",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Volume",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "Slider"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Volume/Track",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/Volume/Thumb",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/ReturnTitle",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/ReturnTitle/ReturnTitleLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/ControlsOpen",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/SettingsModal/Body/ControlsOpen/ControlsOpenLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "HintPanel"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body/Close",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body/Close/CloseLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body/Close/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/HintModal/Body/HintContent",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "OutcomePanel"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/OutcomeActions",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/OutcomeActions/Retry",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/OutcomeActions/Retry/RetryLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/OutcomeActions/LevelSelect",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/OutcomeModal/Body/OutcomeActions/LevelSelect/LevelSelectLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "ControlsReference"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ControlsBack",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ControlsBack/ControlsBackLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "HorizontalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab0",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab0/ControlsTab0Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab1",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab1/ControlsTab1Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab2",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/Tabs/ControlsTab2/ControlsTab2Label",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "ScrollRect"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "RectMask2D"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Blocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Add block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Add block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Add block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reorder",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reorder/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reorder/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Remove block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Remove block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Remove block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Nest equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Nest equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Nest equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit number",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit number/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit number/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Apply edit",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Apply edit/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Apply edit/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Cancel edit",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Cancel edit/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Cancel edit/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Edit equation/PencilWithSparkles",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "EquationEditIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Rearrange",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Rearrange/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Rearrange/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Swap sides",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Swap sides/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Swap sides/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Swap sides/Swap",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Map only",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Map only/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Map only/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pan",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pan/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pan/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Zoom",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Zoom/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Zoom/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Center camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Center camera/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Center camera/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Center camera/Center",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Playback & menus",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Run",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Run/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Run/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Run/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pause / resume",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pause / resume/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pause / resume/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pause / resume/Pause",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Pause / resume/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reset attempt",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reset attempt/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reset attempt/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Reset attempt/Reset",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Clear program",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Clear program/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Clear program/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Clear program/Clear",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Hide panel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Hide panel/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Hide panel/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Hide panel/Chevron",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Show panels",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Show panels/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Show panels/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Show panels/Menu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Select button",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Select button/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Select button/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Activate button",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Activate button/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Activate button/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Back / close",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Back / close/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/MouseKeyboardPage/Back / close/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Blocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Add block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Add block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Add block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reorder",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reorder/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reorder/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Remove block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Remove block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Remove block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Nest equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Nest equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Nest equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit number",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit number/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit number/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Apply edit",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Apply edit/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Apply edit/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Cancel edit",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Cancel edit/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Cancel edit/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Edit equation/PencilWithSparkles",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "EquationEditIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Rearrange",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Rearrange/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Rearrange/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Swap sides",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Swap sides/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Swap sides/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Swap sides/Swap",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Map only",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Map only/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Map only/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pan",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pan/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pan/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Zoom",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Zoom/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Zoom/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Center camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Center camera/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Center camera/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Center camera/Center",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Playback & menus",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Run",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Run/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Run/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Run/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pause / resume",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pause / resume/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pause / resume/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pause / resume/Pause",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Pause / resume/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reset attempt",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reset attempt/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reset attempt/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Reset attempt/Reset",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Clear program",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Clear program/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Clear program/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Clear program/Clear",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Hide panel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Hide panel/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Hide panel/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Hide panel/Chevron",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Show panels",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Show panels/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Show panels/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Show panels/Menu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Select button",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Select button/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Select button/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Activate button",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Activate button/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Activate button/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Back / close",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Back / close/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TrackpadPage/Back / close/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Blocks",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Add block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Add block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Add block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reorder",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reorder/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reorder/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Remove block",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Remove block/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Remove block/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Nest equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Nest equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Nest equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit number",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit number/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit number/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Apply edit",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Apply edit/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Apply edit/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit equation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit equation/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit equation/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Edit equation/PencilWithSparkles",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "EquationEditIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Rearrange",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Rearrange/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Rearrange/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Swap sides",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Swap sides/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Swap sides/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Swap sides/Swap",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Map only",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Map only/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Map only/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Zoom",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Zoom/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Zoom/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan + zoom",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan + zoom/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pan + zoom/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Center camera",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Center camera/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Center camera/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Center camera/Center",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Playback & menus",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Run",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Run/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Run/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Run/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pause / resume",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pause / resume/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pause / resume/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pause / resume/Pause",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Pause / resume/Play",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reset attempt",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reset attempt/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reset attempt/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Reset attempt/Reset",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Clear program",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Clear program/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Clear program/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Clear program/Clear",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Hide panel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Hide panel/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Hide panel/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Hide panel/Chevron",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Show panels",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "LayoutElement"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Show panels/Action",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Show panels/Input",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/Viewport/TouchPage/Show panels/Menu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/VerticalScrollbar",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Scrollbar"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/ControlsModal/Body/ReferenceScroll/VerticalScrollbar/Handle",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "EquationEditor"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/Heading",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/Close",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/Close/CloseLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/Close/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "HorizontalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/SwapSides",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/SwapSides/SwapSidesLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/SwapSides/Icon",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "ControlIcon"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/Undo",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/Undo/UndoLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/ResetEquation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorToolbar/ResetEquation/ResetEquationLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EquationScroll",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "ScrollRect"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EquationScroll/Viewport",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "RectMask2D"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EquationScroll/Viewport/Content",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "VerticalLayoutGroup",
+              "ContentSizeFitter"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/TimeChoices",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "HorizontalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/TimeChoices/EarlierTime",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/TimeChoices/EarlierTime/EarlierTimeLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/TimeChoices/LaterTime",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/TimeChoices/LaterTime/LaterTimeLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/EditorFeedback",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/ConfirmEquation",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/Body/ConfirmEquation/ConfirmEquationLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield",
+            "active": false,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "VerticalLayoutGroup"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Divide",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Divide/Operation_DivideLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Subtract",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Subtract/Operation_SubtractLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Add",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Add/Operation_AddLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Multiply",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Image",
+              "Button",
+              "LayoutElement",
+              "ButtonFeedback"
+            ]
+          },
+          {
+            "path": "Gameplay/UI/Canvas/Modals/EquationEditorModal/OperationShield/OperationMenu/Operation_Multiply/Operation_MultiplyLabel",
+            "active": true,
+            "components": [
+              "RectTransform",
+              "CanvasRenderer",
+              "Text"
+            ]
+          },
+          {
+            "path": "Gameplay/Input",
+            "active": true,
+            "components": [
+              "Transform"
+            ]
+          },
+          {
+            "path": "Gameplay/Input/EventSystem",
+            "active": true,
+            "components": [
+              "Transform",
+              "EventSystem",
+              "InputSystemUIInputModule"
+            ]
+          },
+          {
+            "path": "Gameplay/Diagnostics",
+            "active": true,
+            "components": [
+              "Transform",
+              "VerificationTelemetry"
+            ]
+          },
+          {
+            "path": "Gameplay/Audio",
+            "active": true,
+            "components": [
+              "Transform",
+              "FeedbackAudio"
+            ]
+          },
+          {
+            "path": "Gameplay/Audio/UIAudio",
+            "active": true,
+            "components": [
+              "Transform",
+              "AudioSource"
+            ]
+          },
+          {
+            "path": "Gameplay/Audio/GameplayAudio",
+            "active": true,
+            "components": [
+              "Transform",
+              "AudioSource"
+            ]
+          }
+        ],
+        "navigationCallbacks": []
+      }
+    ],
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

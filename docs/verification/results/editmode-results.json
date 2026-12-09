@@ -8,10 +8,10 @@
     },
     "result": {
       "status": "completed",
-      "duration": 1.02,
+      "duration": 1.67,
       "summary": {
-        "total": 85,
-        "passed": 85,
+        "total": 116,
+        "passed": 116,
         "failed": 0,
         "skipped": 0,
         "inconclusive": 0
@@ -20,595 +20,812 @@
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CatalogCalculatesPhysicalQuantities(AverageVelocity,3)",
           "status": "Passed",
-          "duration": 0.0200755,
+          "duration": 0.0210621,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CatalogCalculatesPhysicalQuantities(AverageAcceleration,3)",
           "status": "Passed",
-          "duration": 0.0002122,
+          "duration": 0.0002741,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CatalogCalculatesPhysicalQuantities(MotionPosition,16)",
           "status": "Passed",
-          "duration": 0.0001218,
+          "duration": 0.0001568,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CatalogCalculatesPhysicalQuantities(Force,20)",
           "status": "Passed",
-          "duration": 0.0001072,
+          "duration": 0.0001009,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CatalogCalculatesPhysicalQuantities(Weight,19.62d)",
           "status": "Passed",
-          "duration": 8.4e-05,
+          "duration": 8.63e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.CommandsCompileToIndependentSnapshot",
           "status": "Passed",
-          "duration": 0.002218,
+          "duration": 0.0031011,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.DivisionIntervalsMustBePositive(\"0\")",
           "status": "Passed",
-          "duration": 0.0061092,
+          "duration": 0.0038394,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.DivisionIntervalsMustBePositive(\"-1\")",
           "status": "Passed",
-          "duration": 0.0001737,
+          "duration": 0.0001415,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.EveryForceRequiresItsOwnAdjacentDirection",
           "status": "Passed",
-          "duration": 0.0008989,
+          "duration": 0.0008576,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.ExtremeFiniteKickIsRejectedWithoutDiscardingDraft",
           "status": "Passed",
-          "duration": 0.0010632,
+          "duration": 0.0011949,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.GameplayPrefabHasPersistentUiInputReferences",
           "status": "Passed",
-          "duration": 0.0139074,
+          "duration": 0.0527942,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.GravityAndCumulativeWaitsRespectOperationalLimits",
           "status": "Passed",
-          "duration": 0.000423,
+          "duration": 0.000781,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidNumericDraftsArePreserved(\"\")",
           "status": "Passed",
-          "duration": 0.0002692,
+          "duration": 0.0004866,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidNumericDraftsArePreserved(\"NaN\")",
           "status": "Passed",
-          "duration": 7.32e-05,
+          "duration": 0.0001258,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidNumericDraftsArePreserved(\"Infinity\")",
           "status": "Passed",
-          "duration": 7.15e-05,
+          "duration": 0.0001033,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidNumericDraftsArePreserved(\"abc\")",
           "status": "Passed",
-          "duration": 6.24e-05,
+          "duration": 0.0001088,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidNumericDraftsArePreserved(\"1e999\")",
           "status": "Passed",
-          "duration": 5.99e-05,
+          "duration": 9.07e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.InvalidQuantitiesAndCyclesAreRejected",
           "status": "Passed",
-          "duration": 0.000409,
+          "duration": 0.0006277,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.KicksShareTimestampAndWaitsAdvanceTime",
           "status": "Passed",
-          "duration": 0.0015389,
+          "duration": 0.0030551,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.LargeAndRepeatedKicksAreAllowedForRuntimeClamping",
           "status": "Passed",
-          "duration": 0.0003013,
+          "duration": 0.0005078,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.NestedAccelerationFeedsForceWithoutChangingSource",
           "status": "Passed",
-          "duration": 0.0001867,
+          "duration": 0.0003064,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.PrefabsAndSceneInventoryExist",
           "status": "Passed",
-          "duration": 0.0017283,
+          "duration": 0.0043787,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.WaitsRoundUpWithoutEarlyExecution(\"0\",0)",
           "status": "Passed",
-          "duration": 0.0003305,
+          "duration": 0.0004577,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.WaitsRoundUpWithoutEarlyExecution(\"0.001\",1)",
           "status": "Passed",
-          "duration": 4.29e-05,
+          "duration": 6.84e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.WaitsRoundUpWithoutEarlyExecution(\"0.03\",2)",
           "status": "Passed",
-          "duration": 4.41e-05,
+          "duration": 4.24e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.CoreTests.WaitsRoundUpWithoutEarlyExecution(\"1\",50)",
           "status": "Passed",
-          "duration": 2.91e-05,
+          "duration": 3.65e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.DirectionIsConsumedByEachDirectedEquation",
           "status": "Passed",
-          "duration": 0.0015611,
+          "duration": 0.0009027,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationActionsCompileWithFreshDirectionAndDoNotAdvanceTime(Velocity,Velocity,3)",
           "status": "Passed",
-          "duration": 0.0025151,
+          "duration": 0.0024874,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationActionsCompileWithFreshDirectionAndDoNotAdvanceTime(Acceleration,Acceleration,3)",
           "status": "Passed",
-          "duration": 0.000234,
+          "duration": 0.0002094,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationActionsCompileWithFreshDirectionAndDoNotAdvanceTime(Position,Position,16)",
           "status": "Passed",
-          "duration": 0.0001501,
+          "duration": 0.0001677,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationOutputsRetainTheirSigns(Velocity,\"-12\",-3)",
           "status": "Passed",
-          "duration": 0.0011641,
+          "duration": 0.0010406,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationOutputsRetainTheirSigns(Acceleration,\"-6\",-3)",
           "status": "Passed",
-          "duration": 0.0002756,
+          "duration": 0.0001442,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationOutputsRetainTheirSigns(Position,\"-100\",-86)",
           "status": "Passed",
-          "duration": 0.0002305,
+          "duration": 9.97e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationsValidateRangesBeforeAnyCommandExecutes(Velocity)",
           "status": "Passed",
-          "duration": 0.0009949,
+          "duration": 0.0007936,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationsValidateRangesBeforeAnyCommandExecutes(Acceleration)",
           "status": "Passed",
-          "duration": 0.0001832,
+          "duration": 0.0001704,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.EquationActionTests.NewEquationsValidateRangesBeforeAnyCommandExecutes(Position)",
           "status": "Passed",
-          "duration": 0.0001316,
+          "duration": 0.0001489,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.AbsurdValuesAreAllowedButSignsAndDivisorsAreValidated",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(4.25d,0,True)",
           "status": "Passed",
-          "duration": 0.0023852,
+          "duration": 0.0017289,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(4.249d,0,False)",
           "status": "Passed",
-          "duration": 0.0004822,
+          "duration": 9.27e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"-\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(8,1,True)",
           "status": "Passed",
-          "duration": 0.0001354,
+          "duration": 6.84e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\".\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(8,1.001d,False)",
           "status": "Passed",
-          "duration": 0.0001037,
+          "duration": 9.12e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1e3\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(11.75d,0,True)",
           "status": "Passed",
-          "duration": 0.0001756,
+          "duration": 6.33e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\" 3\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.CircleOverlapUsesRealEdgesAndRoundedCorners(4.3d,0.95d,False)",
           "status": "Passed",
-          "duration": 9.8e-05,
+          "duration": 7.39e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"3 \")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.StoppingDuringAnActionSuppressesLaterInstantCommandsAndClockSteps",
           "status": "Passed",
-          "duration": 0.0001311,
+          "duration": 0.0007519,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"+3\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(3,0,13,0,True)",
           "status": "Passed",
-          "duration": 9.9e-05,
+          "duration": 0.0009779,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1,000\")",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(13,0,3,0,True)",
           "status": "Passed",
-          "duration": 9.71e-05,
+          "duration": 7.16e-05,
           "message": null,
           "stackTrace": null
         },
         {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"3kg\")",
-          "status": "Passed",
-          "duration": 0.0001413,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1.0001\")",
-          "status": "Passed",
-          "duration": 0.0002002,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1000001\")",
-          "status": "Passed",
-          "duration": 0.0001913,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\".5\",\"0.5\")",
-          "status": "Passed",
-          "duration": 0.0023255,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"5.\",\"5\")",
-          "status": "Passed",
-          "duration": 0.0001063,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"0005.120\",\"5.12\")",
-          "status": "Passed",
-          "duration": 0.0001003,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"-0\",\"0\")",
-          "status": "Passed",
-          "duration": 0.000101,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"-2\",\"0\",\"3\",\"2\",\"Time cannot be negative.\")",
-          "status": "Passed",
-          "duration": 0.0022457,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"2\",\"0\",\"2\",\"-2\",\"No real time.\")",
-          "status": "Passed",
-          "duration": 0.0024881,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"4\",\"0\",\"0\",\"0\",\"Target cannot be reached.\")",
-          "status": "Passed",
-          "duration": 0.0001876,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"0\",\"0\",\"0\",\"0\",\"Time is undetermined.\")",
-          "status": "Passed",
-          "duration": 0.0004103,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"-1\",\"0\",\"2\",\"2\",\"Time cannot be negative.\")",
-          "status": "Passed",
-          "duration": 0.0001847,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.CatalogHasEighteenUniqueCuratedVariants",
-          "status": "Passed",
-          "duration": 0.0097877,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,3,-2,2,1,2)",
-          "status": "Passed",
-          "duration": 0.0005042,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,2,-2,1,1,1)",
-          "status": "Passed",
-          "duration": 0.0001071,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,0,2,1,-1,1)",
-          "status": "Passed",
-          "duration": 0.0001329,
-          "message": null,
-          "stackTrace": null
-        },
-        {
-          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,2,-2,0,0,2)",
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(8,2,8,-2,True)",
           "status": "Passed",
           "duration": 5.44e-05,
           "message": null,
           "stackTrace": null
         },
         {
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(3,1.01d,13,1.01d,False)",
+          "status": "Passed",
+          "duration": 0.0002559,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(4.3d,0.95d,4.3d,2,False)",
+          "status": "Passed",
+          "duration": 6.55e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalAreaTests.SweptCircleFindsCrossingsWithoutCornerFalsePositives(3,0,3,0,False)",
+          "status": "Passed",
+          "duration": 7.4e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.AbsurdValuesAreAllowedButSignsAndDivisorsAreValidated",
+          "status": "Passed",
+          "duration": 0.0009132,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"\")",
+          "status": "Passed",
+          "duration": 0.0004586,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"-\")",
+          "status": "Passed",
+          "duration": 7.69e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\".\")",
+          "status": "Passed",
+          "duration": 5.18e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1e3\")",
+          "status": "Passed",
+          "duration": 5.12e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\" 3\")",
+          "status": "Passed",
+          "duration": 4.56e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"3 \")",
+          "status": "Passed",
+          "duration": 4.06e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"+3\")",
+          "status": "Passed",
+          "duration": 4.64e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1,000\")",
+          "status": "Passed",
+          "duration": 4.46e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"3kg\")",
+          "status": "Passed",
+          "duration": 5.51e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1.0001\")",
+          "status": "Passed",
+          "duration": 4.36e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.InvalidLiteralCannotCrossDomainBoundary(\"1000001\")",
+          "status": "Passed",
+          "duration": 4.91e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\".5\",\"0.5\")",
+          "status": "Passed",
+          "duration": 0.0014569,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"5.\",\"5\")",
+          "status": "Passed",
+          "duration": 5.72e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"0005.120\",\"5.12\")",
+          "status": "Passed",
+          "duration": 3.34e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.NumericValidationTests.OrdinaryDecimalsNormalizeWithoutRoundingArithmetic(\"-0\",\"0\")",
+          "status": "Passed",
+          "duration": 2.67e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ProgramEditingTests.AtomicMoveAndDeleteNeverSplitAnAssembly",
+          "status": "Passed",
+          "duration": 0.0046714,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ProgramEditingTests.BothAssemblyOrdersKeepTwoInstructionsAndTheOriginalBudget",
+          "status": "Passed",
+          "duration": 0.0021993,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ProgramEditingTests.FilledSlotsRejectAnotherEquationOrAnAssemblyDonation",
+          "status": "Passed",
+          "duration": 0.0006018,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ProgramEditingTests.LegacyPairsUpgradeButUnboundNeighboursDoNotBecomeAttached",
+          "status": "Passed",
+          "duration": 0.0008261,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ProgramEditingTests.ReplacementAndUnlinkKeepEquationAndItsNestedValues",
+          "status": "Passed",
+          "duration": 0.0007125,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"-2\",\"0\",\"3\",\"2\",\"Time cannot be negative.\")",
+          "status": "Passed",
+          "duration": 0.0017486,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"2\",\"0\",\"2\",\"-2\",\"No real time.\")",
+          "status": "Passed",
+          "duration": 0.0004319,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"4\",\"0\",\"0\",\"0\",\"Target cannot be reached.\")",
+          "status": "Passed",
+          "duration": 0.0001626,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"0\",\"0\",\"0\",\"0\",\"Time is undetermined.\")",
+          "status": "Passed",
+          "duration": 0.0001528,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.BothTimeBranchesRejectTheirOwnInvalidInputs(\"-1\",\"0\",\"2\",\"2\",\"Time cannot be negative.\")",
+          "status": "Passed",
+          "duration": 0.0001275,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.CatalogHasEighteenUniqueCuratedVariants",
+          "status": "Passed",
+          "duration": 0.0122935,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,3,-2,2,1,2)",
+          "status": "Passed",
+          "duration": 0.0003369,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,2,-2,1,1,1)",
+          "status": "Passed",
+          "duration": 5.26e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,0,2,1,-1,1)",
+          "status": "Passed",
+          "duration": 3.87e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,2,-2,0,0,2)",
+          "status": "Passed",
+          "duration": 3.06e-05,
+          "message": null,
+          "stackTrace": null
+        },
+        {
           "fullName": "MotionCommotion.Tests.RearrangementTests.ChronologicalRootsDoNotDependOnAccelerationSign(0,-3,2,-2,1,2)",
           "status": "Passed",
-          "duration": 6.19e-05,
+          "duration": 3.66e-05,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.CompilationCarriesMassAndRejectsInvalidLaterCommandsWithoutMutatingDraft",
           "status": "Passed",
-          "duration": 0.0007206,
+          "duration": 0.0008437,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.ForceDraftRequiresInverseMoveThenSwapAndSupportsUndoReset",
           "status": "Passed",
-          "duration": 0.0011116,
+          "duration": 0.0011793,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.MotionTermAndFactorPathsReachAllThreeNewNonTimeOutputs",
           "status": "Passed",
-          "duration": 0.0020743,
+          "duration": 0.0011737,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.MotionTimeNeedsSelectionAndPreservesItThroughUndoButNotSwap",
           "status": "Passed",
-          "duration": 0.0010786,
+          "duration": 0.0009974,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NestedMassIsPureAndCopyPreservesVariantIdentityAndIndependentInputs",
           "status": "Passed",
-          "duration": 0.0006324,
+          "duration": 0.0006668,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(Displacement,12)",
           "status": "Passed",
-          "duration": 0.0004076,
+          "duration": 0.0005151,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(VelocityTime,4)",
           "status": "Passed",
-          "duration": 0.0003143,
+          "duration": 0.0002566,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(VelocityChange,6)",
           "status": "Passed",
-          "duration": 0.0002045,
+          "duration": 0.0002056,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(AccelerationTime,2)",
           "status": "Passed",
-          "duration": 0.0001557,
+          "duration": 0.0001983,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(ForceMass,1)",
           "status": "Passed",
-          "duration": 0.0002754,
+          "duration": 0.0001404,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(ForceAcceleration,10)",
           "status": "Passed",
-          "duration": 0.0001552,
+          "duration": 0.0001793,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(WeightMass,1)",
           "status": "Passed",
-          "duration": 0.0003397,
+          "duration": 0.0001822,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(Gravity,9.81d)",
           "status": "Passed",
-          "duration": 0.0003883,
+          "duration": 0.0001775,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(InitialPosition,2)",
           "status": "Passed",
-          "duration": 0.0003226,
+          "duration": 0.0001804,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(InitialVelocity,3)",
           "status": "Passed",
-          "duration": 0.0003354,
+          "duration": 0.0001978,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(MotionAcceleration,4)",
           "status": "Passed",
-          "duration": 0.0002294,
+          "duration": 0.0001663,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.NewFormsEvaluateTheirDeclaredDefaults(LaterTime,2)",
           "status": "Passed",
-          "duration": 0.0006179,
+          "duration": 0.0001106,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.RearrangedDenominatorsAndMassBoundsRejectUndefinedOrUnsupportedValues",
           "status": "Passed",
-          "duration": 0.0013093,
+          "duration": 0.0015956,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.StableRootsRetainSmallSolutionAndDoNotRoundCoefficientsToZero",
           "status": "Passed",
-          "duration": 0.0012843,
+          "duration": 0.0020567,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.SymbolicCreationCanUseDefaultsWhenSharedStartingMassIsInvalid",
           "status": "Passed",
-          "duration": 0.0009838,
+          "duration": 0.0012539,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.TimeHandlesLinearStationaryMissingAndInvalidBranches",
           "status": "Passed",
-          "duration": 0.0012168,
+          "duration": 0.0013674,
           "message": null,
           "stackTrace": null
         },
         {
           "fullName": "MotionCommotion.Tests.RearrangementTests.ZeroRepeatedLinearAndOutOfRangeTimesPreserveBranchIdentity",
           "status": "Passed",
-          "duration": 0.0008618,
+          "duration": 0.0009899,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.AuthoredSceneOverridesRemainLiveWithTheirOriginalValues(\"InGame\",61,2)",
+          "status": "Passed",
+          "duration": 0.0878092,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.AuthoredSceneOverridesRemainLiveWithTheirOriginalValues(\"Sandbox\",54,2)",
+          "status": "Passed",
+          "duration": 0.0467066,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.ControllersHaveMeaningfulOwnersAndCompleteComposition",
+          "status": "Passed",
+          "duration": 0.0254396,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.FixedControlsAndAllReferencePagesExistBeforePlay",
+          "status": "Passed",
+          "duration": 0.0223084,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.FixedSectionsUseAuthoredNestedPrefabsAndAudioStartsSilent",
+          "status": "Passed",
+          "duration": 0.0373217,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.SerializedDependenciesSurvivePrefabExtraction",
+          "status": "Passed",
+          "duration": 0.0372608,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SceneOwnershipTests.TitleUsesLocalViewNavigationAndAudioOwners",
+          "status": "Passed",
+          "duration": 0.0368727,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ScriptOwnershipTests.AuthoringReferencesAreSerializedPrivatelyAndSessionFeedbackIsReadOnly",
+          "status": "Passed",
+          "duration": 0.0013512,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ScriptOwnershipTests.DynamicHandlersDoNotAdvertiseRuntimeDomainObjectsAsInspectorSettings",
+          "status": "Passed",
+          "duration": 0.0005607,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.ScriptOwnershipTests.FixedDropHandlersAreAuthoredAndBoundToTheirWorkspace",
+          "status": "Passed",
+          "duration": 0.0281401,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SimulationTimeBudgetTests.CountAndWaitAllowanceAreIndependentAndObservationIsCapped",
+          "status": "Passed",
+          "duration": 0.000782,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SimulationTimeBudgetTests.InvalidSettingsAreRejectedAndBudgetAllowsAtLeastOneStep",
+          "status": "Passed",
+          "duration": 0.0006508,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.SimulationTimeBudgetTests.WaitRoundingAndNestedValuesDoNotInflateBlockCount",
+          "status": "Passed",
+          "duration": 0.0004701,
           "message": null,
           "stackTrace": null
         }

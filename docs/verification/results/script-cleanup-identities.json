@@ -1,0 +1,430 @@
+{
+  "baseline": "3d37337",
+  "scripts": [
+    {
+      "old": "Assets/Scripts/Core/EquationDraft.cs",
+      "new": "Assets/Scripts/Core/EquationDraft.cs",
+      "guid": "b3e58f988a80ff1699972c1b20ebeca6"
+    },
+    {
+      "old": "Assets/Scripts/Core/FormulaNotation.cs",
+      "new": "Assets/Scripts/Core/FormulaNotation.cs",
+      "guid": "6ec3c81273acfa8ba82630a16e1f2250"
+    },
+    {
+      "old": "Assets/Scripts/Core/FormulaVariants.cs",
+      "new": "Assets/Scripts/Core/FormulaVariants.cs",
+      "guid": "9bae2746f3fc77e94ba4ae4fbce662a6"
+    },
+    {
+      "old": "Assets/Scripts/Core/Formulas.cs",
+      "new": "Assets/Scripts/Core/Formulas.cs",
+      "guid": "a28788e43840a2ad19d4904964cb9e4e"
+    },
+    {
+      "old": "Assets/Scripts/Core/GoalArea.cs",
+      "new": "Assets/Scripts/Core/GoalArea.cs",
+      "guid": "bad01348fe1fd2b5f9e2426e1e9dbd07"
+    },
+    {
+      "old": "Assets/Scripts/Core/NumericRules.cs",
+      "new": "Assets/Scripts/Core/NumericRules.cs",
+      "guid": "c5a91be9f87f30a828f3c7a660cd785e"
+    },
+    {
+      "old": "Assets/Scripts/Core/PhysicsLimits.cs",
+      "new": "Assets/Scripts/Core/PhysicsLimits.cs",
+      "guid": "958382adf12b8c94c911441e0be8f66a"
+    },
+    {
+      "old": "Assets/Scripts/Core/ProgramEditing.cs",
+      "new": "Assets/Scripts/Core/ProgramEditing.cs",
+      "guid": "5d5361e06a12067d88d9d9e7de30ac56"
+    },
+    {
+      "old": "Assets/Scripts/Core/ProgramRunner.cs",
+      "new": "Assets/Scripts/Core/ProgramRunner.cs",
+      "guid": "cac52139be2456eb1919bc0a61039f30"
+    },
+    {
+      "old": "Assets/Scripts/Core/Programs.cs",
+      "new": "Assets/Scripts/Core/Programs.cs",
+      "guid": "9fbff02094399e69c9dd05a608923e0a"
+    },
+    {
+      "old": "Assets/Scripts/Core/SimulationTimeBudget.cs",
+      "new": "Assets/Scripts/Core/SimulationTimeBudget.cs",
+      "guid": "f3f3c5760d9c29f16b165cbde3a3cedb"
+    },
+    {
+      "old": "Assets/Scripts/Editor/FoundationAssets.cs",
+      "new": "Assets/Scripts/Editor/FoundationAssets.cs",
+      "guid": "349a0b9fd1f3005c7aba281a13895c8c"
+    },
+    {
+      "old": "Assets/Scripts/Editor/SceneHierarchyMigration.cs",
+      "new": null,
+      "guid": "91430e109c829e1f3b64045683b325de"
+    },
+    {
+      "old": "Assets/Scripts/Editor/ScenePrefabExtraction.cs",
+      "new": null,
+      "guid": "6454dff7e7b364984970c013afa34710"
+    },
+    {
+      "old": "Assets/Scripts/Editor/StaticUIAuthoring.cs",
+      "new": null,
+      "guid": "9ead6977e3fa2cb45ba377e14216bf6d"
+    },
+    {
+      "old": "Assets/Scripts/Editor/UIAuthoringMigration.cs",
+      "new": null,
+      "guid": "77a921dec78450551bbe512307d92ee4"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Audio/FeedbackAudio.cs",
+      "new": "Assets/Scripts/Runtime/Audio/FeedbackAudio.cs",
+      "guid": "6f7a01420833990ef83e56499fc7114f"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Configuration/LevelDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Configuration/LevelDefinition.cs",
+      "guid": "8cfd71c3a073c642ea071aca310afdcd"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Configuration/PaletteDefinition.cs",
+      "new": "Assets/Scripts/Runtime/Configuration/PaletteDefinition.cs",
+      "guid": "c08009710cc6a008a8fe16d9605ed255"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Configuration/WorkspaceSettings.cs",
+      "new": "Assets/Scripts/Runtime/Configuration/WorkspaceSettings.cs",
+      "guid": "7c75a62c62f45d119afea53819f2569b"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Diagnostics/VerificationTelemetry.cs",
+      "new": "Assets/Scripts/Runtime/Diagnostics/VerificationTelemetry.cs",
+      "guid": "6f4d0fd72686817fc8f54f01cce2c4fc"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Levels/LevelAttempt.cs",
+      "new": "Assets/Scripts/Runtime/Levels/LevelAttempt.cs",
+      "guid": "05e5a756ec984c55ab2997bdeabe9638"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Levels/LevelEnvironment.cs",
+      "new": "Assets/Scripts/Runtime/Levels/LevelEnvironment.cs",
+      "guid": "d4da65430f8dda54dbc74525289dcae9"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Navigation/SceneNavigator.cs",
+      "new": "Assets/Scripts/Runtime/Navigation/SceneNavigator.cs",
+      "guid": "c9a3c2586e3d997589080cc566d632f7"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Physics/BallBody.cs",
+      "new": "Assets/Scripts/Runtime/Physics/BallBody.cs",
+      "guid": "0707a4f59b8e85858be3e43f95cd38c5"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Physics/OrbCamera.Input.cs",
+      "new": "Assets/Scripts/Runtime/Physics/OrbCamera.Input.cs",
+      "guid": "05750e6607eb50e299bd14b7a6f46a0d"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Physics/OrbCamera.Zoom.cs",
+      "new": "Assets/Scripts/Runtime/Physics/OrbCamera.Controls.cs",
+      "guid": "ff87c3d22649d793fa7f4ac017bf0a62"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Physics/OrbCamera.cs",
+      "new": "Assets/Scripts/Runtime/Physics/OrbCamera.cs",
+      "guid": "fd3311f1592005436b32215cf929a8d3"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Physics/SimulationController.cs",
+      "new": "Assets/Scripts/Runtime/Physics/SimulationController.cs",
+      "guid": "94ee64058d9d4cfc6a58dfd4499fedf0"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Session/GameplayScene.cs",
+      "new": "Assets/Scripts/Runtime/Session/GameplayScene.cs",
+      "guid": "9f77a5736cf9368489fb4b5d381b7ef8"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/Session/MotionCommotionSession.cs",
+      "new": "Assets/Scripts/Runtime/Session/MotionCommotionSession.cs",
+      "guid": "490e92bd553c7192ea59bd1cdb579238"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockCard.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockCard.cs",
+      "guid": "9bd74d37ebbf96350be6dfb940a0a0e8"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockDrag.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockDrag.cs",
+      "guid": "9c793ee50a32b4247bd43b23fcb373ce"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockShape.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/BlockShape.cs",
+      "guid": "a31d39ba77a236f1eb3be3b4ceec9422"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockWorkspace.Attachments.cs",
+      "new": null,
+      "guid": "c1a2dcad2fd467c09a0e59e9d7d457ba"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockWorkspace.Equations.cs",
+      "new": null,
+      "guid": "6d47e1dc0e2decc73935c2c060d6d3a7"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockWorkspace.Snapping.cs",
+      "new": null,
+      "guid": "35e1bb446fd98ee43b9e0302ee5e4f1b"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockWorkspace.Variants.cs",
+      "new": null,
+      "guid": "254288b636c2895cba4ad852d8b1a590"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/BlockWorkspace.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/BlockWorkspace.cs",
+      "guid": "f54a82ea914c565b7b9f31d19d05fa84"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/ButtonFeedback.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/ButtonFeedback.cs",
+      "guid": "93af6eb6c25cf2f3ea3f11f462838cdf"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/CameraToolbar.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/CameraToolbar.cs",
+      "guid": "49223a1a92594e0e8948aa023618f1c9"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/ControlIcon.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/ControlIcon.cs",
+      "guid": "e91d6671791705110859b4fab201913c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/ControlsReference.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/ControlsReference.cs",
+      "guid": "ed5d3981bcbdcb7d9a47be0711e2dce7"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/DecimalInputField.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/DecimalInputField.cs",
+      "guid": "14d3689c6462b98189617f138fa2f52c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/DirectionAttachment.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/DirectionAttachment.cs",
+      "guid": "5cf0b5811e8ccf6afb0e9579c8946469"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/EquationEditIcon.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/EquationEditIcon.cs",
+      "guid": "4c3a9bcfd4b19ecc99e32a1816139fff"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/EquationEditor.cs",
+      "new": "Assets/Scripts/Runtime/UI/EquationEditor/EquationEditor.cs",
+      "guid": "0440ad32c6fc5272f9d97cf69956896b"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/EquationFlowLayout.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/EquationFlowLayout.cs",
+      "guid": "cc96005423dd8f676aeb58c82287194d"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/EquationMathLayout.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/EquationMathLayout.cs",
+      "guid": "8a699054c42113382932322817f5c909"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/GameplayLayout.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/GameplayLayout.cs",
+      "guid": "a9a5f955a9663bc789b8177cbb1d8f8b"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/GameplayWarnings.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/GameplayWarnings.cs",
+      "guid": "4b70c171b743c70f7a84e1bb6f32515c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/HintPanel.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/HintPanel.cs",
+      "guid": "74db3c238888d032eb3ab1a68973d760"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/NumericEditor.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/NumericEditor.cs",
+      "guid": "099d6f7fe67fcd2689457d9e842cb623"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/OutcomePanel.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/OutcomePanel.cs",
+      "guid": "59b9b792aff1d7668964cc1de8a62ee3"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/SettingsPanel.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/SettingsPanel.cs",
+      "guid": "4f9f0bbc7bdacb54e99d5f6f41b6e6bd"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/SimulationHUD.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/SimulationHUD.cs",
+      "guid": "07a0454e426169a4cad1fdf3b9d93bc5"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/TitleOval.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/TitleOval.cs",
+      "guid": "861d2acfd575ffa69ab760ca0cc89fff"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/TitleScreen.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/TitleScreen.cs",
+      "guid": "6cb2a351383dfe584a929aa1df935092"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/UIManager.cs",
+      "new": "Assets/Scripts/Runtime/UI/Screens/UIManager.cs",
+      "guid": "7f3c2d2e3facc9075b6b88387e67b188"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/UiFactory.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/UiFactory.cs",
+      "guid": "7fb10f81bf90d22efaa58d52a044745e"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/UiTemplateScope.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/UiTemplateScope.cs",
+      "guid": "1e5634abc523839ec9c00cad55b6876b"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/UiTemplates.cs",
+      "new": "Assets/Scripts/Runtime/UI/Shared/UiTemplates.cs",
+      "guid": "4d65d579d908c273f809b4f693065d7c"
+    },
+    {
+      "old": "Assets/Scripts/Runtime/UI/WorkspaceEditingGate.cs",
+      "new": "Assets/Scripts/Runtime/UI/Workspace/WorkspaceEditingGate.cs",
+      "guid": "7b400e431312f8003941732b71673ac1"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/CoreTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/CoreTests.cs",
+      "guid": "95dfa6326cfc7bd0591920f53199ad56"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/EquationActionTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/EquationActionTests.cs",
+      "guid": "dc6fb5378c45412e6a03b98a49e948fe"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/GoalAreaTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/GoalAreaTests.cs",
+      "guid": "40edb8c73fafd1849b7788f8833a2312"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/NumericValidationTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/NumericValidationTests.cs",
+      "guid": "fae2df6678c2509d2af5bfbf33ea054c"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/ProgramEditingTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/ProgramEditingTests.cs",
+      "guid": "7f1722f66a0d30a5ea0d9f44f048045b"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/RearrangementTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/RearrangementTests.cs",
+      "guid": "afd7d7972934221c28aa20c0d2035008"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/SceneOwnershipTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/SceneOwnershipTests.cs",
+      "guid": "6ba6b809611da4d929b718ce663f8d2b"
+    },
+    {
+      "old": "Assets/Scripts/Tests/EditMode/SimulationTimeBudgetTests.cs",
+      "new": "Assets/Scripts/Tests/EditMode/SimulationTimeBudgetTests.cs",
+      "guid": "63c54b1b58d1e1965b65e7b31ea5da33"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/BlockInteractionTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/BlockInteractionTests.cs",
+      "guid": "77ef1d18c98cb65eabb6e81a15e57ddd"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/BlockPresentationTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/BlockPresentationTests.cs",
+      "guid": "eecf9a631548d4f368ac8b9c478df3d1"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/CameraNavigationTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/CameraNavigationTests.cs",
+      "guid": "96cb95da31c0d5ded969b4312a3eec62"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/CameraZoomTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/CameraZoomTests.cs",
+      "guid": "ad48598ee23ce9d3db25ca61a6856f73"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/ContinuousPhysicsTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/ContinuousPhysicsTests.cs",
+      "guid": "e45ebe023e62089b89402807b3221a92"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/DirectionAttachmentTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/DirectionAttachmentTests.cs",
+      "guid": "996f199cde9835d898445a70e48d476b"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/EquationActionPhysicsTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/EquationActionPhysicsTests.cs",
+      "guid": "730f5c3439e57330390485272b003e9b"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/GoalRegionTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/GoalRegionTests.cs",
+      "guid": "4e22b63081a8604ae961df86a93526cd"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/MenuTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/MenuTests.cs",
+      "guid": "95fc1d05dbdf04fe7b3e50335f47a063"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/NumericValidationPhysicsTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/NumericValidationPhysicsTests.cs",
+      "guid": "048675b49b416cbbca843ea953c438bd"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/PassTwoTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/PassTwoTests.cs",
+      "guid": "bea373283e7b0d4be94a54ffd11326e2"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/PhysicsTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/PhysicsTests.cs",
+      "guid": "0afa1bf7ac7ba8017878bb8738989006"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/RearrangementPhysicsTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/RearrangementPhysicsTests.cs",
+      "guid": "adfac6fd599963b0a9e463bc42aa5eb3"
+    },
+    {
+      "old": "Assets/Scripts/Tests/PlayMode/SceneAuthoringTests.cs",
+      "new": "Assets/Scripts/Tests/PlayMode/SceneAuthoringTests.cs",
+      "guid": "151edc97f1d44c2bebfec7554756a402"
+    }
+  ]
+}

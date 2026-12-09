@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "suites": [
+    {
+      "suite": "full",
+      "checks": 37,
+      "passed": true
+    },
+    {
+      "suite": "direction",
+      "checks": 4,
+      "passed": true
+    },
+    {
+      "suite": "goals",
+      "checks": 3,
+      "passed": true
+    },
+    {
+      "suite": "rearrangement",
+      "checks": 4,
+      "passed": true
+    },
+    {
+      "suite": "controls",
+      "checks": 1,
+      "passed": true
+    }
+  ],
+  "checks": 49,
+  "buildJobId": "436696b6bbc3405890e92e99e1e64438"
+}

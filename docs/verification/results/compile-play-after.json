@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "command": "command script eval",
+  "data": {
+    "command": "script eval",
+    "parameters": {
+      "code": "return new { playing=UnityEditor.EditorApplication.isPlaying, exitingObserved=UnityEditor.SessionState.GetBool(\"MotionCommotion.CompileSmoke.Exiting\",false), stoppedBeforeReload=UnityEditor.SessionState.GetBool(\"MotionCommotion.CompileSmoke.StoppedBeforeReload\",false), errors=UnityEditor.SessionState.GetInt(\"MotionCommotion.CompileSmoke.Errors\",-1) };"
+    },
+    "result": {
+      "playing": false,
+      "exitingObserved": true,
+      "stoppedBeforeReload": true,
+      "errors": 0
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

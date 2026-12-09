@@ -1,0 +1,136 @@
+{
+  "success": true,
+  "command": "command test status",
+  "data": {
+    "command": "test status",
+    "parameters": {
+      "detail": "full"
+    },
+    "result": {
+      "status": "completed",
+      "duration": 11.36,
+      "summary": {
+        "total": 15,
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0,
+        "inconclusive": 0
+      },
+      "results": [
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.AuthoredLayersShareCoordinatesAndLeavePhysicsUnchanged",
+          "status": "Passed",
+          "duration": 1.2300647,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.HurtRetriggersAndPauseAndMenusFreezeItsRemainingDuration",
+          "status": "Passed",
+          "duration": 1.4956454,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.SupportFlightDescentAndRealImpactSelectTheRightFaces",
+          "status": "Passed",
+          "duration": 0.8332611,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.TeleportWinOverridesHurtAndLossStaysHurtOffscreenUntilRetry",
+          "status": "Passed",
+          "duration": 0.8768357,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.BallAppearanceTests.WallContactDoesNotCountAsStandingAndVisualTuningDoesNotResizeCollider",
+          "status": "Passed",
+          "duration": 0.5708966,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.BoundsMatchTheVisibleStripAndLeaveSolidColliderUnchanged",
+          "status": "Passed",
+          "duration": 0.5546926,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.FastCrossingWinsBetweenSamplesAndPauseDoesNotEvaluate",
+          "status": "Passed",
+          "duration": 0.5893246,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.InstantWinFramesFollowingBallWithoutChangingZoomOrFreeView",
+          "status": "Passed",
+          "duration": 0.6361649,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.InvalidFollowingInstructionRejectsBeforeAnEarlyTeleportWin",
+          "status": "Passed",
+          "duration": 0.5671319,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.PositionAndDisplacementWinImmediatelyAndSuppressFollowingActions",
+          "status": "Passed",
+          "duration": 0.585303,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.SandboxNeverAwardsGoalOutcomeForTeleportOrRun",
+          "status": "Passed",
+          "duration": 0.9246516,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.SolidDestinationCannotAwardWinAndRestoresPreviousPosition",
+          "status": "Passed",
+          "duration": 0.6278713,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.StartingOverlapWinsOnlyAfterValidRunAndResetDoesNotWin",
+          "status": "Passed",
+          "duration": 0.596654,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.TeleportPathAcrossGoalDoesNotWinOnLaterPhysicsSteps",
+          "status": "Passed",
+          "duration": 0.5977944,
+          "message": null,
+          "stackTrace": null
+        },
+        {
+          "fullName": "MotionCommotion.Tests.GoalRegionTests.VisibleGapsAndDecorativeOverhangDoNotAwardWins",
+          "status": "Passed",
+          "duration": 0.61192,
+          "message": null,
+          "stackTrace": null
+        }
+      ]
+    },
+    "target": {
+      "host": "127.0.0.1",
+      "port": 7800,
+      "projectPath": "/home/vincenth/MotionCommotion"
+    },
+    "success": true
+  },
+  "errors": [],
+  "warnings": []
+}

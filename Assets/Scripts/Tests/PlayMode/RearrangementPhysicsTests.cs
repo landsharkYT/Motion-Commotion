@@ -14,10 +14,10 @@ namespace MotionCommotion.Tests
     {
         private MotionCommotionSession session;
         private BlockWorkspace workspace;
-        private GameplayScreen screen;
-        private Button Button(string name)=>session.GetComponentsInChildren<Button>(true).First(x=>x.name==name);
-        private EquationEditor Editor=>session.GetComponentInChildren<EquationEditor>(true);
-        [UnitySetUp] public IEnumerator SetUp() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindFirstObjectByType<MotionCommotionSession>(); workspace=session.GetComponent<BlockWorkspace>(); screen=session.GetComponent<GameplayScreen>(); }
+        private UIManager screen;
+        private Button Button(string name)=>session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>(true).First(x=>x.name==name);
+        private EquationEditor Editor=>session.GetComponentInParent<GameplayScene>().GetComponentInChildren<EquationEditor>(true);
+        [UnitySetUp] public IEnumerator SetUp() { yield return SceneManager.LoadSceneAsync("InGame"); yield return null; session=Object.FindAnyObjectByType<MotionCommotionSession>(); workspace=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<BlockWorkspace>(true); screen=session.GetComponentInParent<GameplayScene>().GetComponentInChildren<UIManager>(true); }
         [UnityTearDown] public IEnumerator TearDown() { yield return SceneManager.LoadSceneAsync("LevelEditor"); }
         private void Direction(string angle="0") { var command=new ProgramCommand(CommandKind.Direction); command.Value.Text=angle; session.Program.Commands.Add(command); }
         private void Move(string token,bool output=false)
@@ -37,9 +37,9 @@ namespace MotionCommotion.Tests
             Assert.That(screen.OpenModal,Is.Empty); Assert.That(workspace.AvailableVariants.Count(),Is.EqualTo(6)); Assert.That(workspace.AvailableVariants,Does.Contain(FormulaId.ForceMass));
             Assert.That(session.Program.Commands.Count,Is.Zero); Assert.That(session.Simulation.Ball.Mass,Is.EqualTo(1));
             Assert.That(workspace.AddVariant(new FormulaExpression(FormulaId.Force),FormulaId.ForceMass),Is.False);
-            Assert.That(session.GetComponentsInChildren<Button>().Count(x=>x.name=="EquationEdit"),Is.EqualTo(6));
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>().Count(x=>x.name=="EquationEdit"),Is.EqualTo(6));
             session.ResetExperiment(); session.Clear(); Assert.That(workspace.AvailableVariants.Count(),Is.EqualTo(6));
-            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; Assert.That(Object.FindFirstObjectByType<BlockWorkspace>().AvailableVariants.Count(),Is.EqualTo(5));
+            yield return SceneManager.LoadSceneAsync("InGame"); yield return null; Assert.That(Object.FindAnyObjectByType<BlockWorkspace>().AvailableVariants.Count(),Is.EqualTo(5));
         }
         [UnityTest] public IEnumerator PopupEscapeUndoResetAndTimeSelectionUseApprovedStateRules()
         {
@@ -52,14 +52,14 @@ namespace MotionCommotion.Tests
             Move("t",true); Assert.That(Button("EarlierTime").gameObject.activeInHierarchy,Is.True); Assert.That(Button("ConfirmEquation").interactable,Is.False);
             Button("EarlierTime").onClick.Invoke(); Assert.That(Button("ConfirmEquation").interactable,Is.True);
             Button("ConfirmEquation").onClick.Invoke(); yield return null; Assert.That(workspace.AvailableVariants,Does.Contain(FormulaId.EarlierTime));
-            var tile=session.GetComponentsInChildren<BlockCard>().First(x=>x.name=="Palette_EarlierTime"); Assert.That(((BlockShape)tile.Background).Stack,Is.False);
+            var tile=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().First(x=>x.name=="Palette_EarlierTime"); Assert.That(((BlockShape)tile.Background).Stack,Is.False);
             Assert.That(tile.Error.text,Is.EqualTo("Time cannot be negative."));
             screen.OpenEquationEditor(new FormulaExpression(FormulaId.EarlierTime)); yield return null; Assert.That(Editor.Draft.Variant,Is.EqualTo(FormulaId.EarlierTime)); Assert.That(Button("ConfirmEquation").interactable,Is.False);
         }
         [UnityTest] public IEnumerator EditorPausesRunningAttemptAndCloseDoesNotResume()
         {
             var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Text="10"; session.Program.Commands.Add(wait); session.ProgramChanged(); Assert.That(session.Run(),Is.True);
-            var pencil=session.GetComponentsInChildren<Button>().First(x=>x.name=="EquationEdit"); Assert.That(pencil.IsInteractable(),Is.True); pencil.onClick.Invoke(); yield return null;
+            var pencil=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Button>().First(x=>x.name=="EquationEdit"); Assert.That(pencil.IsInteractable(),Is.True); pencil.onClick.Invoke(); yield return null;
             Assert.That(session.State,Is.EqualTo(SessionState.Paused)); double time=session.Time; Assert.That(Button("CenterCamera").IsInteractable(),Is.False);
             screen.CloseModal(); yield return null; Assert.That(session.State,Is.EqualTo(SessionState.Paused)); Assert.That(session.Time,Is.EqualTo(time));
         }
@@ -80,14 +80,15 @@ namespace MotionCommotion.Tests
             session.Program.Commands.Add(new ProgramCommand(CommandKind.Mass)); var wait=new ProgramCommand(CommandKind.Wait); wait.Value.Expression=new FormulaExpression(FormulaId.EarlierTime); session.Program.Commands.Add(wait);
             session.ProgramChanged(); Assert.That(session.Run(),Is.False); Assert.That(session.Simulation.Ball.Mass,Is.EqualTo(1)); Assert.That(session.Time,Is.Zero);
             wait.Value.Expression=new FormulaExpression(FormulaId.LaterTime); session.ProgramChanged(); Assert.That(session.Run(),Is.True);
-            while(session.State==SessionState.Running) session.AdvanceOneStep(); Assert.That(session.Time,Is.EqualTo(2).Within(.021)); yield return null;
+            while(session.State==SessionState.Running) session.AdvanceOneStep(); Assert.That(session.Time,Is.EqualTo(session.TimeBudget).Within(.021)); yield return null;
         }
         [UnityTest] public IEnumerator AllVariantsFitPaletteAndPureVariantsRejectMainStack()
         {
             foreach(var definition in FormulaVariants.Additional) workspace.AddVariant(new FormulaExpression(FormulaVariants.Family(definition.Id)),definition.Id);
             yield return null; yield return null; Canvas.ForceUpdateCanvases();
             Assert.That(workspace.AvailableVariants.Count(),Is.EqualTo(18));
-            var cards=session.GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Palette_")).ToArray();
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<Text>().Any(x=>x.text.StartsWith("vbar") || x.text.StartsWith("abar")),Is.False,"Mean-variable labels must use proper mathematical bars");
+            var cards=session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<BlockCard>().Where(x=>x.name.StartsWith("Palette_")).ToArray();
             foreach(var card in cards)
             {
                 var drag=card.Header.GetComponent<BlockDrag>(); if(drag.Payload.TemplateExpression==null) continue;
@@ -97,7 +98,7 @@ namespace MotionCommotion.Tests
                 foreach(var field in card.GetComponentsInChildren<InputField>())
                 { var corners=new Vector3[4]; ((RectTransform)field.transform).GetWorldCorners(corners); Assert.That(corners[0].x,Is.GreaterThanOrEqualTo(equality[3].x-1),card.name+" inputs must remain right of equality"); Assert.That(corners[3].x,Is.LessThanOrEqualTo(bounds[3].x+1),card.name); }
             }
-            Assert.That(session.GetComponentsInChildren<ScrollRect>().All(x=>!x.horizontal),Is.True);
+            Assert.That(session.GetComponentInParent<GameplayScene>().GetComponentsInChildren<ScrollRect>().All(x=>!x.horizontal),Is.True);
         }
     }
 }

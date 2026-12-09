@@ -1,5 +1,7 @@
 # Map camera zoom
 
+> Outcome presentation: [Goal-region behavior](win-zone-forgiveness.md#outcome-camera-presentation) frames a winning ball before opening the result menu when already following. Zoom and Free view are preserved.
+
 The later [pan and recenter contract](camera-pan-and-recenter.md#final-approvals-and-implementation-contract) adds Free view, pointer-anchored zoom in Free view, and out-of-bounds ball following.
 
 The player can zoom in and out over the map with the scroll wheel, trackpad scroll, or a two-finger touch pinch. This supersedes the earlier fixed-zoom restriction. The camera continues to follow the ball at the player's chosen magnification; following and sidebar reflow never automatically change magnification.

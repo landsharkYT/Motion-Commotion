@@ -13,6 +13,11 @@ namespace MotionCommotion
         public void BackToTitle() { SelectOnEntry=false; Open("Title"); }
         public void BackToSelection() { SelectOnEntry=true; Open("Title"); }
         private void Open(string scene)
-        { if (loading) return; loading = true; SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single); }
+        {
+            if (loading)
+                return;
+            loading = true;
+            SceneManager.LoadSceneAsync(scene, LoadSceneMode.Single);
+        }
     }
 }

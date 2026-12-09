@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08009710cc6a008a8fe16d9605ed255, type: 3}
   m_Name: Weight
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.PaletteDefinition
-  Label: Weight formula
-  IsFormula: 1
-  Command: 0
-  Formula: 4
-  Color: {r: 0.59, g: 0.86, b: 0.8, a: 1}
-  Defaults:
+  isFormula: 1
+  command: 0
+  formula: 4
+  color: {r: 0.59, g: 0.86, b: 0.8, a: 1}
+  defaults:
   - 1
   - 9.81

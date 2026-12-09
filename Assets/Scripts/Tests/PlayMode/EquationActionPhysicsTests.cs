@@ -71,7 +71,7 @@ namespace MotionCommotion.Tests
             var obstacle=new GameObject("PathObstacle"); obstacle.transform.position=new Vector2(2,3); obstacle.AddComponent<BoxCollider2D>().size=Vector2.one; Physics2D.SyncTransforms();
             PositionValue(Add(CommandKind.Position),4); Wait(); Assert.That(session.Run(),Is.True); Assert.That(session.RuntimeError,Is.Null); Assert.That(ball.Position.x,Is.EqualTo(4)); Assert.That(session.Time,Is.Zero); yield return null;
         }
-        [UnityTest] public IEnumerator PositionClearsLandingApproachHistoryFromBeforeTheTeleport()
+        [UnityTest] public IEnumerator PositionWinsAfterAnEarlierPhysicsStepWithoutNeedingApproachHistory()
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
             session=Object.FindAnyObjectByType<MotionCommotionSession>(); ball=session.Simulation.Ball;
@@ -81,13 +81,13 @@ namespace MotionCommotion.Tests
             Assert.That(session.Run(),Is.True); session.AdvanceOneStep(); Assert.That(session.RuntimeError,Is.Null);
             Assert.That(ball.Position.x,Is.EqualTo(8).Within(.001)); Assert.That(ball.Position.y,Is.EqualTo(0).Within(.001));
             for(int i=0;i<3;i++) session.AdvanceOneStep();
-            Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.None),"Touching a target after teleport must not reuse an earlier above-target approach."); yield return null;
+            Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won)); Assert.That(session.Time,Is.EqualTo(.02)); yield return null;
         }
-        [UnityTest] public IEnumerator TeleportToTargetDoesNotWinButFallingOntoItAfterWaitCanWin()
+        [UnityTest] public IEnumerator TeleportToTargetWinsImmediatelyAndFallingFromAboveCanAlsoWin()
         {
             yield return SceneManager.LoadSceneAsync("InGame"); yield return null;
             session=Object.FindAnyObjectByType<MotionCommotionSession>(); ball=session.Simulation.Ball;
-            PositionValue(Add(CommandKind.Position),8); Assert.That(session.Run(),Is.True); Assert.That(session.RuntimeError,Is.Null); Assert.That(session.Time,Is.Zero); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Lost));
+            PositionValue(Add(CommandKind.Position),8); Assert.That(session.Run(),Is.True); Assert.That(session.RuntimeError,Is.Null); Assert.That(session.Time,Is.Zero); Assert.That(session.Attempt.Outcome,Is.EqualTo(AttemptOutcome.Won));
             session.ResetExperiment(); session.Program.Commands.Clear();
             double dx=8,dy=2; PositionValue(Add(CommandKind.Position,System.Math.Atan2(dy,dx)*180/System.Math.PI),System.Math.Sqrt(dx*dx+dy*dy)); Wait("2");
             Assert.That(session.Run(),Is.True);

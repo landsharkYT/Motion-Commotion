@@ -1,13 +1,14 @@
 {
   "passed": true,
   "migratedAssetChecks": 64,
-  "uniqueAssetGuids": 154,
+  "uniqueAssetGuids": 230,
   "buildScenes": [
     "Assets/Scenes/Application/Title.unity",
     "Assets/Scenes/Application/InGame.unity",
     "Assets/Scenes/Application/LevelEditor.unity",
-    "Assets/Scenes/Testing/Sandbox.unity"
+    "Assets/Scenes/Testing/Sandbox.unity",
+    "Assets/Scenes/Application/LevelEditorMenu.unity"
   ],
   "assemblyCount": 5,
-  "documentationLinks": 304
+  "documentationLinks": 406
 }

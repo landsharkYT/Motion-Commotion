@@ -4,7 +4,7 @@ Review date: 2026-11-20. Score: **9.1/10**. One required validation-wording corr
 
 ## Finding
 
-**P2: strictly positive equation inputs receive the wrong actionable message.** In `Assets/Scripts/Runtime/UI/BlockWorkspace.cs:151`, `ShortError` recognizes the word `positive`. The actual error from `FormulaEvaluator.Read`, at `Assets/Scripts/Core/Formulas.cs:126`, is `dt must be greater than zero.` Therefore a zero or negative denominator in Average velocity or Average acceleration renders `Out of range`, rather than the specified `Must be positive`. The mathematics and execution rejection are correct, but the player sees the wrong recovery cue.
+**P2: strictly positive equation inputs receive the wrong actionable message.** In `Assets/Scripts/Runtime/UI/Workspace/BlockWorkspace.cs:151`, `ShortError` recognizes the word `positive`. The actual error from `FormulaEvaluator.Read`, at `Assets/Scripts/Core/Formulas.cs:126`, is `dt must be greater than zero.` Therefore a zero or negative denominator in Average velocity or Average acceleration renders `Out of range`, rather than the specified `Must be positive`. The mathematics and execution rejection are correct, but the player sees the wrong recovery cue.
 
 I independently evaluated the mapper's branches against that actual error string and obtained `Out of range`. This is a source-confirmed finding; I did not run a new Unity/browser reproduction. Recognize the existing positivity error wording, then verify zero and negative denominator input through the rendered interface. The current passing division tests only prove rejection in Core and do not detect this UI mismatch.
 

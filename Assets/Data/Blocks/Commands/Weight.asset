@@ -12,11 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c08009710cc6a008a8fe16d9605ed255, type: 3}
   m_Name: Weight
   m_EditorClassIdentifier: MotionCommotion.Runtime::MotionCommotion.PaletteDefinition
-  Label: "Weight \xB7 set gravity"
-  IsFormula: 0
-  Command: 3
-  Formula: 0
-  Color: {r: 1, g: 0.79, b: 0.45, a: 1}
-  Defaults:
+  isFormula: 0
+  command: 3
+  formula: 0
+  color: {r: 1, g: 0.79, b: 0.45, a: 1}
+  defaults:
   - 1
   - 9.81

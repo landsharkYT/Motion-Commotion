@@ -7,11 +7,17 @@
   "modal": "",
   "blocksOpen": false,
   "activeOpen": false,
+  "equationVariant": "",
+  "equationPopup": false,
+  "availableVariants": 0,
   "zoom": 0,
   "cameraX": 0,
   "cameraY": 0,
   "cameraMode": "",
   "time": 0,
+  "timeBudget": 0,
+  "remainingTime": 0,
+  "timerText": "",
   "mass": 0,
   "gravity": 0,
   "x": 0,
@@ -38,12 +44,13 @@
   "measurements": "",
   "controls": [
     {
-      "name": "Title/Canvas/TitleView/Play",
+      "name": "Title/UI/Canvas/TitleView/Play",
       "text": "PLAY",
       "x": 475.1999816894531,
       "y": 639,
       "width": 489.6000671386719,
       "height": 144,
+      "angle": 0,
       "enabled": true
     }
   ]

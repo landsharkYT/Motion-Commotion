@@ -1,0 +1,20 @@
+{
+  "Assets/Scenes/Application/Title.unity": {
+    "musicSources": 2,
+    "assignedTracks": 3,
+    "duplicateObjectIds": 0
+  },
+  "Assets/Prefabs/Gameplay/Gameplay.prefab": {
+    "musicSources": 2,
+    "assignedTracks": 3,
+    "duplicateObjectIds": 0
+  },
+  "Assets/Prefabs/UI/SettingsModal.prefab": {
+    "enabledSliders": 3,
+    "labels": [
+      "Master",
+      "Music",
+      "Sound effects"
+    ]
+  }
+}
