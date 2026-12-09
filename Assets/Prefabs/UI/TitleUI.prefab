@@ -387,13 +387,13 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 045993abedccc92ed80dbb1b80f57b9b, type: 3}
+  m_Texture: {fileID: 2800000, guid: 749445278ad19fb2bbcc78c5fec7177f, type: 3}
   m_UVRect:
     serializedVersion: 2
-    x: 0.2625
-    y: 0.55833334
-    width: 0.459375
-    height: 0.44166666
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!114 &3602688664233675714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,7 +407,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 3
-  m_AspectRatio: 1.3867924
+  m_AspectRatio: 1.6638656
 --- !u!1 &1194037910664516909
 GameObject:
   m_ObjectHideFlags: 0
@@ -552,9 +552,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 12
-  Active: 0
-  Angle: 0
+  kind: 12
+  active: 0
+  angle: 0
 --- !u!1 &2091841835566347872
 GameObject:
   m_ObjectHideFlags: 0
@@ -699,9 +699,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 12
-  Active: 0
-  Angle: 0
+  kind: 12
+  active: 0
+  angle: 0
 --- !u!1 &2475595690439736794
 GameObject:
   m_ObjectHideFlags: 0
@@ -767,9 +767,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 12
-  Active: 0
-  Angle: 0
+  kind: 12
+  active: 0
+  angle: 0
 --- !u!1 &2885572585615542692
 GameObject:
   m_ObjectHideFlags: 0
@@ -1863,9 +1863,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 5
-  Active: 0
-  Angle: 0
+  kind: 5
+  active: 0
+  angle: 0
 --- !u!1 &4758534803634231049
 GameObject:
   m_ObjectHideFlags: 0
@@ -2351,9 +2351,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 12
-  Active: 0
-  Angle: 0
+  kind: 12
+  active: 0
+  angle: 0
 --- !u!1 &6290693362287371869
 GameObject:
   m_ObjectHideFlags: 0
@@ -2814,9 +2814,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  Kind: 10
-  Active: 0
-  Angle: 0
+  kind: 10
+  active: 0
+  angle: 0
 --- !u!1 &9143895734213776578
 GameObject:
   m_ObjectHideFlags: 0
